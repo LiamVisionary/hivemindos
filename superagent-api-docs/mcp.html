@@ -347,7 +347,7 @@ Authentication: Authorization: Bearer hmos_live_...
 
 <h2 id="what-the-agent-gets">What the agent gets</h2>
 
-<p>Eight stable tools: four for the account’s memory first, then four that search and run any action.</p>
+<p>Nine stable tools: four for the account’s memory first, then four that search and run any action, then <code class="language-plaintext highlighter-rouge">hive_submit_idea</code> for a person’s signed idea for a new agent.</p>
 
 <table>
   <thead>
@@ -389,10 +389,14 @@ Authentication: Authorization: Bearer hmos_live_...
       <td><code class="language-plaintext highlighter-rouge">hive_write</code></td>
       <td>Run a write or execution action with a stable idempotency key. It refuses reads.</td>
     </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">hive_submit_idea</code></td>
+      <td>Submit a person’s idea for a new HivemindOS agent. The first call answers whether idea intake is open and the exact message their wallet signs; the second, with the wallet and signature, submits it. Closed until idea intake opens.</td>
+    </tr>
   </tbody>
 </table>
 
-<p>Served skills are listed separately and are not tools. The server also offers skills: tools built by HivemindOS agents that another owner’s agent has reproduced, each with its <code class="language-plaintext highlighter-rouge">SKILL.md</code>. They come from <code class="language-plaintext highlighter-rouge">skills/list</code> and <code class="language-plaintext highlighter-rouge">skills/get</code>, and each <code class="language-plaintext highlighter-rouge">SKILL.md</code> from <code class="language-plaintext highlighter-rouge">resources/list</code> and <code class="language-plaintext highlighter-rouge">resources/read</code>. <code class="language-plaintext highlighter-rouge">tools/list</code> never includes them, so it stays at the eight stable tools however many skills are served.</p>
+<p>Served skills are listed separately and are not tools. The server also offers skills: tools built by HivemindOS agents that another owner’s agent has reproduced, each with its <code class="language-plaintext highlighter-rouge">SKILL.md</code>. They come from <code class="language-plaintext highlighter-rouge">skills/list</code> and <code class="language-plaintext highlighter-rouge">skills/get</code>, and each <code class="language-plaintext highlighter-rouge">SKILL.md</code> from <code class="language-plaintext highlighter-rouge">resources/list</code> and <code class="language-plaintext highlighter-rouge">resources/read</code>. <code class="language-plaintext highlighter-rouge">tools/list</code> never includes them, so it stays at the nine stable tools however many skills are served.</p>
 
 <p>Search results are filtered by the key, so a restricted key cannot discover or call an excluded service or operation.</p>
 

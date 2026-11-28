@@ -21,6 +21,39 @@ Content-Type: application/json
 
 Sending the same signed payment again within 30 minutes returns the same answer. The call does not run twice and you are not charged twice.
 
+## The whole thing in code, with no key
+
+The published no-key snippet (row 118). It buys one `onchain-intelligence/tokens.brief` read at $0.05, the catalog's own example input. Charged only if the call succeeds.
+
+```bash
+npm install @x402/fetch@2.31.0 @x402/evm@2.31.0 viem
+```
+
+```ts
+import { ExactEvmScheme } from "@x402/evm";
+import { wrapFetchWithPaymentFromConfig } from "@x402/fetch";
+import { privateKeyToAccount } from "viem/accounts";
+
+const payer = privateKeyToAccount(process.env.X402_PAYER_PRIVATE_KEY as `0x${string}`);
+const paidFetch = wrapFetchWithPaymentFromConfig(fetch, {
+  schemes: [{ network: "eip155:8453", client: new ExactEvmScheme(payer) }],
+  // The most one payment may be: the price the person approved. Never turn spend controls off.
+  spendControls: { maxAmountPerPayment: "$0.05" },
+});
+
+// Ask the person to approve the exact amount from the 402 before this runs.
+const response = await paidFetch("https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.brief", {
+  method: "POST",
+  headers: { "content-type": "application/json" },
+  body: JSON.stringify({ chain: "base", tokenAddress: "0x4ed4e862860bed51a9570b96d89af5e1b0efefed" }),
+});
+const result = await response.json();
+// Paid: result.x402 holds charged, receiptId, transaction, requestSha256 and responseSha256.
+// Failed: result.x402.charged is false and the payment is never taken.
+```
+
+Pin `@x402` at 2.23.0 or later (clients before then set no spend limit), and set `maxAmountPerPayment` to the exact price the person approved. The one-file version for an agent is [skill.md](https://hivemindos.app/superagent-api/skill.md).
+
 ## What you can buy
 
 `GET https://api.hivemindos.app/v1/x402` lists every operation for sale, with its price, address, an example input and the input's schema. No key is needed. Today it covers:

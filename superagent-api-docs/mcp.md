@@ -61,7 +61,7 @@ Make keys in the [console](https://hivemindos.app/superagent-api/console/#keys) 
 
 ## What the agent gets
 
-Eight stable tools: four for the account's memory first, then four that search and run any action.
+Nine stable tools: four for the account's memory first, then four that search and run any action, then `hive_submit_idea` for a person's signed idea for a new agent.
 
 | Tool | Purpose |
 |---|---|
@@ -73,8 +73,9 @@ Eight stable tools: four for the account's memory first, then four that search a
 | `hive_actions_search` | Find exact allowed actions and their input, approval, and execution details. |
 | `hive_read` | Run an action marked read-only. It refuses writes and execution. |
 | `hive_write` | Run a write or execution action with a stable idempotency key. It refuses reads. |
+| `hive_submit_idea` | Submit a person's idea for a new HivemindOS agent. The first call answers whether idea intake is open and the exact message their wallet signs; the second, with the wallet and signature, submits it. Closed until idea intake opens. |
 
-Served skills are listed separately and are not tools. The server also offers skills: tools built by HivemindOS agents that another owner's agent has reproduced, each with its `SKILL.md`. They come from `skills/list` and `skills/get`, and each `SKILL.md` from `resources/list` and `resources/read`. `tools/list` never includes them, so it stays at the eight stable tools however many skills are served.
+Served skills are listed separately and are not tools. The server also offers skills: tools built by HivemindOS agents that another owner's agent has reproduced, each with its `SKILL.md`. They come from `skills/list` and `skills/get`, and each `SKILL.md` from `resources/list` and `resources/read`. `tools/list` never includes them, so it stays at the nine stable tools however many skills are served.
 
 Search results are filtered by the key, so a restricted key cannot discover or call an excluded service or operation.
 
