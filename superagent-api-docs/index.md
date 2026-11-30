@@ -27,7 +27,7 @@ It does **not** control a user's computer or open a desktop session.
 | API base | `https://api.hivemindos.app/v1` |
 | Private and confidential bases | `https://api.hivemindos.app/v1/private` and `https://api.hivemindos.app/v1/confidential` ([what they include](privacy.html)) |
 | Remote MCP | [`https://api.hivemindos.app/mcp`](https://api.hivemindos.app/mcp) |
-| OpenAPI 3.1 contract | [`https://api.hivemindos.app/openapi.json`](https://api.hivemindos.app/openapi.json) |
+| OpenAPI 3.1 contract | [`https://api.hivemindos.app/v1/openapi.json`](https://api.hivemindos.app/v1/openapi.json) (every route; [`/openapi.json`](https://api.hivemindos.app/openapi.json) lists only the x402-paid and free ones, for x402 directories) |
 | TypeScript package | `@hivemindos/sdk` |
 
 ## Quickstart
@@ -188,4 +188,4 @@ The catalog spans 33 stable service ids. The authenticated service catalog and c
 - Operate: [privacy tiers](privacy.html), [projects and isolation](projects-security.html), [usage and audit](usage-audit.html)
 - Reference: [endpoints and scopes](reference.html)
 
-The [OpenAPI contract](https://api.hivemindos.app/openapi.json) is authoritative for request and response schemas.
+The [OpenAPI contract](https://api.hivemindos.app/v1/openapi.json) is authoritative for request and response schemas.

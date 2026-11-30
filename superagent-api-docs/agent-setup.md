@@ -74,4 +74,4 @@ The [console](https://hivemindos.app/superagent-api/console/) shows your balance
 
 - [Authentication and API keys](authentication.html)
 - [Per-endpoint limits](limits.html)
-- [API reference](reference.html) and the [live OpenAPI document](https://api.hivemindos.app/openapi.json)
+- [API reference](reference.html) and the [live OpenAPI document](https://api.hivemindos.app/v1/openapi.json)

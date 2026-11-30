@@ -4,7 +4,7 @@
 
 The complete map of scopes, endpoints, headers, and limit selectors. For your first call, start with the [quickstart](./).
 
-The [OpenAPI 3.1 document](https://api.hivemindos.app/openapi.json) is the source of truth for request and response shapes, and can generate clients, validators, and API explorers.
+The [OpenAPI 3.1 document](https://api.hivemindos.app/v1/openapi.json) is the source of truth for request and response shapes, and can generate clients, validators, and API explorers.
 
 ```text
 Base URL: https://api.hivemindos.app/v1
@@ -20,7 +20,8 @@ Database archive parts and downloads use `application/zip` instead of JSON.
 | Method | URL | Purpose |
 |---|---|---|
 | `GET` | `https://api.hivemindos.app/health` | Service and API-version health. |
-| `GET` | `https://api.hivemindos.app/openapi.json` | OpenAPI 3.1 contract. |
+| `GET` | `https://api.hivemindos.app/v1/openapi.json` | OpenAPI 3.1 contract: every route. |
+| `GET` | `https://api.hivemindos.app/openapi.json` | x402 discovery document: only the operations paid per call over x402 and the free public reads, with `info.x-full-contract` naming the full one. |
 | `POST` | `https://api.hivemindos.app/mcp` | Authenticated Streamable HTTP MCP transport. Requires `services:read` and `actions.list`. |
 | `GET` | `/pricing` | Server-owned price and availability catalog. Optional `service` query: `platform-api`, `managed-wallets`, `managed-trading`, `universal-swaps`, `managed-agents`, or `managed-workflows`. |
 | `GET` | `/catalog?q=<words>` | Search every operation by what it does. Each result has its inspect URL and invoke template. |

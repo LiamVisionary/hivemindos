@@ -16,7 +16,7 @@ Content-Type: application/json
 ```
 
 1. The first answer is HTTP 402 with a `Payment-Required` header, priced from your input. If the input is wrong, you get HTTP 400 instead, before any payment is asked for.
-2. Show the person the exact amount and get their approval. Then send the same request again with `Payment-Signature`. Any x402 v2 client does this step for you.
+2. Check the exact amount against your spend controls (a person paying from their own wallet approves it there). Then send the same request again with `Payment-Signature`. Any x402 v2 client does this step for you.
 3. The call runs. On success the payment settles and you get the result, with an `x402` block holding the receipt id and transaction. On failure you get `x402.charged: false` and the payment is never taken, so you can try the same payment again.
 
 Sending the same signed payment again within 30 minutes returns the same answer. The call does not run twice and you are not charged twice.
@@ -24,6 +24,10 @@ Sending the same signed payment again within 30 minutes returns the same answer.
 ## The whole thing in code, with no key
 
 The published no-key snippet (row 118). It buys one `onchain-intelligence/tokens.brief` read at $0.05, the catalog's own example input. Charged only if the call succeeds.
+
+<video src="https://hivemindos.app/superagent-api/x402-demo.mp4" poster="https://hivemindos.app/superagent-api/x402-demo-poster.jpg" width="1920" height="1080" controls muted playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:12px"></video>
+
+The x402 demo page in 15 seconds, recorded live in a browser: the code, the live 402 price, a real past payment checked on Base and the newest re-run. Nothing is paid in it. Open the page itself: [hivemindos.app/superagent-api/x402-demo](https://hivemindos.app/superagent-api/x402-demo/).
 
 ```bash
 npm install @x402/fetch@2.31.0 @x402/evm@2.31.0 viem
@@ -37,11 +41,11 @@ import { privateKeyToAccount } from "viem/accounts";
 const payer = privateKeyToAccount(process.env.X402_PAYER_PRIVATE_KEY as `0x${string}`);
 const paidFetch = wrapFetchWithPaymentFromConfig(fetch, {
   schemes: [{ network: "eip155:8453", client: new ExactEvmScheme(payer) }],
-  // The most one payment may be: the price the person approved. Never turn spend controls off.
+  // The most one payment may be: the cap its spend controls set. Never turn spend controls off.
   spendControls: { maxAmountPerPayment: "$0.05" },
 });
 
-// Ask the person to approve the exact amount from the 402 before this runs.
+// The 402 names the exact amount; spend controls and the on-chain daily cap decide, and a buyer approves in their own wallet.
 const response = await paidFetch("https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.brief", {
   method: "POST",
   headers: { "content-type": "application/json" },
@@ -52,7 +56,7 @@ const result = await response.json();
 // Failed: result.x402.charged is false and the payment is never taken.
 ```
 
-Pin `@x402` at 2.23.0 or later (clients before then set no spend limit), and set `maxAmountPerPayment` to the exact price the person approved. The one-file version for an agent is [skill.md](https://hivemindos.app/superagent-api/skill.md).
+Pin `@x402` at 2.23.0 or later (clients before then set no spend limit), and set `maxAmountPerPayment` to the exact price you will pay. The one-file version for an agent is [skill.md](https://hivemindos.app/superagent-api/skill.md).
 
 ## What you can buy
 
@@ -109,7 +113,7 @@ The same routes work under `https://api.hivemindos.app/v1/private/x402` and `htt
 
 ## Rules for agents
 
-- A 402 answer is a price, not permission. Ask the person to approve the exact amount before a wallet signs.
+- A 402 answer is a price, not permission. An agent pays only inside its spend controls and on-chain daily cap; when you are the buyer, you approve the exact amount in your own wallet.
 - Never send a wallet's private key or recovery phrase to HivemindOS. The payment is a signature the wallet makes itself.
 - HivemindOS sets the recipient, network, asset and price on its server. Do not try to change them.
 

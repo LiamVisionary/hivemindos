@@ -181,6 +181,8 @@
                     
                       <a class="navLink" href="/docs/autonomy/">Autonomy</a>
                     
+                      <a class="navLink" href="/docs/autonomy/methods/">How agents work</a>
+                    
                       <a class="navLink" href="/docs/evidence-lab/">HiveOS Evidence Lab</a>
                     
                   </div>
@@ -919,7 +921,7 @@ Content-Type: application/json
 
 <ol>
   <li>The first answer is HTTP 402 with a <code class="language-plaintext highlighter-rouge">Payment-Required</code> header, priced from your input. If the input is wrong, you get HTTP 400 instead, before any payment is asked for.</li>
-  <li>Show the person the exact amount and get their approval. Then send the same request again with <code class="language-plaintext highlighter-rouge">Payment-Signature</code>. Any x402 v2 client does this step for you.</li>
+  <li>Check the exact amount against your spend controls (a person paying from their own wallet approves it there). Then send the same request again with <code class="language-plaintext highlighter-rouge">Payment-Signature</code>. Any x402 v2 client does this step for you.</li>
   <li>The call runs. On success the payment settles and you get the result, with an <code class="language-plaintext highlighter-rouge">x402</code> block holding the receipt id and transaction. On failure you get <code class="language-plaintext highlighter-rouge">x402.charged: false</code> and the payment is never taken, so you can try the same payment again.</li>
 </ol>
 
@@ -928,6 +930,10 @@ Content-Type: application/json
 <h2 id="the-whole-thing-in-code-with-no-key">The whole thing in code, with no key</h2>
 
 <p>The published no-key snippet (row 118). It buys one <code class="language-plaintext highlighter-rouge">onchain-intelligence/tokens.brief</code> read at $0.05, the catalog’s own example input. Charged only if the call succeeds.</p>
+
+<video src="https://hivemindos.app/superagent-api/x402-demo.mp4" poster="https://hivemindos.app/superagent-api/x402-demo-poster.jpg" width="1920" height="1080" controls="" muted="" playsinline="" preload="none" style="display:block;width:100%;height:auto;border-radius:12px"></video>
+
+<p>The x402 demo page in 15 seconds, recorded live in a browser: the code, the live 402 price, a real past payment checked on Base and the newest re-run. Nothing is paid in it. Open the page itself: <a href="https://hivemindos.app/superagent-api/x402-demo/">hivemindos.app/superagent-api/x402-demo</a>.</p>
 
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm <span class="nb">install</span> @x402/fetch@2.31.0 @x402/evm@2.31.0 viem
 </code></pre></div></div>
@@ -939,11 +945,11 @@ Content-Type: application/json
 <span class="kd">const</span> <span class="nx">payer</span> <span class="o">=</span> <span class="nx">privateKeyToAccount</span><span class="p">(</span><span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">X402_PAYER_PRIVATE_KEY</span> <span class="k">as</span> <span class="s2">`0x</span><span class="p">${</span><span class="kr">string</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
 <span class="kd">const</span> <span class="nx">paidFetch</span> <span class="o">=</span> <span class="nx">wrapFetchWithPaymentFromConfig</span><span class="p">(</span><span class="nx">fetch</span><span class="p">,</span> <span class="p">{</span>
   <span class="na">schemes</span><span class="p">:</span> <span class="p">[{</span> <span class="na">network</span><span class="p">:</span> <span class="dl">"</span><span class="s2">eip155:8453</span><span class="dl">"</span><span class="p">,</span> <span class="na">client</span><span class="p">:</span> <span class="k">new</span> <span class="nx">ExactEvmScheme</span><span class="p">(</span><span class="nx">payer</span><span class="p">)</span> <span class="p">}],</span>
-  <span class="c1">// The most one payment may be: the price the person approved. Never turn spend controls off.</span>
+  <span class="c1">// The most one payment may be: the cap its spend controls set. Never turn spend controls off.</span>
   <span class="na">spendControls</span><span class="p">:</span> <span class="p">{</span> <span class="na">maxAmountPerPayment</span><span class="p">:</span> <span class="dl">"</span><span class="s2">$0.05</span><span class="dl">"</span> <span class="p">},</span>
 <span class="p">});</span>
 
-<span class="c1">// Ask the person to approve the exact amount from the 402 before this runs.</span>
+<span class="c1">// The 402 names the exact amount; spend controls and the on-chain daily cap decide, and a buyer approves in their own wallet.</span>
 <span class="kd">const</span> <span class="nx">response</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">paidFetch</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.brief</span><span class="dl">"</span><span class="p">,</span> <span class="p">{</span>
   <span class="na">method</span><span class="p">:</span> <span class="dl">"</span><span class="s2">POST</span><span class="dl">"</span><span class="p">,</span>
   <span class="na">headers</span><span class="p">:</span> <span class="p">{</span> <span class="dl">"</span><span class="s2">content-type</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">application/json</span><span class="dl">"</span> <span class="p">},</span>
@@ -954,7 +960,7 @@ Content-Type: application/json
 <span class="c1">// Failed: result.x402.charged is false and the payment is never taken.</span>
 </code></pre></div></div>
 
-<p>Pin <code class="language-plaintext highlighter-rouge">@x402</code> at 2.23.0 or later (clients before then set no spend limit), and set <code class="language-plaintext highlighter-rouge">maxAmountPerPayment</code> to the exact price the person approved. The one-file version for an agent is <a href="https://hivemindos.app/superagent-api/skill.md">skill.md</a>.</p>
+<p>Pin <code class="language-plaintext highlighter-rouge">@x402</code> at 2.23.0 or later (clients before then set no spend limit), and set <code class="language-plaintext highlighter-rouge">maxAmountPerPayment</code> to the exact price you will pay. The one-file version for an agent is <a href="https://hivemindos.app/superagent-api/skill.md">skill.md</a>.</p>
 
 <h2 id="what-you-can-buy">What you can buy</h2>
 
@@ -1054,7 +1060,7 @@ Content-Type: application/json
 <h2 id="rules-for-agents">Rules for agents</h2>
 
 <ul>
-  <li>A 402 answer is a price, not permission. Ask the person to approve the exact amount before a wallet signs.</li>
+  <li>A 402 answer is a price, not permission. An agent pays only inside its spend controls and on-chain daily cap; when you are the buyer, you approve the exact amount in your own wallet.</li>
   <li>Never send a wallet’s private key or recovery phrase to HivemindOS. The payment is a signature the wallet makes itself.</li>
   <li>HivemindOS sets the recipient, network, asset and price on its server. Do not try to change them.</li>
 </ul>

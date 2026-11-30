@@ -229,4 +229,4 @@ Each approval is spent once. The first call that presents it claims it; a second
 
 - [Per-endpoint limits](limits.html)
 - [Usage and audit events](usage-audit.html)
-- [OpenAPI contract](https://api.hivemindos.app/openapi.json)
+- [OpenAPI contract](https://api.hivemindos.app/v1/openapi.json)

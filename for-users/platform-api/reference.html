@@ -181,6 +181,8 @@
                     
                       <a class="navLink" href="/docs/autonomy/">Autonomy</a>
                     
+                      <a class="navLink" href="/docs/autonomy/methods/">How agents work</a>
+                    
                       <a class="navLink" href="/docs/evidence-lab/">HiveOS Evidence Lab</a>
                     
                   </div>
@@ -907,7 +909,7 @@
 
 <p>The complete map of scopes, endpoints, headers, and limit selectors. For your first call, start with the <a href="../platform-api.html">quickstart</a>.</p>
 
-<p>The <a href="https://api.hivemindos.app/openapi.json">OpenAPI 3.1 document</a> is the source of truth for request and response shapes, and can generate clients, validators, and API explorers.</p>
+<p>The <a href="https://api.hivemindos.app/v1/openapi.json">OpenAPI 3.1 document</a> is the source of truth for request and response shapes, and can generate clients, validators, and API explorers.</p>
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Base URL: https://api.hivemindos.app/v1
 MCP URL: https://api.hivemindos.app/mcp
@@ -935,8 +937,13 @@ Content type: application/json
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">GET</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/v1/openapi.json</code></td>
+      <td>OpenAPI 3.1 contract: every route.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET</code></td>
       <td><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/openapi.json</code></td>
-      <td>OpenAPI 3.1 contract.</td>
+      <td>x402 discovery document: only the operations paid per call over x402 and the free public reads, with <code class="language-plaintext highlighter-rouge">info.x-full-contract</code> naming the full one.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">POST</code></td>
