@@ -72,12 +72,68 @@ Pin `@x402` at 2.23.0 or later (clients before then set no spend limit), and set
 | X Studio | Style skills and engagement audits of an X account |
 | MiroShark | Crowd simulations |
 | Testnet faucet | Testnet gas and test stablecoins |
-| Media Studio | Images and video |
+| Media Studio | Images, video and a new soundtrack for a clip, from ten models: see [Media Studio](#media-studio) below |
 | Photo Keyworder | Keywords, title and description for a photo |
 | SVG Studio | Vectorize, generate, edit and animate SVGs |
 | Lead-gen data | Find local businesses, and enrich them |
 
 A call costs what the same operation costs an account with no HIVE stake. The price comes from the service when you call, so it is never out of date.
+
+## Media Studio
+
+The pictures and clips of [Hive Studio](https://hivemindos.app/studio/docs/), one at a time, with no key.
+
+- **Service id:** `media-studio`
+- **Operation:** `generations.create`
+- **Address:** `POST https://api.hivemindos.app/v1/x402/media-studio/generations.create`
+- **Body:** `{ "kind": "image" | "video", "model": "<one of the ids below>", "input": { ... } }`
+
+| `model` | `kind` | What it makes | Unpaid quote, 07:21 UTC 3 Dec 2026 |
+|---|---|---|---|
+| `flux-dev` | `image` | FLUX.1 dev, a fast draft | $0.04 |
+| `google-imagen4` | `image` | Imagen 4 | $0.06 |
+| `gpt-image-1.5` | `image` | GPT Image 1.5, for words inside the picture | $0.10 |
+| `nano-banana-pro` | `image` | Nano Banana Pro | $0.20 |
+| `seedance-2-mini-text-to-video` | `video` | Seedance 2 Mini | 5 s $1.06, 10 s $2.10 |
+| `seedance-2-text-to-video` | `video` | Seedance 2 | Read the 402 |
+| `seedance-2-omni-reference` | `video` | Seedance 2 Omni: a face and voice kept from your references, with lip sync | Read the 402 |
+| `kling-v3.0-pro-text-to-video` | `video` | Kling v3.0 Pro | 5 s $1.12, 10 s $2.23, 10 s silent $1.54 |
+| `veo3.1-text-to-video` | `video` | Veo 3.1 | $3.49 a clip |
+| `remaster-audio` | `video` | A new sound design for an existing clip, synced to the action, dialogue kept | Read the 402 |
+
+These ten ids are the whole list. Other models in the studio, such as Flux 2 Pro and GPT Image 2, are not sold here.
+
+The amounts above are dated examples. The price you pay is the one in your own 402, `accepts[0].amount`, quoted from your exact input when you call; never take a price from the example body a listing such as the x402 Bazaar shows. Set your spend cap to that amount. A quote carries a little headroom (at least $0.01) for a model whose price can move before it runs; whatever the work does not use comes back on the follow-up key as Agent Credits.
+
+**Lengths and options**
+
+- **Kling v3.0 Pro** takes `duration` in whole seconds from 3 to 15 (5 if you leave it out), `generate_audio` (`true` if you leave it out; `false` makes a silent clip for less) and `aspect_ratio` of `16:9`, `9:16` or `1:1`. Any other length or shape is refused with HTTP 400 before a payment is asked for.
+- **Veo 3.1** is priced per clip, by resolution (720p or 1080p), whatever its length.
+- **remaster-audio** takes `{ "video_url": "https://...", "duration": <seconds>, "keep_dialogue"?, "prompt"?, "avoid"?, "takes"? }` with `takes` of 1 or 2, and returns the same clip with its new soundtrack.
+
+**An image, end to end**
+
+```http
+POST https://api.hivemindos.app/v1/x402/media-studio/generations.create
+Content-Type: application/json
+
+{ "kind": "image", "model": "flux-dev", "input": { "prompt": "A honeybee on a lavender flower, macro photo" } }
+```
+
+The first answer is the 402 with this input's price ($0.04 when it was read above). Pay it with the same request and `Payment-Signature`, as in [Make a call](#make-a-call). Generation runs in the background: the paid answer holds the generation's id and `followUp.apiKey`. Collect the picture with that key:
+
+```http
+POST https://api.hivemindos.app/v1/services/media-studio/invoke
+Authorization: Bearer <followUp.apiKey>
+Idempotency-Key: <unique>
+Content-Type: application/json
+
+{ "operationId": "generations.get", "pathParameters": { "generationId": "<the id in the paid answer>" } }
+```
+
+Poll it until the generation is done; it then links to the image or video files.
+
+**Funded HivemindOS agents buy images only, under the $1 per-call cap.**
 
 ## Collect a background result
 

@@ -390,7 +390,7 @@ Content-Type: application/json
     </tr>
     <tr>
       <td>Media Studio</td>
-      <td>Images and video</td>
+      <td>Images, video and a new soundtrack for a clip, from ten models: see <a href="#media-studio">Media Studio</a> below</td>
     </tr>
     <tr>
       <td>Photo Keyworder</td>
@@ -408,6 +408,124 @@ Content-Type: application/json
 </table>
 
 <p>A call costs what the same operation costs an account with no HIVE stake. The price comes from the service when you call, so it is never out of date.</p>
+
+<h2 id="media-studio">Media Studio</h2>
+
+<p>The pictures and clips of <a href="https://hivemindos.app/studio/docs/">Hive Studio</a>, one at a time, with no key.</p>
+
+<ul>
+  <li><strong>Service id:</strong> <code class="language-plaintext highlighter-rouge">media-studio</code></li>
+  <li><strong>Operation:</strong> <code class="language-plaintext highlighter-rouge">generations.create</code></li>
+  <li><strong>Address:</strong> <code class="language-plaintext highlighter-rouge">POST https://api.hivemindos.app/v1/x402/media-studio/generations.create</code></li>
+  <li><strong>Body:</strong> <code class="language-plaintext highlighter-rouge">{ "kind": "image" | "video", "model": "&lt;one of the ids below&gt;", "input": { ... } }</code></li>
+</ul>
+
+<table>
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">model</code></th>
+      <th><code class="language-plaintext highlighter-rouge">kind</code></th>
+      <th>What it makes</th>
+      <th>Unpaid quote, 07:21 UTC 3 Dec 2026</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">flux-dev</code></td>
+      <td><code class="language-plaintext highlighter-rouge">image</code></td>
+      <td>FLUX.1 dev, a fast draft</td>
+      <td>$0.04</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">google-imagen4</code></td>
+      <td><code class="language-plaintext highlighter-rouge">image</code></td>
+      <td>Imagen 4</td>
+      <td>$0.06</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">gpt-image-1.5</code></td>
+      <td><code class="language-plaintext highlighter-rouge">image</code></td>
+      <td>GPT Image 1.5, for words inside the picture</td>
+      <td>$0.10</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">nano-banana-pro</code></td>
+      <td><code class="language-plaintext highlighter-rouge">image</code></td>
+      <td>Nano Banana Pro</td>
+      <td>$0.20</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">seedance-2-mini-text-to-video</code></td>
+      <td><code class="language-plaintext highlighter-rouge">video</code></td>
+      <td>Seedance 2 Mini</td>
+      <td>5 s $1.06, 10 s $2.10</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">seedance-2-text-to-video</code></td>
+      <td><code class="language-plaintext highlighter-rouge">video</code></td>
+      <td>Seedance 2</td>
+      <td>Read the 402</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">seedance-2-omni-reference</code></td>
+      <td><code class="language-plaintext highlighter-rouge">video</code></td>
+      <td>Seedance 2 Omni: a face and voice kept from your references, with lip sync</td>
+      <td>Read the 402</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">kling-v3.0-pro-text-to-video</code></td>
+      <td><code class="language-plaintext highlighter-rouge">video</code></td>
+      <td>Kling v3.0 Pro</td>
+      <td>5 s $1.12, 10 s $2.23, 10 s silent $1.54</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">veo3.1-text-to-video</code></td>
+      <td><code class="language-plaintext highlighter-rouge">video</code></td>
+      <td>Veo 3.1</td>
+      <td>$3.49 a clip</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">remaster-audio</code></td>
+      <td><code class="language-plaintext highlighter-rouge">video</code></td>
+      <td>A new sound design for an existing clip, synced to the action, dialogue kept</td>
+      <td>Read the 402</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>These ten ids are the whole list. Other models in the studio, such as Flux 2 Pro and GPT Image 2, are not sold here.</p>
+
+<p>The amounts above are dated examples. The price you pay is the one in your own 402, <code class="language-plaintext highlighter-rouge">accepts[0].amount</code>, quoted from your exact input when you call; never take a price from the example body a listing such as the x402 Bazaar shows. Set your spend cap to that amount. A quote carries a little headroom (at least $0.01) for a model whose price can move before it runs; whatever the work does not use comes back on the follow-up key as Agent Credits.</p>
+
+<p><strong>Lengths and options</strong></p>
+
+<ul>
+  <li><strong>Kling v3.0 Pro</strong> takes <code class="language-plaintext highlighter-rouge">duration</code> in whole seconds from 3 to 15 (5 if you leave it out), <code class="language-plaintext highlighter-rouge">generate_audio</code> (<code class="language-plaintext highlighter-rouge">true</code> if you leave it out; <code class="language-plaintext highlighter-rouge">false</code> makes a silent clip for less) and <code class="language-plaintext highlighter-rouge">aspect_ratio</code> of <code class="language-plaintext highlighter-rouge">16:9</code>, <code class="language-plaintext highlighter-rouge">9:16</code> or <code class="language-plaintext highlighter-rouge">1:1</code>. Any other length or shape is refused with HTTP 400 before a payment is asked for.</li>
+  <li><strong>Veo 3.1</strong> is priced per clip, by resolution (720p or 1080p), whatever its length.</li>
+  <li><strong>remaster-audio</strong> takes <code class="language-plaintext highlighter-rouge">{ "video_url": "https://...", "duration": &lt;seconds&gt;, "keep_dialogue"?, "prompt"?, "avoid"?, "takes"? }</code> with <code class="language-plaintext highlighter-rouge">takes</code> of 1 or 2, and returns the same clip with its new soundtrack.</li>
+</ul>
+
+<p><strong>An image, end to end</strong></p>
+
+<div class="language-http highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="err">POST https://api.hivemindos.app/v1/x402/media-studio/generations.create
+Content-Type: application/json
+
+{ "kind": "image", "model": "flux-dev", "input": { "prompt": "A honeybee on a lavender flower, macro photo" } }
+</span></code></pre></div></div>
+
+<p>The first answer is the 402 with this input’s price ($0.04 when it was read above). Pay it with the same request and <code class="language-plaintext highlighter-rouge">Payment-Signature</code>, as in <a href="#make-a-call">Make a call</a>. Generation runs in the background: the paid answer holds the generation’s id and <code class="language-plaintext highlighter-rouge">followUp.apiKey</code>. Collect the picture with that key:</p>
+
+<div class="language-http highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="err">POST https://api.hivemindos.app/v1/services/media-studio/invoke
+Authorization: Bearer &lt;followUp.apiKey&gt;
+Idempotency-Key: &lt;unique&gt;
+Content-Type: application/json
+
+{ "operationId": "generations.get", "pathParameters": { "generationId": "&lt;the id in the paid answer&gt;" } }
+</span></code></pre></div></div>
+
+<p>Poll it until the generation is done; it then links to the image or video files.</p>
+
+<p><strong>Funded HivemindOS agents buy images only, under the $1 per-call cap.</strong></p>
 
 <h2 id="collect-a-background-result">Collect a background result</h2>
 

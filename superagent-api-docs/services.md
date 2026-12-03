@@ -321,7 +321,7 @@ Availability depends on the account and deployment. This table lists stable ids;
 | Integration | `integration-broker` | Connect calendars and remote tool servers while HivemindOS protects their credentials. |
 | Media | `x-studio` | Create, review, and package social content workflows. |
 | Media | `x-transcript` | Create transcripts and structured knowledge from X media. |
-| Media | `media-studio` | Generate and manage production-ready media. |
+| Media | `media-studio` | Generate and manage production-ready media: images, video and a new soundtrack for a clip. Also sold per call with no key ([models and prices](pay-per-call.html#media-studio)). |
 | Media | `managed-media` | Generate media across the full hosted catalog with automatic exact-model fallback — image, video, audio, lip-sync, edit, upscale, and 3D. |
 | Media | `photo-keyworder` | Analyze photos and create searchable metadata. |
 | Platform | `app-hosting` | Publish static sites and managed dynamic apps. |
