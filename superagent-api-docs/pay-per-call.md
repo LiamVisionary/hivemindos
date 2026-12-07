@@ -15,7 +15,7 @@ Content-Type: application/json
 { "prompt": "Minimal flat bee logo, black and honey-yellow" }
 ```
 
-1. The first answer is HTTP 402 with a `Payment-Required` header, priced from your input. If the input is wrong, you get HTTP 400 instead, before any payment is asked for.
+1. The first answer is HTTP 402 with a `Payment-Required` header, priced from your input. If the input is wrong, the 402 is priced for the documented example and names the problem in `inputProblem`; sent with a payment, that input is refused with HTTP 400 before the payment is checked, so it is never charged.
 2. Check the exact amount against your spend controls (a person paying from their own wallet approves it there). Then send the same request again with `Payment-Signature`. Any x402 v2 client does this step for you.
 3. The call runs. On success the payment settles and you get the result, with an `x402` block holding the receipt id and transaction. On failure you get `x402.charged: false` and the payment is never taken, so you can try the same payment again.
 
@@ -23,7 +23,7 @@ Sending the same signed payment again within 30 minutes returns the same answer.
 
 ## The whole thing in code, with no key
 
-The published no-key snippet (row 118). It buys one `onchain-intelligence/tokens.brief` read at $0.05, the catalog's own example input. Charged only if the call succeeds.
+The published no-key snippet (row 118). It buys one `onchain-intelligence/tokens.brief` read, the catalog's own example input: it asks unpaid first, reads the live price from the 402's `accepts[0].amount`, prints what the call will spend and stops above a $0.05 cap before anything is signed. Charged only if the call succeeds.
 
 <video src="https://hivemindos.app/superagent-api/x402-demo.mp4" poster="https://hivemindos.app/superagent-api/x402-demo-poster.jpg" width="1920" height="1080" controls muted playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:12px"></video>
 
@@ -38,20 +38,20 @@ import { ExactEvmScheme } from "@x402/evm";
 import { wrapFetchWithPaymentFromConfig } from "@x402/fetch";
 import { privateKeyToAccount } from "viem/accounts";
 
+const url = "https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.brief";
+const ask = { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ chain: "base", tokenAddress: "0x4ed4e862860bed51a9570b96d89af5e1b0efefed" }) };
+// First ask unpaid: the 402 names the live price in accepts[0].amount (USDC, 6 decimals). Nothing is signed yet.
+const quote = await fetch(url, ask);
+if (quote.status !== 402) throw new Error(`expected the 402 price, got ${quote.status}`);
+const usd = Number(JSON.parse(atob(quote.headers.get("payment-required")!)).accepts[0].amount) / 1e6;
+console.log(`This call will spend $${usd} USDC on Base (your cap: $0.05).`);
+if (usd > 0.05) throw new Error("The price is over your cap: nothing was paid.");
 const payer = privateKeyToAccount(process.env.X402_PAYER_PRIVATE_KEY as `0x${string}`);
 const paidFetch = wrapFetchWithPaymentFromConfig(fetch, {
   schemes: [{ network: "eip155:8453", client: new ExactEvmScheme(payer) }],
-  // The most one payment may be: the cap its spend controls set. Never turn spend controls off.
-  spendControls: { maxAmountPerPayment: "$0.05" },
+  spendControls: { maxAmountPerPayment: "$0.05" }, // the most one payment may be; never turn spend controls off
 });
-
-// The 402 names the exact amount; spend controls and the on-chain daily cap decide, and a buyer approves in their own wallet.
-const response = await paidFetch("https://api.hivemindos.app/v1/x402/onchain-intelligence/tokens.brief", {
-  method: "POST",
-  headers: { "content-type": "application/json" },
-  body: JSON.stringify({ chain: "base", tokenAddress: "0x4ed4e862860bed51a9570b96d89af5e1b0efefed" }),
-});
-const result = await response.json();
+const result = await (await paidFetch(url, ask)).json();
 // Paid: result.x402 holds charged, receiptId, transaction, requestSha256 and responseSha256.
 // Failed: result.x402.charged is false and the payment is never taken.
 ```
@@ -108,6 +108,7 @@ The amounts above are dated examples. The price you pay is the one in your own 4
 **Lengths and options**
 
 - **Kling v3.0 Pro** takes `duration` in whole seconds from 3 to 15 (5 if you leave it out), `generate_audio` (`true` if you leave it out; `false` makes a silent clip for less) and `aspect_ratio` of `16:9`, `9:16` or `1:1`. Any other length or shape is refused with HTTP 400 before a payment is asked for.
+- **Seedance 2, Seedance 2 Mini and Seedance 2 Omni** take `duration` in whole seconds from 4 to 15 and are priced by it; any other length is refused with a 400 before you pay. Leave it out and you get the model's own default length, priced the same way.
 - **Veo 3.1** is priced per clip, by resolution (720p or 1080p), whatever its length.
 - **remaster-audio** takes `{ "video_url": "https://...", "duration": <seconds>, "keep_dialogue"?, "prompt"?, "avoid"?, "takes"? }` with `takes` of 1 or 2, and returns the same clip with its new soundtrack.
 

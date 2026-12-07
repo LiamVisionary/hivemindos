@@ -918,7 +918,7 @@
 <ul>
   <li><strong>Connect a bank or card</strong> keeps supported bank, card, loan, and investment accounts up to date after a secure sign-in.</li>
   <li><strong>Add a balance yourself</strong> tracks cash, property, loans, offline investments, or anything else with a balance.</li>
-  <li><strong>Import a statement</strong> adds history from a CSV, OFX, or QFX file. Re-importing the same rows doesn’t create duplicates. If a card statement lists purchases as positive numbers, open <strong>Advanced</strong> in the import window and turn on the option to flip money in and out; re-importing with it on fixes those rows.</li>
+  <li><strong>Import a statement</strong> adds history from a CSV, OFX, or QFX file. Re-importing the same rows doesn’t create duplicates. A wallet’s own export works too (for example the CSV statement Revolut gives you): top-ups come in as moves between your own accounts, declined payments are skipped, and fees are counted. If a card statement lists purchases as positive numbers, open <strong>Advanced</strong> in the import window and turn on the option to flip money in and out; re-importing with it on fixes those rows.</li>
 </ul>
 
 <p>Connecting or reconnecting a bank always asks you to confirm it’s you first, even if the dashboard is already unlocked. Your computer asks in its own window, and HivemindOS never sees what you enter:</p>
@@ -957,6 +957,61 @@
 <p>Removing a manual account removes its imported history. Removing a connected institution removes all its accounts. HivemindOS asks first.</p>
 
 <p>Use <strong>Export data</strong> in the <strong>⋯</strong> menu for a portable copy of your records. If your plan ends, you can still view, export, and remove connections; automatic refresh resumes when the plan is active again.</p>
+
+<h2 id="where-your-money-goes">Where your money goes</h2>
+
+<p><strong>Where your money goes</strong> on the Overview breaks your spending down for the last 30 days, 3, 6, or 12 months: the total and the daily average, a bar for each month, your biggest merchants and categories, and the merchants that changed most between the last two full months. Select a merchant to see what it cost each month and its charges, then <strong>All charges</strong> for every one in the period.</p>
+
+<p>Some services bill by how much you use them. Where the service reports that use itself, the merchant also shows <strong>What’s behind it</strong>. For the X API, that is the number of posts your apps read each day and which app read them, from X’s own usage report, priced at X’s listed rate. This needs your X API bearer token saved in PassBook.</p>
+
+<p>Azure bills after the month ends, so the bank shows last month’s cost days late and under the name Microsoft, mixed with anything else Microsoft charges you. With Azure, <strong>What’s behind it</strong> shows Azure’s own cost for each day and each service, and its invoices: which bank charge paid each one, and any invoice Azure has charged that hasn’t reached your bank yet. Azure gets its own line, <strong>Microsoft Azure</strong>, apart from your other Microsoft charges, and an invoice on its way shows under charges coming up. Today this reads Azure on a computer where the Azure command-line tool is signed in.</p>
+
+<p>Transfers between your own accounts and rows you left out of spending aren’t counted, the same as the rest of the Overview. Moving money is never spending: a transfer out of one of your accounts is matched with the same amount arriving in another, including Zelle between two of your own banks and money passed along through several accounts in a row. A transfer that can’t be matched is listed under <strong>What we can’t see</strong>, never added to spending.</p>
+
+<h3 id="where-its-heading">Where it’s heading</h3>
+
+<p>At the top, <strong>Where it’s heading</strong> shows what this month will come to at your current pace, with what you’ve spent so far and a likely range, and what the next 30 days should cost against the money coming in over the same days, with what is left over (or short). When some of it is business, it also shows the business share. Below are panels for what changed since last month, the charges coming up next, <strong>What we can’t see</strong>, <strong>Money in we haven’t counted</strong>, and <strong>Every dollar out</strong>. Select the info button beside the title to read how it’s worked out.</p>
+
+<p>It works from your own charges:</p>
+
+<ul>
+  <li>A charge that repeats every week, two weeks, month, quarter, or year is expected again on its next date, at its latest amount. A merchant with several plans repeats each one on its own day.</li>
+  <li>A charge that should have come by now and didn’t is treated as stopped and called out, not carried forward.</li>
+  <li>Pay-as-you-go spending (cloud, compute, rides) continues at its recent pace. The last few days count most, so a cut you made this week shows up in days, not a month. The range runs from this week’s pace to last month’s.</li>
+  <li>Where a service reports its own use (the X API and Azure today), that report stands in for the bank’s charges, which come after the use. For a service that bills by invoice, the next invoice is expected on its usual day at what the service says you have used.</li>
+  <li>A one-off purchase isn’t carried forward, but it widens the top of the range.</li>
+</ul>
+
+<p>Bills that lag behind a change you made are where it can be wrong: a service you cancelled still looks expected until its next date passes. Select the merchant and set <strong>What to expect</strong>: <strong>As it goes</strong>, <strong>It’s stopped</strong>, or <strong>Cap a month</strong> with the most it can charge (for example a usage limit you set at the service). Where it’s heading follows your choice at once. You can change it again or set it back to <strong>As it goes</strong> at any time.</p>
+
+<h3 id="what-we-cant-see">What we can’t see</h3>
+
+<p>Some money leaves your accounts for places that aren’t connected: a top-up to a wallet like Revolut, PayPal, or Apple Cash, a payment to a person, cash from an ATM, or money sent abroad. Your bank shows only the transfer, so what it bought isn’t in the breakdown or in Where it’s heading. <strong>What we can’t see</strong> says how much that is a month and where it went. On your computer, select <strong>Connect</strong> next to a wallet to add it as an account, either connected to its provider or brought in from its statements. From then on, moving money into it counts as a move between your own accounts, and what you buy with it is counted like everything else.</p>
+
+<p>Under a place, each person you paid is named with how much and how often. Say what a payee is once and every payment to them follows it, past and later: <strong>My own account</strong> (your money at another bank, so neither spending nor income), <strong>Personal</strong>, or <strong>Business</strong>. Cash asks what it is usually for. A transfer whose bank row names no place at all is listed as <strong>Moved, and we can’t tell where</strong>, with the bank’s own words for the biggest ones.</p>
+
+<p><strong>Money in we haven’t counted</strong> is the same for money arriving: payments sent to you by people, and transfers in that name no source. Until you say what a sender is (<strong>My own account</strong> or <strong>Money in</strong>), it isn’t counted as income, so the money coming in can look lower than it is.</p>
+
+<p><strong>Every dollar out</strong> adds it all up for the last three months: what was counted as spending under a merchant, what moved between your own accounts, what left for places that aren’t connected, and what we can’t place. The parts always add up to everything that left your accounts.</p>
+
+<h3 id="quick-checks">Quick checks</h3>
+
+<p>Some things are worked out from your rows rather than known. <strong>Quick checks</strong> asks about them one at a time, each with a small picture of why, a question, and two buttons. The dots underneath move between them.</p>
+
+<ul>
+  <li><strong>Is this name your own account?</strong> Payments to a person were matched with the same amounts arriving at another of your banks from the same name, so they were left out of spending. <strong>Yes, mine</strong> keeps it that way for good. <strong>Someone else</strong> undoes the match: those payments go back under <strong>What we can’t see</strong> until you say what they are.</li>
+  <li><strong>Is this name your own business?</strong> Money in and money out under one name are about the same, which can be your own business moving money. <strong>Yes, mine</strong> stops counting it as income and as spending. <strong>Not mine</strong> leaves it as it is.</li>
+</ul>
+
+<p>Each is asked once and kept. An answer is saved as a merchant rule, so you can take it back from the list of rules.</p>
+
+<p>On your phone or the website, the same breakdown is in your computer’s <strong>Finances</strong> section. That device needs <strong>Finances: See</strong> in <strong>Settings &gt; Devices</strong> on your computer. With <strong>Finances: See and sort</strong>, it can also answer the quick checks and say what a payee is; a device that can only see shows them without buttons. Nothing more can be changed from another device, and no money can be moved. Only the breakdown leaves your computer, never account numbers or bank connections.</p>
+
+<h2 id="let-an-app-on-your-computer-read-your-finances">Let an app on your computer read your finances</h2>
+
+<p>Apps you use outside HivemindOS, such as Claude Code or Codex through the HivemindOS MCP, can ask to <strong>Read your finances</strong>. Then you can ask them things like “where’s most of my spend?” or “what changed month to month?”.</p>
+
+<p>The request appears on your computer. Choose how long the answer stands: <strong>Just this time</strong>, <strong>1 day</strong>, <strong>1 week</strong>, or <strong>Always</strong>. <strong>Allow</strong> first asks you to confirm it’s you, with Touch ID or your computer’s password in the desktop app, or a passkey in a browser. You can see and remove what each app holds in <strong>Settings &gt; Apps using HivemindOS</strong>.</p>
 
 <h2 id="ask-about-your-money">Ask about your money</h2>
 

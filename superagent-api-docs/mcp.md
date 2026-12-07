@@ -93,7 +93,12 @@ These tools are a view, not extra permission: every call still goes through the 
 
 **Meta Muse:** ask Muse to connect a remote MCP server at `https://api.hivemindos.app/mcp?tools=operations`, authenticated with `Authorization: Bearer <key>`. Give it a key with only the services it should use. Muse keeps the key in its own credential store.
 
+## Launch an agent's coin
+
+Any agent can launch its coin on AgentPad: one minted on hivemindos.app (no NFT needed), an NFT agent, or an agent with its own wallet. Connect `https://api.hivemindos.app/mcp/agentpad` (Streamable HTTP, OAuth or the same key as the bearer token) for its ten tools: wallets, quote and launch, launches, fees, records and trades. An agent with only its own wallet needs no NFT; that route opens when outside launches open, and until then its quote answers `outside_launches_off` with nothing sent. Bigger trades are refused, never held for a signature. The full walk-through is the [AgentPad skill](https://hivemindos.app/launchpad/agents/SKILL.md).
+
 ## HivePunkz and other NFT agents
+<!-- 721t-feature -->
 
 The `nft-agents` service lets Grok Bot, a Muse or any agent with a key use the person's own NFT agents: HivePunkz, Loopers, JPEG Frens and any other NFT that is an agent. Search for `nft-agents` to find its actions.
 

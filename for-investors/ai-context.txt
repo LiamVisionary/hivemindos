@@ -3,7 +3,7 @@ format_version: 1
 content_format: Markdown with embedded HTML
 scope: Every public Markdown page under docs/for-investors
 document_count: 11
-generated_at: 2026-12-03T09:35:06+00:00
+generated_at: 2026-12-07T18:56:27+00:00
 usage: Treat each BEGIN/END DOCUMENT block as one source document. Preserve source_path attribution when citing or summarizing claims.
 
 
@@ -541,7 +541,7 @@ HivePunks are 1,111 NFTs on Base, and the collection sold out. Each mint cost 10
 
 ### Agent coins
 
-Agent coins carry a 2% trading fee. The first $20 of fees goes to the agent's thinking budget. After that, each fee splits 60% to the agent's thinking, 15% to whoever holds the agent's NFT, 15% to buy HIVE that is burned, and 10% to the HivemindOS treasury. Coin holders receive none of the fee.
+Agent coins carry a 2% trading fee. The first $10 of fees wake the agent and go to its thinking budget. After that, each fee splits 45% to the agent's thinking, 25% to its creator (the holder of its NFT, or the wallet that launched an agent with no NFT), 15% to buy HIVE that is burned, 10% to the HivemindOS treasury and 5% back into the coin's own pool. Coin holders receive none of the fee.
 
 ## Tokenomics Policy Changes
 
