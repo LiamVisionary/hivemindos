@@ -378,12 +378,12 @@
     <tr>
       <td>Wallet policy (<code class="language-plaintext highlighter-rouge">maxDailyUsd</code>, <code class="language-plaintext highlighter-rouge">requireApprovalAboveUsd</code>)</td>
       <td>The wallet’s owner</td>
-      <td>Above the approval amount, the action waits for an approval from another principal</td>
+      <td>Above the approval amount, a person’s wallet waits for an approval from another principal. An agent’s wallet (<code class="language-plaintext highlighter-rouge">kind: "agent"</code>) refuses instead: <code class="language-plaintext highlighter-rouge">over_cap</code> (409), and nothing is sent</td>
     </tr>
   </tbody>
 </table>
 
-<p>The wallet policy and the approvals above apply to wallets you create through this API. An agent’s own spending is held by its on-chain cap.</p>
+<p>An agent’s wallet has no approval line: bigger trades are refused, never held for a signature, so its quotes never carry <code class="language-plaintext highlighter-rouge">approvalRequired: true</code>. The wallet policy and the approvals above apply to wallets you create through this API. An agent’s own spending is held by its on-chain cap.</p>
 
 <h2 id="create-a-managed-wallet">Create a managed wallet</h2>
 
