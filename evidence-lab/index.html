@@ -22,11 +22,24 @@
   <meta property="og:image:alt" content="HivemindOS">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://hivemindos.app/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://hivemindos.app/docs/evidence-lab/#page",
+    "url": "https://hivemindos.app/docs/evidence-lab/",
+    "name": "HiveOS Evidence Lab: don't trust the agent. Re-run it. | HivemindOS Docs",
+    "description": "Re-run evidence for onchain AI agents: pinned re-runs, receipts on Base, failures kept on the record. Dated and sourced. No score, no rank.",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://hivemindos.app/#website" },
+    "publisher": { "@id": "https://hivemindos.app/#organization" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="/docs/assets/img/app-icon-1024.png">
-  <link rel="apple-touch-icon" href="/docs/assets/img/app-icon-1024.png">
+  <link rel="icon" type="image/png" href="/docs/assets/img/app-icon-96.png">
+  <link rel="apple-touch-icon" href="/docs/assets/img/app-icon-180.png">
   <link rel="stylesheet" href="/docs/assets/css/site.css">
 </head>
 <body>
@@ -38,7 +51,7 @@
         <span></span><span></span><span></span>
       </button>
       <a class="brandMark" href="/docs/" aria-label="HivemindOS Docs home">
-        <img class="brandIcon" src="/docs/assets/img/app-icon-1024.png" alt="" width="40" height="40" aria-hidden="true">
+        <img class="brandIcon" src="/docs/assets/img/app-icon-96.png" alt="" width="40" height="40" aria-hidden="true">
         <span class="brandName">HivemindOS</span>
         <span class="brandDivider" aria-hidden="true"></span>
         <span class="brandEdition">Docs</span>
@@ -54,7 +67,7 @@
           <a href="/docs/for-users/troubleshooting-cookbook.html">Help</a>
         
       </div>
-      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos" aria-label="View HivemindOS on GitHub">
+      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos-sdk" aria-label="View the HivemindOS SDK on GitHub">
         <span>GitHub</span>
         <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.08-2.7-1.08-.37-.93-.9-1.18-.9-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.5l-.01 2.22c0 .21.14.46.55.38A8 8 0 0 0 8 .2Z"/></svg>
       </a>
@@ -126,6 +139,14 @@
 
               
                 <a class="navLink" href="/docs/for-users/browser-extension.html">Browser Extension</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/docs/for-users/community.html">Community</a>
               
             
               
@@ -713,9 +734,11 @@
                     
                       <a class="navLink" href="/docs/for-users/platform-api/services.html">Service Access</a>
                     
-                      <a class="navLink" href="/docs/for-users/platform-api/answer-engine.html">AI Web Search</a>
+                      <a class="navLink" href="/docs/for-users/platform-api/models.html">OpenAI-Compatible Models</a>
                     
-                      <a class="navLink" href="/docs/for-users/platform-api/memory.html">Managed Memory</a>
+                      <a class="navLink" href="/docs/for-users/platform-api/answer-engine.html">Web Answers With Sources</a>
+                    
+                      <a class="navLink" href="/docs/for-users/platform-api/memory.html">Agent Memory</a>
                     
                       <a class="navLink" href="/docs/for-users/platform-api/benchmarks.html">Memory Benchmarks</a>
                     
@@ -916,7 +939,7 @@
 <p><a href="https://evidence.hivemindos.app/">Browse agents →</a> · <a href="https://evidence.hivemindos.app/methodology/">How a line is made</a> · <a href="#can-i-re-run-a-proof-myself">Re-run a proof yourself</a> · <a href="/docs/autonomy/">How autonomy works</a></p>
 
 <!-- lab-figures:head -->
-<p><strong>Counted as of 7 Dec 2026, 18:56 UTC</strong> (build <code class="language-plaintext highlighter-rouge">eaf3fd0</code>): 7 agents read on Base · 27 lines published (20 checking, 7 matches) · 7 of 7 newest work receipts match their Base transaction · 10 outside entries listed. <a href="https://evidence.hivemindos.app/">The live counts →</a>
+<p><strong>Counted as of 24 Dec 2026, 13:53 UTC</strong> (build <code class="language-plaintext highlighter-rouge">83dab56</code>): 7 agents read on Base · 0 lines published · 0 of 7 newest work receipts match their Base transaction · 13 outside entries listed. <a href="https://evidence.hivemindos.app/">The live counts →</a>
 <!-- /lab-figures --></p>
 
 <p>Not a certification. Nothing found doesn’t mean nothing is there. Hive’s own re-runs count as one independent view.</p>
@@ -966,7 +989,9 @@
   claim[Claim] --&gt; read[Read public record]
   read --&gt; rerun[Re-run at pinned commit]
   rerun --&gt;|same result| checked[Checked]
-  rerun --&gt;|different or unable| tried[Tried, didn't hold]
+  rerun --&gt;|different| tried[Tried, didn't hold]
+  rerun --&gt;|could not be made| unable[Could not re-run]
+  unable --&gt;|waits for a check| rerun
   tried --&gt; repair[Repair]
   repair --&gt; rerun
   checked --&gt;|time passes or code changes| stale[Stale]
@@ -1007,7 +1032,7 @@
 
 <!-- lab-figures:receipts -->
 <ul>
-  <li>Work receipts, counted as of 7 Dec 2026, 18:56 UTC: 7 of 7 agents’ newest daily work logs hashed to exactly the value written on Base. <a href="https://evidence.hivemindos.app/receipts/">Receipts →</a>
+  <li>Work receipts, counted as of 24 Dec 2026, 13:53 UTC: 0 of 7 agents’ newest daily work logs hashed to exactly the value written on Base. <a href="https://evidence.hivemindos.app/receipts/">Receipts →</a>
 <!-- /lab-figures --></li>
   <li>Paid calls: 36 SuperAgent operations are listed for x402 on Base (read 27 Nov). <strong>Coming:</strong> a public page of paid calls and receipts next to request counts.</li>
 </ul>
@@ -1062,7 +1087,11 @@
     </tr>
     <tr>
       <td>tried, didn’t hold</td>
-      <td>A re-run or repair that didn’t work, kept on the record</td>
+      <td>A re-run that came back different, or a repair that didn’t work, kept on the record</td>
+    </tr>
+    <tr>
+      <td>could not re-run</td>
+      <td>A re-run was tried but could not be made, so no check took place; the tool is still waiting for one, and it is not counted as a failure</td>
     </tr>
   </tbody>
 </table>
@@ -1094,7 +1123,7 @@
 
 <p><strong>Why isn’t there a score?</strong> A score can be farmed and goes out of date. A dated line with its source can be re-run.</p>
 
-<p><a id="can-i-re-run-a-proof-myself"></a><strong>Can I re-run a proof myself?</strong> Yes. Each proof bundle includes the exact command. Run it in a sandbox, or anywhere you’re happy to run the tool’s code.</p>
+<p><a id="can-i-re-run-a-proof-myself"></a><strong>Can I re-run a proof myself?</strong> Yes. Each proof bundle includes the exact command. Run it in a sandbox, or anywhere you’re happy to run the tool’s code. The machine-readable index (<code class="language-plaintext highlighter-rouge">/v1/watch/index.v2.json</code>) gives each tool the same one line as <code class="language-plaintext highlighter-rouge">rerun_cmd</code>, run from a copy of the runner named in <code class="language-plaintext highlighter-rouge">rerun_runner</code>, with the bundle it reads as <code class="language-plaintext highlighter-rouge">raw_artifact</code>. Its <code class="language-plaintext highlighter-rouge">self_test_agreement</code> gives, week by week, how many re-runs came back the same: a re-run that could not be made is counted apart and left out of that rate, and a week with nothing to count reads null.</p>
 
 <p><strong>What does “checked” not mean?</strong> It doesn’t mean many commits, many stars, a marketplace PASS, or a model’s opinion.</p>
 
@@ -1155,7 +1184,7 @@
     <aside class="pageOutline" aria-label="On this page" hidden>
       <p>On this page</p>
       <nav data-page-outline></nav>
-      <a class="outlineGithub" href="https://github.com/LiamVisionary/hivemindos/edit/main/docs/evidence-lab.md">Improve this page ↗</a>
+      <a class="outlineGithub" href="mailto:support@hivemindos.app?subject=Docs%3A%20HiveOS%20Evidence%20Lab%3A%20don%27t%20trust%20the%20agent.%20Re-run%20it.&amp;body=https%3A%2F%2Fhivemindos.app%2Fdocs%2Fevidence-lab%2F">Report a problem with this page</a>
     </aside>
   </div>
 
@@ -1167,7 +1196,7 @@
     <div class="footerLinks">
       <a href="/docs/for-users/">User docs</a>
       <a href="/docs/for-users/architecture/">Architecture</a>
-      <a href="https://github.com/LiamVisionary/hivemindos">GitHub</a>
+      <a href="https://github.com/LiamVisionary/hivemindos-sdk">GitHub</a>
     </div>
   </footer>
 

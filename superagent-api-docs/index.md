@@ -1,4 +1,4 @@
-# HivemindOS SuperAgent API
+# Quickstart: Agent Memory, Models And Tools
 
 > https://hivemindos.app/superagent-api/docs/ · Markdown version: https://hivemindos.app/superagent-api/docs/index.md
 
@@ -6,9 +6,9 @@
 <div markdown="1">
 <p class="eyebrow">SuperAgent API</p>
 
-# Build with the HivemindOS backend
+# One API for agent memory, models and tools
 
-<p class="lede">Add agents, memory, data, wallets, trading, media, and workflows to your own product.</p>
+<p class="lede">Add agents, memory, web search, models, media, wallets and workflows to your own product.</p>
 
 <div class="actionRow">
   <a href="#quickstart">Make your first call</a>
@@ -28,7 +28,9 @@ It does **not** control a user's computer or open a desktop session.
 | Private and confidential bases | `https://api.hivemindos.app/v1/private` and `https://api.hivemindos.app/v1/confidential` ([what they include](privacy.html)) |
 | Remote MCP | [`https://api.hivemindos.app/mcp`](https://api.hivemindos.app/mcp) |
 | OpenAPI 3.1 contract | [`https://api.hivemindos.app/v1/openapi.json`](https://api.hivemindos.app/v1/openapi.json) (every route; [`/openapi.json`](https://api.hivemindos.app/openapi.json) lists only the x402-paid and free ones, for x402 directories) |
-| TypeScript package | `@hivemindos/sdk` |
+| OpenAI-compatible models | `https://api.hivemindos.app/v1/model` ([how to use it](models.html)) |
+| TypeScript SDK | [hivemindos-sdk on GitHub](https://github.com/LiamVisionary/hivemindos-sdk) (install line below; not on npm yet) |
+| These docs as plain text | [`llms.txt`](https://hivemindos.app/superagent-api/docs/llms.txt) lists every guide; [`llms-full.txt`](https://hivemindos.app/superagent-api/docs/llms-full.txt) holds them all |
 
 ## Quickstart
 
@@ -50,7 +52,7 @@ To create a key in code, install the SDK:
 npm install https://github.com/LiamVisionary/hivemindos-sdk/releases/download/v1.7.0/hivemindos-sdk-1.7.0.tgz
 ```
 
-This installs the built SDK from its GitHub release. It works with npm, pnpm and yarn, and is imported as `@hivemindos/sdk`. The API also works with any HTTPS client.
+This installs the built SDK from its GitHub release, because it is not in the npm registry yet. The line works with npm, pnpm and yarn, and the package is imported as `@hivemindos/sdk`. The API also works with any HTTPS client.
 
 This key can list services and run research, and nothing else:
 
@@ -132,7 +134,7 @@ A failure may also include `code`, `operationId`, `metric`, and `retryAfterSecon
 
 ### Or connect an agent with MCP
 
-Add `https://api.hivemindos.app/mcp` as a remote Streamable HTTP server and send the key in a protected `Authorization` header. The agent gets nine tools: four for its memory (remember, recall, forget, list), then list services, search allowed actions, read, and act, and `hive_submit_idea`, which submits a person's wallet-signed idea for a new HivemindOS agent (it answers that intake is not open until idea intake opens). See [Connect an agent with MCP](mcp.html).
+Add `https://api.hivemindos.app/mcp` as a remote Streamable HTTP server. Sign in with OAuth when your app asks, or send the key in a protected `Authorization` header. The agent gets nine tools: four for its memory (remember, recall, forget, list), then list services, search allowed actions, read, and act, and `hive_submit_idea`, which submits a person's wallet-signed idea for a new HivemindOS agent (it answers that intake is not open until idea intake opens). See [Connect an agent with MCP](mcp.html).
 
 If your agent supports reusable skills, download [the SuperAgent API `SKILL.md`](https://hivemindos.app/superagent-api/SKILL.md) so it can keep managing keys, limits, funding, and tests.
 
@@ -155,7 +157,12 @@ If your agent supports reusable skills, download [the SuperAgent API `SKILL.md`]
   <div class="docCard">
     <h3>Add long-term memory</h3>
     <p>Save facts and decisions, find them later, and answer from them.</p>
-    <a href="memory.html">Use managed memory</a>
+    <a href="memory.html">Use agent memory</a>
+  </div>
+  <div class="docCard">
+    <h3>Call any model</h3>
+    <p>Point an OpenAI client at one address and choose from hundreds of chat models.</p>
+    <a href="models.html">Use the models endpoint</a>
   </div>
   <div class="docCard">
     <h3>Store application data</h3>
@@ -179,12 +186,12 @@ If your agent supports reusable skills, download [the SuperAgent API `SKILL.md`]
   </div>
 </div>
 
-The catalog spans 33 stable service ids. The authenticated service catalog and capability registry are the source of truth: each capability has a stable operation id, access selector, method, path, approval mode, and run support.
+The catalog lists every service with a stable id; the current counts are on [hivemindos.app/superagent-api](https://hivemindos.app/superagent-api/). The authenticated service catalog and capability registry are the source of truth: each capability has a stable operation id, access selector, method, path, approval mode, and run support.
 
 ## All guides
 
 - Start: [agent setup](agent-setup.html), [authentication and API keys](authentication.html), [pay per call with x402](pay-per-call.html), [rewards and the Hall](rewards.html), [MCP](mcp.html), [per-endpoint limits](limits.html)
-- Build: [services](services.html), [AI web search](answer-engine.html), [memory](memory.html), [memory benchmarks](benchmarks.html), [capabilities and agents](capabilities-agents.html), [Hive Compute and testnet assets](compute-faucet.html), [files and connections](files-connections.html), [databases](databases.html), [wallets and trading](wallets-trading.html), [runs and webhooks](runs-webhooks.html)
+- Build: [services](services.html), [OpenAI-compatible models](models.html), [web answers with sources](answer-engine.html), [agent memory](memory.html), [memory benchmarks](benchmarks.html), [capabilities and agents](capabilities-agents.html), [Hive Compute and testnet assets](compute-faucet.html), [files and connections](files-connections.html), [databases](databases.html), [wallets and trading](wallets-trading.html), [runs and webhooks](runs-webhooks.html)
 - Operate: [privacy tiers](privacy.html), [projects and isolation](projects-security.html), [usage and audit](usage-audit.html)
 - Reference: [endpoints and scopes](reference.html)
 

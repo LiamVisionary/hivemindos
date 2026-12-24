@@ -19,6 +19,11 @@ Never put the key in a URL or request body. A browser or mobile client should ca
 
 The remote MCP at `https://api.hivemindos.app/mcp` uses the same key. See [MCP](mcp.html).
 
+## Call it from a browser
+
+CORS is open: the API answers any origin, so a web page can call it directly. A key in a web page can be read by everyone
+who opens it, so keep keys on your server, or let each person sign in with their own account.
+
 ## Create the first key
 
 The quickest way is the [console](https://hivemindos.app/superagent-api/console/#keys) or [agent setup](agent-setup.html). To do it through the API, use an existing HivemindOS credit token once. This is the only request that accepts `X-HivemindOS-Credit-Token` instead of a bearer key.

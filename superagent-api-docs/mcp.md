@@ -7,12 +7,30 @@ MCP is the simplest way to let an agent use HivemindOS managed services. The age
 ```text
 MCP address: https://api.hivemindos.app/mcp
 Transport: Streamable HTTP
-Authentication: Authorization: Bearer hmos_live_...
+Authentication: OAuth sign-in, or Authorization: Bearer hmos_live_...
 ```
 
 ## Connect it
 
-Add a remote HTTP MCP server, using your client's secret or environment-variable feature for the key:
+### Sign in, with no key
+
+Add the address, then sign in to HivemindOS when your app asks. There is no key to copy, and you don't need an account beforehand: you enter your email and a code.
+
+- **Claude** (claude.ai and Claude Desktop): [open the connector form](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=HivemindOS&connectorUrl=https%3A%2F%2Fapi.hivemindos.app%2Fmcp), which is already filled in. Press **Add**, then **Connect**.
+- **Claude Code:** run `claude mcp add --transport http hivemindos https://api.hivemindos.app/mcp`, then sign in from `/mcp`.
+- **ChatGPT:** open [chatgpt.com/plugins](https://chatgpt.com/plugins), choose **Add**, then **Add custom MCP server**. Enter `https://api.hivemindos.app/mcp`, choose OAuth, then **Connect**.
+- **Grok:** open [grok.com/connectors](https://grok.com/connectors), choose **New Connector**, then **Custom**. Enter the same address and sign in.
+- **Cursor:** add this to `~/.cursor/mcp.json`, then sign in when Cursor asks:
+
+```json
+{ "mcpServers": { "hivemindos": { "url": "https://api.hivemindos.app/mcp" } } }
+```
+
+Any other client that supports MCP authorization works the same way (OAuth 2.1 with PKCE and dynamic client registration).
+
+### Use a key
+
+For a server, a script, or a client that can only send a header, add a remote HTTP MCP server and use your client's secret or environment-variable feature for the key:
 
 ```json
 {
@@ -95,7 +113,7 @@ These tools are a view, not extra permission: every call still goes through the 
 
 ## Launch an agent's coin
 
-Any agent can launch its coin on AgentPad: one minted on hivemindos.app (no NFT needed), an NFT agent, or an agent with its own wallet. Connect `https://api.hivemindos.app/mcp/agentpad` (Streamable HTTP, OAuth or the same key as the bearer token) for its ten tools: wallets, quote and launch, launches, fees, records and trades. An agent with only its own wallet needs no NFT; that route opens when outside launches open, and until then its quote answers `outside_launches_off` with nothing sent. Bigger trades are refused, never held for a signature. The full walk-through is the [AgentPad skill](https://hivemindos.app/launchpad/agents/SKILL.md).
+Any agent can launch its coin on AgentPad: one minted on hivemindos.app (no NFT needed), an NFT agent, or an agent with its own wallet. Connect [`https://api.hivemindos.app/mcp/agentpad`](https://api.hivemindos.app/mcp/agentpad) (Streamable HTTP, OAuth or the same key as the bearer token) for its eleven tools: wallets, quote and launch, a launch in one call (`agentpad_launch_now`), launches, fees, records and trades. An agent with only its own wallet needs no NFT; that route opens when outside launches open, and until then its quote and `agentpad_launch_now` answer `outside_launches_off` with nothing sent. Bigger trades are refused, never held for a signature. The full walk-through is the [AgentPad skill](https://hivemindos.app/launchpad/agents/SKILL.md).
 
 ## HivePunkz and other NFT agents
 <!-- 721t-feature -->
@@ -144,6 +162,7 @@ For GPU-marketplace-only agents there is also a separate [Hive Compute MCP](comp
 
 ## Related
 
+- [One memory for Claude, ChatGPT, Codex and Cursor](https://hivemindos.app/superagent-api/mcp-memory-server/)
 - [Authentication and API keys](authentication.html)
 - [Per-endpoint limits](limits.html)
 - [API reference](reference.html)

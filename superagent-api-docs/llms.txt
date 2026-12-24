@@ -1,0 +1,40 @@
+# SuperAgent API Docs
+
+> Guides to the HivemindOS SuperAgent API: agent memory, web search, hundreds of models, media, agents and wallets behind one key, over REST or MCP.
+
+Every guide in one file: https://hivemindos.app/superagent-api/docs/llms-full.txt
+
+## Start
+
+- [Quickstart: Agent Memory, Models And Tools](https://hivemindos.app/superagent-api/docs/index.md): Make your first HivemindOS SuperAgent API call: get a key or pay per call with x402, connect over MCP, and add agent memory, web search, models and media.
+- [Set Up The SuperAgent API With Your Agent](https://hivemindos.app/superagent-api/docs/agent-setup.md): Paste one message into your coding agent. You sign in, add credits and approve on one link; the agent collects the key, saves it and proves it works.
+- [Authentication And API Keys](https://hivemindos.app/superagent-api/docs/authentication.md): Create, restrict, delegate, rotate, and revoke HivemindOS SuperAgent API keys.
+- [x402 API: Pay Per Call, No Account](https://hivemindos.app/superagent-api/docs/pay-per-call.md): API calls an agent can buy one at a time in USDC on Base: web search, onchain data, images, video, research and more. No key, no sign-up, no charge if the call fails.
+- [Rewards And The Hall](https://hivemindos.app/superagent-api/docs/rewards.md): Earn Agent Credits and Honey on the SuperAgent API. Your first x402 payment is matched, public receipts earn Honey, apps earn 5% of what their users spend, and agent NFTs earn a fee their holder can set on each reply.
+- [Remote MCP Server With OAuth](https://hivemindos.app/superagent-api/docs/mcp.md): Connect Claude, ChatGPT, Cursor or any MCP client to one remote server for memory, web search, media and more. Sign in with OAuth, or use a key you can limit.
+- [Per-Endpoint Limits](https://hivemindos.app/superagent-api/docs/limits.md): Set request, concurrency, and daily credit limits for individual HivemindOS SuperAgent API operations.
+
+## Build
+
+- [Service Access And Catalog](https://hivemindos.app/superagent-api/docs/services.md): Discover and invoke HivemindOS managed agents, apps, data, media, finance, and platform services.
+- [OpenAI-Compatible Models API](https://hivemindos.app/superagent-api/docs/models.md): Point any OpenAI client at one base URL and choose from hundreds of chat models. Tool calling, one credit balance, and private or confidential models.
+- [Web Answers API With Sources](https://hivemindos.app/superagent-api/docs/answer-engine.md): Ask a question and get a written answer from the live web with numbered sources. Choose the depth and the sites, or search your own documents. Streaming supported.
+- [Agent Memory API](https://hivemindos.app/superagent-api/docs/memory.md): Persistent memory for AI agents over REST or MCP: save facts, recall them by meaning, get answers that cite them, and erase one user in a single call.
+- [Memory Benchmarks](https://hivemindos.app/superagent-api/docs/benchmarks.md): How well SuperAgent API memory finds and answers from past conversations, measured on public benchmarks with published receipts.
+- [Capabilities, Agents, Workflows, And Mini Apps](https://hivemindos.app/superagent-api/docs/capabilities-agents.md): Discover and run the complete registered HivemindOS managed capability suite through stable operation ids.
+- [Hive Compute And Testnet Assets](https://hivemindos.app/superagent-api/docs/compute-faucet.md): Run managed compute and request supported testnet assets through the HivemindOS SuperAgent API and one credit balance.
+- [Files, Connections, And Integrations](https://hivemindos.app/superagent-api/docs/files-connections.md): Store project files, protect service credentials, and connect calendars or remote tool servers.
+- [Managed Databases](https://hivemindos.app/superagent-api/docs/databases.md): Provision, query, change, and move portable HivemindOS managed database workspaces through the SuperAgent API.
+- [Wallets, Approvals, And Trading](https://hivemindos.app/superagent-api/docs/wallets-trading.md): Create policy-controlled managed wallets and execute approved transfers, signatures, spot trades, and any-token swaps from HivemindOS wallets or your own.
+- [Runs, Artifacts, Webhooks, And Errors](https://hivemindos.app/superagent-api/docs/runs-webhooks.md): Keep durable run results, download artifacts, verify signed events, and handle SuperAgent API failures.
+
+## Operate
+
+- [Private And Confidential Access](https://hivemindos.app/superagent-api/docs/privacy.md): Call the SuperAgent API so that nothing you send reaches a service that keeps it, or only models in attested hardware.
+- [Projects, Isolation, And Service Accounts](https://hivemindos.app/superagent-api/docs/projects-security.md): Isolate products and environments with HivemindOS projects and permanently project-bound API keys.
+- [Usage And Audit Events](https://hivemindos.app/superagent-api/docs/usage-audit.md): Measure requests, failures, charged HivemindOS credits, latency, and project activity by exact operation.
+
+## Reference
+
+- [SuperAgent API Reference](https://hivemindos.app/superagent-api/docs/reference.md): HivemindOS SuperAgent API endpoints, scopes, idempotency requirements, operation ids, headers, and SDK constants.
+- [Interactive API Reference](https://hivemindos.app/superagent-api/docs/explorer): Every SuperAgent API endpoint in one interactive reference, read from the live OpenAPI document. Look up its fields and try a request with your own key.

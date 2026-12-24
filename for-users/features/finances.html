@@ -22,11 +22,24 @@
   <meta property="og:image:alt" content="HivemindOS">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://hivemindos.app/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://hivemindos.app/docs/for-users/features/finances#page",
+    "url": "https://hivemindos.app/docs/for-users/features/finances",
+    "name": "Finances | HivemindOS Docs",
+    "description": "See accounts, activity, investments, debts, budgets, goals, alerts, and trusted agent access in one private financial workspace.",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://hivemindos.app/#website" },
+    "publisher": { "@id": "https://hivemindos.app/#organization" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="/docs/assets/img/app-icon-1024.png">
-  <link rel="apple-touch-icon" href="/docs/assets/img/app-icon-1024.png">
+  <link rel="icon" type="image/png" href="/docs/assets/img/app-icon-96.png">
+  <link rel="apple-touch-icon" href="/docs/assets/img/app-icon-180.png">
   <link rel="stylesheet" href="/docs/assets/css/site.css">
 </head>
 <body>
@@ -38,7 +51,7 @@
         <span></span><span></span><span></span>
       </button>
       <a class="brandMark" href="/docs/" aria-label="HivemindOS Docs home">
-        <img class="brandIcon" src="/docs/assets/img/app-icon-1024.png" alt="" width="40" height="40" aria-hidden="true">
+        <img class="brandIcon" src="/docs/assets/img/app-icon-96.png" alt="" width="40" height="40" aria-hidden="true">
         <span class="brandName">HivemindOS</span>
         <span class="brandDivider" aria-hidden="true"></span>
         <span class="brandEdition">Docs</span>
@@ -54,7 +67,7 @@
           <a href="/docs/for-users/troubleshooting-cookbook.html">Help</a>
         
       </div>
-      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos" aria-label="View HivemindOS on GitHub">
+      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos-sdk" aria-label="View the HivemindOS SDK on GitHub">
         <span>GitHub</span>
         <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.08-2.7-1.08-.37-.93-.9-1.18-.9-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.5l-.01 2.22c0 .21.14.46.55.38A8 8 0 0 0 8 .2Z"/></svg>
       </a>
@@ -126,6 +139,14 @@
 
               
                 <a class="navLink" href="/docs/for-users/browser-extension.html">Browser Extension</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/docs/for-users/community.html">Community</a>
               
             
               
@@ -713,9 +734,11 @@
                     
                       <a class="navLink" href="/docs/for-users/platform-api/services.html">Service Access</a>
                     
-                      <a class="navLink" href="/docs/for-users/platform-api/answer-engine.html">AI Web Search</a>
+                      <a class="navLink" href="/docs/for-users/platform-api/models.html">OpenAI-Compatible Models</a>
                     
-                      <a class="navLink" href="/docs/for-users/platform-api/memory.html">Managed Memory</a>
+                      <a class="navLink" href="/docs/for-users/platform-api/answer-engine.html">Web Answers With Sources</a>
+                    
+                      <a class="navLink" href="/docs/for-users/platform-api/memory.html">Agent Memory</a>
                     
                       <a class="navLink" href="/docs/for-users/platform-api/benchmarks.html">Memory Benchmarks</a>
                     
@@ -911,6 +934,25 @@
 
 <p>It starts empty. Add only the accounts you want HivemindOS to track.</p>
 
+<h2 id="use-it-anywhere-with-or-without-the-desktop-app">Use it anywhere, with or without the desktop app</h2>
+
+<p>Finances works on the website and in the phone app on its own. You don’t need the desktop app or a computer that stays on.</p>
+
+<ul>
+  <li><strong>On the website:</strong> open <strong>More → Finances</strong> in the chat, or pin it to the side rail.</li>
+  <li><strong>On your phone:</strong> open <strong>Finances</strong> from the side menu.</li>
+</ul>
+
+<p>You don’t need to sign in to start. Without an account, or in a browser that can’t use passkeys, what you add is kept in that browser only. Sign in and unlock PassBook in the same browser, and it comes into your account.</p>
+
+<p>Signed in, the first time, choose <strong>Start with your passkey</strong>. Everything you add is sealed with your PassBook key on that device before it’s saved to your HivemindOS account, so it opens on any device where you sign in and unlock PassBook, and only there. HivemindOS keeps only the sealed copy. On the phone, PassBook opens on the website for a moment and sends the key back to the app.</p>
+
+<p>Accounts, activity, categories and merchant rules, budgets and goals, statement imports, exports, <strong>Where your money goes</strong>, and the business books all work the same way everywhere. Connecting a bank or card opens the secure connection window beside the page and comes back when it’s done. Statement imports are free on every plan; automatic bank updates come with a plan.</p>
+
+<p><strong>Already set up in the desktop app?</strong> Open Finances there and choose <strong>Keep in my account</strong>. Your books are sealed on your computer and kept in step with your account, so the same Finances open on the website and your phone. Choose <strong>Turn off</strong> at any time to stop.</p>
+
+<p><strong>Ask about your money</strong>, <strong>Agent access</strong>, and a bank connection with your own keys are in the desktop app for now. <strong>What’s behind it</strong> (a service’s own usage report behind its bill) is read on a computer, so without one it isn’t shown.</p>
+
 <h2 id="add-your-accounts">Add your accounts</h2>
 
 <p>Choose <strong>Add account</strong>, then pick one:</p>
@@ -936,23 +978,60 @@
 
 <p>Automatic updates are included with HivemindOS Plus, Pro, and Max. Without a plan, you can pick one during setup without losing your place, or keep using manual balances and statement imports. Self-hosted installations can use their own bank connection under <strong>Advanced</strong>.</p>
 
-<p>Connected accounts refresh when you open Finances if they are more than a few minutes old. Use the refresh button next to <strong>Add account</strong> for the latest balances now. A connection that needs attention shows on its account card and in the watchlist.</p>
+<p>Connected accounts refresh when you open Finances if they are more than a few minutes old. Use the refresh button next to <strong>Add account</strong> for the latest balances now. A connection that needs attention shows on its account card and under <strong>Needs you</strong>.</p>
 
 <h2 id="find-your-way-around">Find your way around</h2>
 
-<p>Finances has four sections: <strong>Overview</strong>, <strong>Activity</strong>, <strong>Accounts</strong>, and <strong>Plans</strong>. Importing, exporting, merchant rules, agent access, preferences, and your own bank connection are in the <strong>⋯</strong> menu next to <strong>Add account</strong>.</p>
+<p>Finances has six sections: <strong>Overview</strong>, <strong>Spending</strong>, <strong>Activity</strong>, <strong>Bills</strong>, <strong>Accounts</strong>, and <strong>Books</strong>. Importing, exporting, merchant rules, agent access, preferences, and your own bank connection are in the <strong>⋯</strong> menu next to <strong>Add account</strong>.</p>
 
 <ul>
-  <li><strong>Overview</strong> separates assets from debts, cash from investments and crypto, and settled income from settled spending. It shows your net worth over time, this month compared with the same point last month, and money in and out for recent months. Accounts in another currency stay visible but are not converted or added to your total.</li>
-  <li><strong>Transfers.</strong> When money leaves one of your connected accounts and the same amount arrives in another within a few days, it’s a transfer between your own accounts and doesn’t count as income or spending. Other transfers do count, because they’re usually payments to people or apps. If one is really your own account that isn’t connected, choose <strong>My account</strong> under <strong>Transfers to check</strong> and it’s left out from then on.</li>
-  <li><strong>Repeat charges</strong> lists subscriptions, bills, and usage-billed services found in your activity, with what each costs per month. The watchlist tells you when a fixed-price charge goes up or a new one starts.</li>
-  <li>The <strong>watchlist</strong> flags connection problems, low balances, unusually large purchases, budgets near or over their limit, and upcoming debt payments.</li>
-  <li><strong>Activity</strong> lets you search transactions and fix categories. Your category choice stays when the account refreshes. After changing one, choose <strong>Apply to all</strong> to do the same for every charge from that merchant, now and later. Select a transaction to add a private note, mark it as business, or exclude it from income and spending, for example a refund. <strong>Filters</strong> narrows to one account or category.</li>
+  <li><strong>Overview</strong> opens on your net worth, its line over time, and what it’s made of: cash, investments, crypto, and what you owe. Below it are <strong>Needs you</strong>, this month beside last month with where the money went, and <a href="#the-next-two-weeks">the next two weeks</a> of bills and pay. Accounts in another currency stay visible but are not converted or added to your total.</li>
+  <li><strong>Needs you</strong> is everything waiting on you, each with the button that settles it: an account that will run out before its next bills, a service that charged you after you cancelled it, a bank to reconnect, a low balance, an unusually large purchase, a budget near or over its limit, a price that went up, a new repeat charge, a question about a payment, and suggestions from agents.</li>
+  <li><strong>Transfers.</strong> When money leaves one of your connected accounts and the same amount arrives in another within a few days, it’s a transfer between your own accounts and doesn’t count as income or spending. Other transfers do count on the Overview, because they’re usually payments to people or apps; the month says how much of it they are. If one is really your own account that isn’t connected, choose <strong>Yes, mine</strong> under <strong>Needs you</strong> and it’s left out from then on.</li>
+  <li><strong>Spending</strong> has where your money goes, where it’s heading, your monthly budgets (with suggested limits based on your last three months that you can add in one step), and money in against money out for the last six months.</li>
+  <li><strong>Activity</strong> lets you search transactions and fix categories. Your category choice stays when the account refreshes. After changing one, choose <strong>Apply to all</strong> to do the same for every charge from that merchant, now and later. Select a transaction to add a private note, mark it as business, or exclude it from income and spending, for example a refund. The two menus beside the list narrow it to one account or category.</li>
   <li><strong>Merchant rules</strong> in the <strong>⋯</strong> menu lists every “all charges from this merchant” choice you’ve made. Deleting a rule returns those charges to your bank’s category. A category you set on a single transaction always wins over a rule.</li>
-  <li><strong>Business and personal.</strong> Mark an account as a business account, or mark single transactions or merchants as business. Once anything is marked, the Overview can show all, personal, or business spending.</li>
-  <li><strong>Accounts</strong> groups everything by type. Accounts with a zero balance wait behind a <strong>Show empty accounts</strong> row. Select an account to see holdings, or a debt’s rate, minimum payment, and due date, and to rename it, hide it, or leave it out of net worth. <strong>All holdings</strong> lists every position.</li>
-  <li><strong>Plans</strong> holds monthly category budgets (with suggested limits based on your last three months that you can add in one step), savings and debt-payoff goals (with an optional target date showing the monthly pace), and suggestions from agents. Goals can follow an account balance or be updated by hand.</li>
+  <li><strong>Business and personal.</strong> Mark an account as a business account, or mark single transactions or merchants as business. Once anything is marked, the Overview’s month can show all, personal, or business spending.</li>
+  <li><strong>Bills</strong> shows the cash you should have on the day you pick, what’s coming up until then, and your subscriptions.</li>
+  <li><strong>Accounts</strong> groups everything by type. Accounts with a zero balance wait behind a <strong>Show empty accounts</strong> row. Select an account to see holdings, or a debt’s rate, minimum payment, and due date, and to rename it, hide it, or leave it out of net worth. <strong>All holdings</strong> lists every position. Savings and debt-payoff <strong>Goals</strong> are here too, with an optional target date showing the monthly pace. Goals can follow an account balance or be updated by hand.</li>
+  <li><strong>Books</strong> holds double-entry books for each of your companies, and tax records.</li>
 </ul>
+
+<h3 id="the-next-two-weeks">The next two weeks</h3>
+
+<p>The bottom of the Overview shows what is due each day for the next two weeks, and what those days do to each account.</p>
+
+<ul>
+  <li><strong>Select a day</strong> to see its payments, one card each, under the account they come out of. The bar at the top is the account’s balance that morning, and each payment’s own bar shows how much it takes and what it leaves. When a payment is more than the account holds, the bar turns red and says how much is missing. The arrows go to the payment day before or after.</li>
+  <li><strong>Select an account</strong> to see its whole two weeks as a timeline, balance by balance.</li>
+  <li><strong>Cancel it</strong> opens the service’s own page for cancelling, or the app store’s when that is where you pay, with the steps beside it. For a service we have no page for, it searches for one and gives you an email to send. HivemindOS can’t cancel for you: the service has to do it. When you come back, say it went through and the payment leaves your two weeks and every month after. If the service charges you again, <strong>Needs you</strong> tells you.</li>
+  <li><strong>Not this time</strong> leaves one payment out of the forecast, for example one you know you’ll skip. It doesn’t stop the charge. <strong>Put it back</strong> undoes it.</li>
+</ul>
+
+<p><strong>Before an account runs out,</strong> Needs you says which one, on which day and by how much. A shortfall in the next three days comes first, then the rest of the week. It suggests which of your accounts to move money from, how much, and the last weekday to move it, and it never suggests covering a personal account from a business one. You move the money at your bank; Finances can’t.</p>
+
+<p>Which account a payment comes out of is worked out from its last charge. Payments with no account yet are listed on their own. Balances ahead are an estimate: a charge we haven’t seen before isn’t in them.</p>
+
+<h3 id="your-bookkeeper">Your bookkeeper</h3>
+
+<p>At the bottom of the Overview you can put an agent on your books. It reads what’s ahead and suggests what to cancel, what to move, and what looks wrong. You approve or not.</p>
+
+<ol>
+  <li><strong>Choose who.</strong> One of your own agents, or a new Hive agent made right there with a name you give it.</li>
+  <li><strong>Choose what it thinks with.</strong> Opus 5.5, thinking hard, unless you pick another model. The dots show what each costs beside the others. This model is only for your books; your agent keeps its own for everything else.</li>
+  <li><strong>Choose how often.</strong> Every day, every week, or only when you ask. It checks the first time you open Finances that day or week. If you don’t open Finances, it doesn’t check and nothing is charged.</li>
+  <li><strong>Take a last look</strong> and select <strong>Start</strong>.</li>
+</ol>
+
+<p>A check takes up to a few minutes. You can go anywhere else in HivemindOS meanwhile, and you’re told when it’s done. Its suggestions appear in <strong>Needs you</strong> under its name, each with the reason. Approving one to cancel a payment opens the way to cancel it. It can’t move money, cancel anything, or change your books itself, and it doesn’t repeat a suggestion you’ve turned down.</p>
+
+<p><strong>What it costs.</strong> Each check uses your credits, like a message to the same model in a chat. The last step says about how much, and afterwards the page says what the check came to. If your credits run too low, nothing is charged and you can add more there.</p>
+
+<p><strong>What it reads.</strong> A summary of your balances, bills and spending goes to the company that makes the model you chose. Account numbers, your bank sign-ins, your notes and your records aren’t in it.</p>
+
+<p><strong>Change</strong> picks another agent, model or time, and <strong>Stop it</strong> takes the agent off your books.</p>
+
+<p>Finances shows the logos of well-known merchants and banks. They come with the app, so nothing is looked up and nobody learns who you pay.</p>
 
 <p>Removing a manual account removes its imported history. Removing a connected institution removes all its accounts. HivemindOS asks first.</p>
 
@@ -960,13 +1039,13 @@
 
 <h2 id="where-your-money-goes">Where your money goes</h2>
 
-<p><strong>Where your money goes</strong> on the Overview breaks your spending down for the last 30 days, 3, 6, or 12 months: the total and the daily average, a bar for each month, your biggest merchants and categories, and the merchants that changed most between the last two full months. Select a merchant to see what it cost each month and its charges, then <strong>All charges</strong> for every one in the period.</p>
+<p><strong>Where your money goes</strong> in <strong>Spending</strong> breaks your spending down for the last 30 days, 3, 6, or 12 months: the total and the daily average, a bar for each month, your biggest merchants and categories, and the merchants that changed most between the last two full months. Select a merchant to see what it cost each month and its charges, then <strong>All charges</strong> for every one in the period.</p>
 
 <p>Some services bill by how much you use them. Where the service reports that use itself, the merchant also shows <strong>What’s behind it</strong>. For the X API, that is the number of posts your apps read each day and which app read them, from X’s own usage report, priced at X’s listed rate. This needs your X API bearer token saved in PassBook.</p>
 
 <p>Azure bills after the month ends, so the bank shows last month’s cost days late and under the name Microsoft, mixed with anything else Microsoft charges you. With Azure, <strong>What’s behind it</strong> shows Azure’s own cost for each day and each service, and its invoices: which bank charge paid each one, and any invoice Azure has charged that hasn’t reached your bank yet. Azure gets its own line, <strong>Microsoft Azure</strong>, apart from your other Microsoft charges, and an invoice on its way shows under charges coming up. Today this reads Azure on a computer where the Azure command-line tool is signed in.</p>
 
-<p>Transfers between your own accounts and rows you left out of spending aren’t counted, the same as the rest of the Overview. Moving money is never spending: a transfer out of one of your accounts is matched with the same amount arriving in another, including Zelle between two of your own banks and money passed along through several accounts in a row. A transfer that can’t be matched is listed under <strong>What we can’t see</strong>, never added to spending.</p>
+<p>Transfers between your own accounts and rows you left out of spending aren’t counted. Moving money is never spending: a transfer out of one of your accounts is matched with the same amount arriving in another, including Zelle between two of your own banks and money passed along through several accounts in a row. A transfer that can’t be matched is listed under <strong>What we can’t see</strong>, never added to the spending here.</p>
 
 <h3 id="where-its-heading">Where it’s heading</h3>
 
@@ -996,7 +1075,7 @@
 
 <h3 id="quick-checks">Quick checks</h3>
 
-<p>Some things are worked out from your rows rather than known. <strong>Quick checks</strong> asks about them one at a time, each with a small picture of why, a question, and two buttons. The dots underneath move between them.</p>
+<p>Some things are worked out from your rows rather than known. Finances asks about them under <strong>Needs you</strong> on the Overview, each with a question and two buttons. In your computer’s section on another device they are listed as <strong>Quick checks</strong>.</p>
 
 <ul>
   <li><strong>Is this name your own account?</strong> Payments to a person were matched with the same amounts arriving at another of your banks from the same name, so they were left out of spending. <strong>Yes, mine</strong> keeps it that way for good. <strong>Someone else</strong> undoes the match: those payments go back under <strong>What we can’t see</strong> until you say what they are.</li>
@@ -1037,10 +1116,64 @@
 
 <p>You can remove an agent’s access at any time without changing its other permissions. Agent access also shows access that ends later today and agents you blocked with <strong>Never</strong>. Edit a blocked agent to allow it, or remove it to be asked again.</p>
 
+<h2 id="keep-business-records">Keep business records</h2>
+
+<p>Open <strong>Finances → Records</strong>. You can also choose <strong>Records</strong> in a business you manage. Choose the business and reporting year, then <strong>Add record</strong>. You can start a folder before connecting a bank. Choose the existing company from Books to include its posted December 31 balances. A separate folder with a similar name will have its own records.</p>
+
+<ul>
+  <li>Track expenses you paid personally, company expenses, transfers, funding and income separately. Search settled USD activity by merchant or date to link a transaction once. The documented totals cover the records you entered. Posting to Books is a separate step.</li>
+  <li>Keep one PDF, JPEG, PNG or CSV up to 5 MB per record. Add a separate record for a revised document so you keep the original. Include the version and actual signing dates in the notes.</li>
+  <li>Use the year the record belongs to. A filing for last year can have a deadline this year. For prepaid services, enter the start as the record date and the first day outside coverage as the service end. The remaining amount is a daily estimate for review.</li>
+  <li>Choose <strong>Needs attention</strong> to find missing documents, pending approvals, unreviewed items and deadlines within 30 days or past due. These flags appear when you open Records. Changing a stage doesn’t submit a filing, transfer shares or notify anyone.</li>
+  <li>Open <strong>Year summary</strong> on web or desktop to find <strong>Export year as CSV</strong>. The export includes the index, notes, filenames, linked activity descriptions and any matching year-end balances. Use <strong>Save a copy</strong> on individual files. The general finance export omits business records. Protect downloaded copies and keep backups before removing data or clearing browser storage.</li>
+</ul>
+
+<h3 id="estimate-delaware-franchise-tax">Estimate Delaware franchise tax</h3>
+
+<p>Choose <strong>Tax estimate</strong> on a business you manage or open <strong>Finances → Records</strong> and choose a business and year. The worksheet covers active, non-exempt Delaware stock corporations with a calendar year and one unchanged par-value class. Large filers, multiple classes, LLCs and income taxes are outside its scope.</p>
+
+<ol>
+  <li>Check eligibility and enter formation date, authorized shares and par value. <strong>Use last year’s charter</strong> copies only these three fields from a saved estimate. Check for amendments.</li>
+  <li>Verify issued shares including treasury stock. Check the suggested registered certificate against the entire stock register. Transfers between holders do not change the share count.</li>
+  <li>Enter expected December 31 gross assets in USD. Choose the posted ledger or the December 31 asset records as a starting point. These sources can overlap. <strong>Keep assets updated from the posted ledger</strong> refreshes the projection when you reopen or reload the year. Check unpaid invoices, prepaid services and capitalized property before filing. Reconcile the closing book value to Form 1120 Schedule L.</li>
+  <li>Compare both annual methods, the prorated tax and the report fee. Enter credits already applied to this year. For an overdue year the unpaid scenario assumes a missing report, no payments, a $200 penalty and monthly interest of 1.5% on tax and penalty. Ask Delaware about partial payments, installment charges, adjustments and the actual payoff.</li>
+  <li><strong>Save estimate</strong> stores a snapshot in the company’s private records. Save again to refresh the snapshot. Editing its generated note manually may prevent reuse. <strong>Export estimate</strong> writes one plain-text CSV with inputs, amounts and due date. Keep that file private.</li>
+</ol>
+
+<p>The worksheet uses the <a href="https://corp.delaware.gov/frtaxcalc/">current rates</a> for projections and the Eastern calendar date. Review <a href="https://corp.delaware.gov/paytaxes/">state filing instructions</a> for deadlines and payment requirements. Saving an estimate never files a return, makes a payment or posts an accounting entry.</p>
+
+<h3 id="bring-in-records-from-another-system">Bring in records from another system</h3>
+
+<p>On web and desktop, choose <strong>Add record</strong>. Choose <strong>Create manually</strong> for a blank entry or <strong>Import a file</strong> to browse. You can also drop a file directly onto <strong>Add record</strong> or <strong>Import a file</strong>. A PDF, JPEG, PNG or CSV opens a draft with the file attached. Check its title, category and date before saving. Use the statement importer for CSV transactions.</p>
+
+<p>For a JSON archive, review the business name and count before choosing <strong>Confirm import</strong>. Use a private JSON file up to 32 MB with the format below. Keep the source ID stable for each item. The importer skips existing IDs and repeated files in the same business. It never posts a transaction. Check unreviewed records and link them to bank activity after importing. A signed-in web import checks the copies in your account before displaying a verified count. You can switch views or use another tab while the import runs. Keep the original tab or desktop window open. The progress bar follows you through the app. Saving and reading count encrypted parts, since a file can have several. The last check counts records. Select <strong>View records</strong> to return. You’ll see a completion or interruption notice, plus a system notification if you’re away and notifications are already allowed. After an interruption, unlock Finances and choose the same file to retry.</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hive-business-v1"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"business"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Sample Studio"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"records"</span><span class="p">:</span><span class="w"> </span><span class="p">[{</span><span class="w">
+    </span><span class="nl">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"invoice-104"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"draft"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Printing"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"year"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"expense"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"amount"</span><span class="p">:</span><span class="w"> </span><span class="s2">"32.50"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"date"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-09-03"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"due"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"note"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"transactionId"</span><span class="p">:</span><span class="w"> </span><span class="s2">""</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Use 1 to 1,000 records. Each can also include an <code class="language-plaintext highlighter-rouge">attachment</code> beside <code class="language-plaintext highlighter-rouge">draft</code>, with a <code class="language-plaintext highlighter-rouge">name</code> including its extension and <code class="language-plaintext highlighter-rouge">data</code> as unpadded base64url. These files contain readable financial information. Keep the original somewhere private.</p>
+
 <h2 id="privacy">Privacy</h2>
 
 <ul>
   <li>Financial data stored on your computer is encrypted and private to the current workspace.</li>
+  <li>Finances kept in your account are sealed with your PassBook key on your own device first. HivemindOS stores only the sealed copy of your books and can’t read it. Accounts connected for automatic updates are read through HivemindOS’s secure connection service, the same as on a computer.</li>
   <li>Bank passwords stay in the secure connection window and never reach HivemindOS or its agents.</li>
   <li>Statement files are not shown to agents. Agents see only what their permissions allow.</li>
 </ul>
@@ -1070,7 +1203,7 @@
     <aside class="pageOutline" aria-label="On this page" hidden>
       <p>On this page</p>
       <nav data-page-outline></nav>
-      <a class="outlineGithub" href="https://github.com/LiamVisionary/hivemindos/edit/main/docs/for-users/features/finances.md">Improve this page ↗</a>
+      <a class="outlineGithub" href="mailto:support@hivemindos.app?subject=Docs%3A%20Finances&amp;body=https%3A%2F%2Fhivemindos.app%2Fdocs%2Ffor-users%2Ffeatures%2Ffinances">Report a problem with this page</a>
     </aside>
   </div>
 
@@ -1082,7 +1215,7 @@
     <div class="footerLinks">
       <a href="/docs/for-users/">User docs</a>
       <a href="/docs/for-users/architecture/">Architecture</a>
-      <a href="https://github.com/LiamVisionary/hivemindos">GitHub</a>
+      <a href="https://github.com/LiamVisionary/hivemindos-sdk">GitHub</a>
     </div>
   </footer>
 

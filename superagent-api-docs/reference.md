@@ -91,6 +91,8 @@ Paths are relative to the API base. **Idem** means an `Idempotency-Key` header i
 | `PATCH /api-keys/{id}` | `api_keys:manage`, or the console | Yes | `apiKeys.update` |
 | `GET /requests/outcome?idempotencyKey=` | Any key, for its own requests | No | `requests.outcome.read` |
 | `GET /services` | `services:read` | No | `services.list` |
+| `GET /model/models` | `services:invoke` | No | None: it returns one fixed id |
+| `POST /model/chat/completions` ([OpenAI format](models.html)) | `services:invoke` and `managed-models` access | Optional | `services.invoke.managed-models.chat.create` |
 | `GET /capabilities` | `services:read` | No | `capabilities.list` |
 | `GET /capabilities/{serviceId}` | `services:read` and service access | No | `capabilities.list` |
 | `GET /actions` | `services:read` | No | `actions.list` |

@@ -1,10 +1,14 @@
-# Managed memory and knowledge
+# Agent memory API
 
 > https://hivemindos.app/superagent-api/docs/memory · Markdown version: https://hivemindos.app/superagent-api/docs/memory.md
 
-Cloud Superbrain (`cloud-superbrain`) lets a hosted app remember useful context between calls. It saves facts and decisions, finds them by words or meaning, answers from them with citations, and keeps earlier versions when something changes.
+Give your agents persistent memory: they save what they learn, and find it again by words or by meaning. The service is Cloud Superbrain (`cloud-superbrain`). It saves facts and decisions, answers from them with citations, and keeps earlier versions when something changes.
 
 Each HivemindOS account gets an isolated memory store; no desktop session or Obsidian vault is needed. A project-bound key, or a request for one of your app's end users, gets a brain of its own inside the account, sharing the account's plan and allowance. See [one brain per project or user](#one-brain-per-project-or-user). Use the local [Hive Superbrain](https://hivemindos.app/docs/for-users/whole-brain/brain-services.html) instead when a user's Obsidian vault should stay the editable source of truth.
+
+<a class="memoryDocsCta" href="https://hivemindos.app/superagent-api/console/">Try Cloud Superbrain</a>
+
+**Free:** keyword search and storage within your allowance. **Pay as you go:** semantic recall (1 credit) and Memory Answer (5 credits with the default reader).
 
 ## Costs
 
@@ -340,6 +344,8 @@ const evolved = await hive.services.invokeOperation(
 
 ## Related
 
+- [One memory for Claude, ChatGPT, Codex and Cursor](https://hivemindos.app/superagent-api/mcp-memory-server/)
+- [Compared with Mem0 and Zep](https://hivemindos.app/superagent-api/memory-vs-mem0-zep/)
 - [Memory benchmarks](benchmarks.html)
 - [Authentication and API keys](authentication.html)
 - [Per-endpoint limits](limits.html)

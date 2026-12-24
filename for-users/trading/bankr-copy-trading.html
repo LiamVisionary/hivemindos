@@ -22,11 +22,24 @@
   <meta property="og:image:alt" content="HivemindOS">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://hivemindos.app/og.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://hivemindos.app/docs/for-users/trading/bankr-copy-trading#page",
+    "url": "https://hivemindos.app/docs/for-users/trading/bankr-copy-trading",
+    "name": "Bankr Copy Trading | HivemindOS Docs",
+    "description": "Follow new swaps from a Base wallet with an always-on hosted monitor that executes bounded copies from your Bankr wallet.",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://hivemindos.app/#website" },
+    "publisher": { "@id": "https://hivemindos.app/#organization" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="/docs/assets/img/app-icon-1024.png">
-  <link rel="apple-touch-icon" href="/docs/assets/img/app-icon-1024.png">
+  <link rel="icon" type="image/png" href="/docs/assets/img/app-icon-96.png">
+  <link rel="apple-touch-icon" href="/docs/assets/img/app-icon-180.png">
   <link rel="stylesheet" href="/docs/assets/css/site.css">
 </head>
 <body>
@@ -38,7 +51,7 @@
         <span></span><span></span><span></span>
       </button>
       <a class="brandMark" href="/docs/" aria-label="HivemindOS Docs home">
-        <img class="brandIcon" src="/docs/assets/img/app-icon-1024.png" alt="" width="40" height="40" aria-hidden="true">
+        <img class="brandIcon" src="/docs/assets/img/app-icon-96.png" alt="" width="40" height="40" aria-hidden="true">
         <span class="brandName">HivemindOS</span>
         <span class="brandDivider" aria-hidden="true"></span>
         <span class="brandEdition">Docs</span>
@@ -54,7 +67,7 @@
           <a href="/docs/for-users/troubleshooting-cookbook.html">Help</a>
         
       </div>
-      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos" aria-label="View HivemindOS on GitHub">
+      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos-sdk" aria-label="View the HivemindOS SDK on GitHub">
         <span>GitHub</span>
         <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.08-2.7-1.08-.37-.93-.9-1.18-.9-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.5l-.01 2.22c0 .21.14.46.55.38A8 8 0 0 0 8 .2Z"/></svg>
       </a>
@@ -126,6 +139,14 @@
 
               
                 <a class="navLink" href="/docs/for-users/browser-extension.html">Browser Extension</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/docs/for-users/community.html">Community</a>
               
             
               
@@ -713,9 +734,11 @@
                     
                       <a class="navLink" href="/docs/for-users/platform-api/services.html">Service Access</a>
                     
-                      <a class="navLink" href="/docs/for-users/platform-api/answer-engine.html">AI Web Search</a>
+                      <a class="navLink" href="/docs/for-users/platform-api/models.html">OpenAI-Compatible Models</a>
                     
-                      <a class="navLink" href="/docs/for-users/platform-api/memory.html">Managed Memory</a>
+                      <a class="navLink" href="/docs/for-users/platform-api/answer-engine.html">Web Answers With Sources</a>
+                    
+                      <a class="navLink" href="/docs/for-users/platform-api/memory.html">Agent Memory</a>
                     
                       <a class="navLink" href="/docs/for-users/platform-api/benchmarks.html">Memory Benchmarks</a>
                     
@@ -918,14 +941,14 @@
 <p>There is no card subscription and no separate x402 payer wallet.</p>
 
 <ul>
-  <li>Bankr pays a <strong>$1 Base USDC monitoring minimum</strong> when a monitor activates and every 30 days while it stays active.</li>
-  <li>The $1 pays for monitoring. It is not fee credit.</li>
-  <li>Each verified Live trade, buy or sell, pays <strong>0.45%</strong> of the trade. On top of that, when a Live sale locks in profit, the copy shares <strong>up to 10% of the new profit</strong>, only above its best result so far. The share starts at 10% and you save as you grow: <strong>+2%</strong> once your copies trade $1,000 in 30 days and <strong>+4%</strong> from $10,000. Staking HIVE adds staker savings: <strong>+1%</strong> at Honeybee, <strong>+2%</strong> at Bumblebee and <strong>+3%</strong> from Mason Bee. The lowest rate is 5%. A losing sale pays no profit share, and a copy that dips and recovers pays no share until it beats its earlier high.</li>
+  <li>Paper copies are free. A Live copy pays <strong>$1 for each 30 days</strong>. The first $1 comes out of its first sale, so nothing is paid up front.</li>
+  <li>The $1 pays for watching the trader. It is not fee credit.</li>
+  <li>On a HivemindOS Copy wallet each Live trade, buy or sell, pays <strong>0.45%</strong>. On your own Bankr wallet a trade pays nothing. Both share <strong>up to 10% of new profit</strong> when a Live sale locks it in, only above the copy’s best result so far. The share starts at 10% and you save as you grow: <strong>+2%</strong> once your copies trade $1,000 in 30 days and <strong>+4%</strong> from $10,000. Staking HIVE adds staker savings: <strong>+1%</strong> at Honeybee, <strong>+2%</strong> at Bumblebee and <strong>+3%</strong> from Mason Bee. The lowest rate is 5%. A losing sale pays no profit share, and a copy that dips and recovers pays no share until it beats its earlier high.</li>
   <li>A copy keeps the terms it started on. One started from October 4 to October 20, 2026 pays the profit share alone and nothing on a trade’s size. One started before October 4, 2026 pays 0.5% of each verified copied trade instead of the profit share.</li>
   <li>The minimum executed copy is <strong>$5</strong>. Skipped and failed trades cost $0.</li>
 </ul>
 
-<p>For example, a $100 Live buy pays $0.45. A $200 Live sale that locks in $50 of new profit pays $0.90 for the trade and shares $5 at the 10% rate, or $2.50 at the 5% rate. A monitor with no trades still costs the $1 monitoring minimum for that period.</p>
+<p>For example, on a HivemindOS Copy wallet a $100 Live buy pays $0.45, and a $200 Live sale that locks in $50 of new profit pays $0.90 for the trade and shares $5 at the 10% rate, or $2.50 at the 5% rate. On your own Bankr wallet the buy pays nothing and the sale shares only the profit. A Live copy that has not sold anything has paid no $1.</p>
 
 <p>Under the terms for copies started before October 4, 2026, a verified $1,000 copy paid a $5 fee and a $100 copy paid $0.50.</p>
 
@@ -937,12 +960,12 @@
   <li>Choose or create a Bankr wallet. If your shared env already has a Bankr key, the wizard selects it.</li>
   <li><strong>Continue</strong> verifies the key without showing or changing it. To use a new key, select the pencil, enter it, and <strong>Save</strong>.</li>
   <li>The wallet check confirms the key can sign, without sending a transaction, and shows the Base USDC balance.</li>
-  <li>Fund at least $1 Base USDC for activation, plus enough for the copies you want to allow. Bankr covers Base gas.</li>
+  <li>Fund the wallet with enough Base USDC for the copies you want to allow. Paper needs none. Bankr covers Base gas.</li>
   <li>Choose the target wallet, per-trade cap, UTC daily cap, copy percentage, and maximum slippage.</li>
-  <li>Review the risk and fee terms and give both acknowledgements. Bankr sends the $1, HivemindOS verifies it on Base, and the monitor starts.</li>
+  <li>Review the terms and approve them. A Paper copy has none to approve. Nothing is charged, and the copy starts.</li>
 </ol>
 
-<p>Optional paper mode is available for testing, but it uses the same paid period and doesn’t prove profitability.</p>
+<p>Try any trader on Paper first. It is free, up to 6 Paper copies at a time, and it does not prove a trader will earn.</p>
 
 <h3 id="use-a-safe-bankr-key">Use a safe Bankr key</h3>
 
@@ -955,8 +978,10 @@
 <ul>
   <li>The first scan sets a starting point, so older transactions are never copied.</li>
   <li>For each new eligible swap, the service applies your scale and limits, gets a Bankr quote, checks slippage and the dollar cap, then submits the copy.</li>
+  <li>When the trader swaps into a coin the copy cannot buy, the copy sells the old coin it holds for USDC instead, and the sale says why.</li>
+  <li>On a HivemindOS Copy wallet: when little money is trading in a coin, a sale may lose up to 20% to the price after 30 seconds and up to 35% after 2 minutes, so the coin does not get stuck.</li>
   <li>A transaction hash alone isn’t success. HivemindOS verifies the matching Base swap before recording it as executed.</li>
-  <li>Only then is any profit share worked out, and Bankr sends it in Base USDC. HivemindOS verifies that payment independently.</li>
+  <li>Only then is any profit share worked out, and Bankr sends it in Base USDC. After a Live copy’s first sale it sends the first $1 too. HivemindOS verifies each payment independently.</li>
 </ul>
 
 <p>One Bankr wallet can run up to three active target monitors. Monitors following the same target share one watcher but keep separate keys, limits, and results.</p>
@@ -971,7 +996,7 @@
 
 <h2 id="how-agent-strategies-learn">How Agent strategies learn</h2>
 
-<p>An Agent strategy decides to copy or skip each opportunity, then after 24 hours compares that with the other choice. Learning uses only earlier completed batches of 50 outcomes, can make borderline copies more cautious, and can never override a hard safety rejection.</p>
+<p>An Agent strategy decides to copy or skip each opportunity, then after 24 hours compares that with the other choice. Learning uses only earlier completed batches of 50 outcomes, can make borderline copies more cautious, and can never override a hard safety rejection. It does not block a coin with $20,000 or more in its pool. The safety checks still hold for every coin.</p>
 
 <p>A shared Community Brain learns from anonymous outcomes across all hosted copytraders. It never receives wallets, identities, targets, token addresses, or transactions. A shared insight must keep improving results on old and new practice data and pass a safety review before it changes live behavior, and the previous version can be restored.</p>
 
@@ -986,7 +1011,7 @@
 <p>The bundled <code class="language-plaintext highlighter-rouge">hive-copy-trading</code> skill handles setup, funding, key handling, management, and cancellation. For example:</p>
 
 <blockquote>
-  <p>Set up live Base copy trading for this wallet through Bankr. Copy 10%, cap each copy at $100 and each UTC day at $500, with 0.75% maximum slippage. Show me the current hosted price and ask for the required acknowledgements before charging anything.</p>
+  <p>Set up live Base copy trading for this wallet through Bankr. Copy 10%, cap each copy at $100 and each UTC day at $500, with 0.75% maximum slippage. Show me the current hosted price and ask for the approvals a Live copy needs before you start it.</p>
 </blockquote>
 
 <p>Inside Bankr, ask: <em>install the hive-copy-trading skill from the HivemindOS Skill Browser</em>. Save the dedicated key in Bankr <strong>Settings → Env Vars</strong> as <code class="language-plaintext highlighter-rouge">HIVEMIND_COPY_TRADING_WALLET_KEY</code>.</p>
@@ -1002,12 +1027,20 @@
   </thead>
   <tbody>
     <tr>
-      <td>Usage pending, charging, or verifying</td>
-      <td>The $1 period payment has not activated yet.</td>
+      <td>Free</td>
+      <td>A Paper copy, or a Live copy that has not sold anything yet. No $1 is owed.</td>
     </tr>
     <tr>
-      <td>Usage collected</td>
-      <td>The $1 payment is verified and the monitor is active for its 30-day period.</td>
+      <td>Due</td>
+      <td>The $1 is due. Buys go on for 24 hours, sales always.</td>
+    </tr>
+    <tr>
+      <td>Not buying</td>
+      <td>The $1 was not paid within 24 hours. The copy still sells, and it buys again by itself once the $1 is paid.</td>
+    </tr>
+    <tr>
+      <td>Paid</td>
+      <td>The 30 days are running.</td>
     </tr>
     <tr>
       <td>Executing</td>
@@ -1050,8 +1083,10 @@
   <li>Base only, up to three active monitors per Bankr wallet, new swaps only.</li>
   <li>Ambiguous, failed, unpriced, multi-asset, or sub-$5 copies are skipped.</li>
   <li>Scale, per-trade, UTC daily, slippage, and signal-count limits are enforced by the hosted service.</li>
+  <li>Your slippage limit holds for every trade. In a coin where little money is trading, a sale on a HivemindOS Copy wallet may lose more to the price, as above; a take-profit and a sale you ask for never do.</li>
+  <li>A copy you stop yourself buys nothing new. If Copy sells is on, it still sells when its trader sells, and the copy says so. A copy stopped by an agent, by a Sell, or before copies could do this holds its coins until you sell or resume. Take-profit and stop-loss wait until you resume.</li>
   <li>At most one unsettled live copy and fee per monitor. Ambiguous submissions pause without retrying.</li>
-  <li>Paused monitors don’t start a new paid period. Resuming within a funded period is immediate; resuming after it expires starts the next $1 period.</li>
+  <li>A paused copy is not charged a new $1. Resuming one whose paid 30 days are over makes the next $1 due, and buys go on for 24 hours while it is paid.</li>
 </ul>
 
 <p>See the <a href="https://docs.bankr.bot/">Bankr documentation</a> for Bankr account and API-key setup.</p>
@@ -1072,7 +1107,7 @@
     <aside class="pageOutline" aria-label="On this page" hidden>
       <p>On this page</p>
       <nav data-page-outline></nav>
-      <a class="outlineGithub" href="https://github.com/LiamVisionary/hivemindos/edit/main/docs/for-users/trading/bankr-copy-trading.md">Improve this page ↗</a>
+      <a class="outlineGithub" href="mailto:support@hivemindos.app?subject=Docs%3A%20Bankr%20Copy%20Trading&amp;body=https%3A%2F%2Fhivemindos.app%2Fdocs%2Ffor-users%2Ftrading%2Fbankr-copy-trading">Report a problem with this page</a>
     </aside>
   </div>
 
@@ -1084,7 +1119,7 @@
     <div class="footerLinks">
       <a href="/docs/for-users/">User docs</a>
       <a href="/docs/for-users/architecture/">Architecture</a>
-      <a href="https://github.com/LiamVisionary/hivemindos">GitHub</a>
+      <a href="https://github.com/LiamVisionary/hivemindos-sdk">GitHub</a>
     </div>
   </footer>
 

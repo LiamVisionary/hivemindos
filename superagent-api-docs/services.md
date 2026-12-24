@@ -230,7 +230,7 @@ The registered operations are `catalog.get`, `leads.discover`, `leads.nearby`, a
 
 ### Web Data
 
-`web-data` is a live managed service for facts a page read cannot give you, in 73 lookups: what Google, Bing, Yahoo, Google Maps and Google News show for a search; how often a keyword is searched, related keywords and their trend; a site's backlinks and authority; public TikTok, Instagram, LinkedIn, YouTube, Facebook, Threads, Douyin, Xiaohongshu, Bilibili and Weibo profiles, posts and comments; people and companies by description, a work email or phone number, a company's profile, news and open jobs; Amazon products; stock prices; research papers; and what Perplexity answers to a question. It needs no data-provider account. Every call uses the account's HivemindOS balance.
+`web-data` is a live managed service for facts a page read cannot give you: what Google, Bing, Yahoo, Google Maps and Google News show for a search; how often a keyword is searched, related keywords and their trend; a site's backlinks and authority; public TikTok, Instagram, LinkedIn, Facebook, Threads, Douyin, Xiaohongshu, Bilibili and Weibo profiles, posts and comments; people and companies by description, a work email or phone number, a company's profile, news and open jobs; Amazon products; stock prices; research papers; and what Perplexity answers to a question. It needs no data-provider account. Every call uses the account's HivemindOS balance.
 
 Read what is on offer first. `catalog.get` is free and lists every lookup with the fields it takes and the most it can cost:
 
@@ -316,7 +316,7 @@ Availability depends on the account and deployment. This table lists stable ids;
 | Finance | `managed-trading` | Quote and execute policy-controlled spot trades. |
 | Finance | `universal-swaps` | Swap any token into any other, on one chain or across chains, from a HivemindOS wallet or your own. Spend an amount or receive an exact amount, in fields or plain words. |
 | Integration | `x-api` | Use managed X actions and account workflows. |
-| Integration | `managed-socials` | Schedule and manage social publishing. |
+| Integration | `managed-socials` | Schedule and manage social publishing. Not YouTube: a YouTube video is published by the channel's owner from Socials in HivemindOS and can't be uploaded through the API. |
 | Integration | `outbound-email` | Send and manage outbound email workflows. |
 | Integration | `integration-broker` | Connect calendars and remote tool servers while HivemindOS protects their credentials. |
 | Media | `x-studio` | Create, review, and package social content workflows. |

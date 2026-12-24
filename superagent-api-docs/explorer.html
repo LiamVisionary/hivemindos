@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Interactive API Reference | SuperAgent API Docs</title>
-  <meta name="description" content="Browse every SuperAgent API operation from the live OpenAPI document and try requests with your own key.">
-  <link rel="icon" type="image/png" href="/superagent-api/docs/assets/img/app-icon-1024.png">
+  <meta name="description" content="Every SuperAgent API endpoint in one interactive reference, read from the live OpenAPI document. Look up its fields and try a request with your own key.">
+  <link rel="canonical" href="https://hivemindos.app/superagent-api/docs/explorer">
+  <link rel="icon" type="image/png" href="/superagent-api/docs/assets/img/app-icon-96.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HivemindOS">
   <meta property="og:title" content="Interactive API Reference | SuperAgent API Docs">
-  <meta property="og:description" content="Browse every SuperAgent API operation from the live OpenAPI document and try requests with your own key.">
-  <meta property="og:url" content="https://hivemindos.app/superagent-api/docs/explorer.html">
+  <meta property="og:description" content="Every SuperAgent API endpoint in one interactive reference, read from the live OpenAPI document. Look up its fields and try a request with your own key.">
+  <meta property="og:url" content="https://hivemindos.app/superagent-api/docs/explorer">
   <meta property="og:image" content="https://hivemindos.app/superagent-api/og-docs.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -20,8 +21,11 @@
   <style>
     body { margin: 0; background: #0c0d11; }
     .explorerBar { display: flex; gap: 16px; align-items: center; padding: 10px 16px; font: 500 14px/1.4 system-ui, sans-serif; color: #c9ccd6; border-bottom: 1px solid #23252d; }
-    .explorerBar a { color: #f4c542; text-decoration: none; }
-    .explorerBar a:hover, .explorerBar a:focus-visible { text-decoration: underline; }
+    .explorerIntro { padding: 20px 16px; font: 400 15px/1.6 system-ui, sans-serif; color: #c9ccd6; border-bottom: 1px solid #23252d; }
+    .explorerIntro h1 { margin: 0 0 6px; font-size: 22px; line-height: 1.3; color: #fff; }
+    .explorerIntro p { margin: 0; max-width: 78ch; }
+    .explorerBar a, .explorerIntro a { color: #f4c542; text-decoration: none; }
+    .explorerBar a:hover, .explorerBar a:focus-visible, .explorerIntro a:hover, .explorerIntro a:focus-visible { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -29,6 +33,10 @@
     <a href="/superagent-api/docs/">← SuperAgent API docs</a>
     <span>Live reference from <a href="https://api.hivemindos.app/v1/openapi.json">api.hivemindos.app/v1/openapi.json</a></span>
   </nav>
+  <header class="explorerIntro">
+    <h1>SuperAgent API interactive reference</h1>
+    <p>Every endpoint, with its fields, its answers and a form to try it with your own key. Prefer to read? See the <a href="reference.html">written reference</a>. You can also <a href="mcp.html">connect an agent with MCP</a>, <a href="models.html">call a model with an OpenAI client</a>, or <a href="pay-per-call.html">pay for one call with no account</a>.</p>
+  </header>
   <script id="api-reference" data-url="https://api.hivemindos.app/v1/openapi.json" data-configuration='{"darkMode":true,"hideDarkModeToggle":true,"showDeveloperTools":"never","agent":{"disabled":true},"mcp":{"name":"HivemindOS SuperAgent API","url":"https://api.hivemindos.app/mcp"},"metaData":{"title":"SuperAgent API reference"}}'></script>
   <script src="https://cdn.jsdelivr.net/npm/@scalar/api-reference@1.72.0/dist/browser/standalone.js"></script>
 </body>

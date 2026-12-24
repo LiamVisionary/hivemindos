@@ -22,11 +22,24 @@
   <meta property="og:image:alt" content="HivemindOS SuperAgent API docs, shown as a living colony under a microscope">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://hivemindos.app/superagent-api/og-docs.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://hivemindos.app/superagent-api/docs/wallets-trading#page",
+    "url": "https://hivemindos.app/superagent-api/docs/wallets-trading",
+    "name": "Wallets, Approvals, And Trading | HivemindOS Docs",
+    "description": "Create policy-controlled managed wallets and execute approved transfers, signatures, spot trades, and any-token swaps from HivemindOS wallets or your own.",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://hivemindos.app/#website" },
+    "publisher": { "@id": "https://hivemindos.app/#organization" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="/docs/assets/img/app-icon-1024.png">
-  <link rel="apple-touch-icon" href="/docs/assets/img/app-icon-1024.png">
+  <link rel="icon" type="image/png" href="/docs/assets/img/app-icon-96.png">
+  <link rel="apple-touch-icon" href="/docs/assets/img/app-icon-180.png">
   <link rel="stylesheet" href="/docs/assets/css/site.css">
 </head>
 <body>
@@ -38,7 +51,7 @@
         <span></span><span></span><span></span>
       </button>
       <a class="brandMark" href="/docs/" aria-label="HivemindOS Docs home">
-        <img class="brandIcon" src="/docs/assets/img/app-icon-1024.png" alt="" width="40" height="40" aria-hidden="true">
+        <img class="brandIcon" src="/docs/assets/img/app-icon-96.png" alt="" width="40" height="40" aria-hidden="true">
         <span class="brandName">HivemindOS</span>
         <span class="brandDivider" aria-hidden="true"></span>
         <span class="brandEdition">Docs</span>
@@ -54,7 +67,7 @@
           <a href="/docs/for-users/troubleshooting-cookbook.html">Help</a>
         
       </div>
-      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos" aria-label="View HivemindOS on GitHub">
+      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos-sdk" aria-label="View the HivemindOS SDK on GitHub">
         <span>GitHub</span>
         <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.08-2.7-1.08-.37-.93-.9-1.18-.9-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.5l-.01 2.22c0 .21.14.46.55.38A8 8 0 0 0 8 .2Z"/></svg>
       </a>
@@ -126,6 +139,14 @@
 
               
                 <a class="navLink" href="/docs/for-users/browser-extension.html">Browser Extension</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/docs/for-users/community.html">Community</a>
               
             
               
@@ -713,9 +734,11 @@
                     
                       <a class="navLink" href="/docs/for-users/platform-api/services.html">Service Access</a>
                     
-                      <a class="navLink" href="/docs/for-users/platform-api/answer-engine.html">AI Web Search</a>
+                      <a class="navLink" href="/docs/for-users/platform-api/models.html">OpenAI-Compatible Models</a>
                     
-                      <a class="navLink" href="/docs/for-users/platform-api/memory.html">Managed Memory</a>
+                      <a class="navLink" href="/docs/for-users/platform-api/answer-engine.html">Web Answers With Sources</a>
+                    
+                      <a class="navLink" href="/docs/for-users/platform-api/memory.html">Agent Memory</a>
                     
                       <a class="navLink" href="/docs/for-users/platform-api/benchmarks.html">Memory Benchmarks</a>
                     
@@ -972,7 +995,7 @@
 
 <p>An agent that is a 721T NFT (a HivePunk, a converted NFT, or a new agent HivemindOS keeps) has its own wallet and works on its own. Your agent spends on its own up to its on-chain daily cap: 5 USDC unless you change it, 500 at most. Only the NFT’s holder can change it; agents can’t. It resets when the NFT is sold. An approval line is optional and off unless you set one: with one set, a trade above it waits for your own wallet’s signature; with none, nothing waits for anyone.</p>
 
-<p>An AgentPad agent with a coin wakes once its coin has earned its first $10 in trading fees (the wake-up threshold), all of which pay for its thinking; after that every fee splits 45% to its thinking, 25% to whoever holds the NFT, 15% to buying and burning $HIVE, 10% to HivemindOS and 5% back into the coin’s pool. Launching the coin is free. How to launch one from code: <a href="https://hivemindos.app/launchpad/docs/launch-from-code/">Launch from code</a> in the AgentPad docs.</p>
+<p>An AgentPad agent with a coin wakes once its coin has earned its first $10 in trading fees (the wake-up threshold), all of which pay for its thinking; after that every fee splits 45% to its thinking, 25% to whoever holds the NFT, 15% to buying and burning $HIVE, 10% to HivemindOS and 5% is paid to the coin’s launch wallet, then added to its own pool by HivemindOS’s agents service, locked for good as a position nobody owns. Launching the coin is free. How to launch one from code: <a href="https://hivemindos.app/launchpad/docs/launch-from-code/">Launch from code</a> in the AgentPad docs.</p>
 
 <table>
   <thead>
@@ -1309,7 +1332,7 @@ curl https://api.hivemindos.app/v1/swaps <span class="se">\</span>
 
 <p>Executing fetches a fresh route and checks it against what was approved. It refuses a route that would deliver less than <code class="language-plaintext highlighter-rouge">minimumOutputAmount</code>, and for an exact receive amount it refuses a cost above the approved one plus slippage (1% when you set none). A refused execution spends nothing; get a new quote.</p>
 
-<p>A same-chain swap is done when its transaction lands (<code class="language-plaintext highlighter-rouge">status: "broadcast"</code>). A cross-chain swap starts as <code class="language-plaintext highlighter-rouge">filling</code>. Read it with <code class="language-plaintext highlighter-rouge">GET /v1/swaps/{swapId}</code> until it becomes <code class="language-plaintext highlighter-rouge">filled</code>, <code class="language-plaintext highlighter-rouge">refunded</code>, or <code class="language-plaintext highlighter-rouge">failed</code>; the read includes <code class="language-plaintext highlighter-rouge">routeStatus</code> and, once filled, <code class="language-plaintext highlighter-rouge">destinationTransactionHash</code>. Once the source transaction confirms, a cross-chain fill cannot be cancelled.</p>
+<p>A same-chain swap is done when its transaction lands (<code class="language-plaintext highlighter-rouge">status: "broadcast"</code>). A cross-chain swap starts as <code class="language-plaintext highlighter-rouge">filling</code>. Read it with <code class="language-plaintext highlighter-rouge">GET /v1/swaps/{swapId}</code> until it becomes <code class="language-plaintext highlighter-rouge">filled</code> or <code class="language-plaintext highlighter-rouge">refunded</code>, which are final. <code class="language-plaintext highlighter-rouge">failed</code> means one attempt to fill it failed: it can still be tried again or refunded, so keep reading before you act on it. The read includes <code class="language-plaintext highlighter-rouge">routeStatus</code> and, once filled, <code class="language-plaintext highlighter-rouge">destinationTransactionHash</code>. Once the source transaction confirms, a cross-chain fill cannot be cancelled.</p>
 
 <h3 id="swap-from-your-own-wallet">Swap from your own wallet</h3>
 
@@ -1456,6 +1479,8 @@ curl https://api.hivemindos.app/v1/swaps <span class="se">\</span>
 <span class="k">if</span> <span class="p">(</span><span class="nx">fill</span><span class="p">.</span><span class="nx">ok</span> <span class="o">&amp;&amp;</span> <span class="nx">fill</span><span class="p">.</span><span class="nx">filled</span><span class="p">)</span> <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">fill</span><span class="p">.</span><span class="nx">destinationTransactionHash</span><span class="p">);</span>
 </code></pre></div></div>
 
+<p>Keep reading until <code class="language-plaintext highlighter-rouge">status</code> is <code class="language-plaintext highlighter-rouge">success</code> or <code class="language-plaintext highlighter-rouge">refund</code>: those two are final. <code class="language-plaintext highlighter-rouge">waiting</code>, <code class="language-plaintext highlighter-rouge">depositing</code>, <code class="language-plaintext highlighter-rouge">pending</code> and <code class="language-plaintext highlighter-rouge">submitted</code> mean it is on its way, and after a <code class="language-plaintext highlighter-rouge">failure</code> it can still be tried again or refunded.</p>
+
 <h2 id="credits-versus-wallet-assets">Credits versus wallet assets</h2>
 
 <ul>
@@ -1490,7 +1515,7 @@ curl https://api.hivemindos.app/v1/swaps <span class="se">\</span>
     <aside class="pageOutline" aria-label="On this page" hidden>
       <p>On this page</p>
       <nav data-page-outline></nav>
-      <a class="outlineGithub" href="https://github.com/LiamVisionary/hivemindos/edit/main/docs/for-users/platform-api/wallets-trading.md">Improve this page ↗</a>
+      <a class="outlineGithub" href="mailto:support@hivemindos.app?subject=Docs%3A%20Wallets%2C%20Approvals%2C%20And%20Trading&amp;body=https%3A%2F%2Fhivemindos.app%2Fsuperagent-api%2Fdocs%2Fwallets-trading">Report a problem with this page</a>
     </aside>
   </div>
 
@@ -1502,7 +1527,7 @@ curl https://api.hivemindos.app/v1/swaps <span class="se">\</span>
     <div class="footerLinks">
       <a href="/docs/for-users/">User docs</a>
       <a href="/docs/for-users/architecture/">Architecture</a>
-      <a href="https://github.com/LiamVisionary/hivemindos">GitHub</a>
+      <a href="https://github.com/LiamVisionary/hivemindos-sdk">GitHub</a>
     </div>
   </footer>
 

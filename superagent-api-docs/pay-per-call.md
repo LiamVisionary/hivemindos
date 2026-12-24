@@ -23,7 +23,7 @@ Sending the same signed payment again within 30 minutes returns the same answer.
 
 ## The whole thing in code, with no key
 
-The published no-key snippet (row 118). It buys one `onchain-intelligence/tokens.brief` read, the catalog's own example input: it asks unpaid first, reads the live price from the 402's `accepts[0].amount`, prints what the call will spend and stops above a $0.05 cap before anything is signed. Charged only if the call succeeds.
+The published no-key snippet. It buys one `onchain-intelligence/tokens.brief` read, the catalog's own example input: it asks unpaid first, reads the live price from the 402's `accepts[0].amount`, prints what the call will spend and stops above a $0.05 cap before anything is signed. Charged only if the call succeeds.
 
 <video src="https://hivemindos.app/superagent-api/x402-demo.mp4" poster="https://hivemindos.app/superagent-api/x402-demo-poster.jpg" width="1920" height="1080" controls muted playsinline preload="none" style="display:block;width:100%;height:auto;border-radius:12px"></video>
 
@@ -60,24 +60,49 @@ Pin `@x402` at 2.23.0 or later (clients before then set no spend limit), and set
 
 ## What you can buy
 
-`GET https://api.hivemindos.app/v1/x402` lists every operation for sale, with its price, address, an example input and the input's schema. No key is needed. Today it covers:
+`GET https://api.hivemindos.app/v1/x402` lists every operation for sale, with its price, address, an example input and the input's schema. No key is needed. These are the services in it, each with the id its address uses. That list is always current; this table was checked against it on 24 December 2026.
 
-| Service | Operations |
-|---|---|
-| Hive Research | Token research at Scout, Swarm or Superbrain depth |
-| Token Autopsy | Standard and panel token reports |
-| Wallet Risk | A risk snapshot of a wallet |
-| Reddit VOC | Snapshot and deep voice-of-customer reports |
-| Swarm | Quick and Theater scenario runs |
-| X Studio | Style skills and engagement audits of an X account |
-| MiroShark | Crowd simulations |
-| Testnet faucet | Testnet gas and test stablecoins |
-| Media Studio | Images, video and a new soundtrack for a clip, from ten models: see [Media Studio](#media-studio) below |
-| Photo Keyworder | Keywords, title and description for a photo |
-| SVG Studio | Vectorize, generate, edit and animate SVGs |
-| Lead-gen data | Find local businesses, and enrich them |
+| Service | Id | Operations |
+|---|---|---|
+| Web Data | `web-data` | Web search, Google results, news and research papers, from $0.01 a call: see [Web search with no key](#web-search-with-no-key) below |
+| Onchain Intelligence | `onchain-intelligence` | Token, wallet, perps, exchange flow and prediction market reads, from $0.02 a read |
+| Hive Research | `hive-research` | Token research at Scout, Swarm or Superbrain depth |
+| Token Autopsy | `token-autopsy` | Standard and panel token reports |
+| Wallet Risk | `wallet-risk` | A risk snapshot of a wallet |
+| Reddit VOC | `reddit-voc` | Snapshot and deep voice-of-customer reports |
+| Swarm | `swarm` | Quick and Theater scenario runs |
+| X Studio | `x-studio` | Style skills and engagement audits of an X account |
+| MiroShark | `miroshark` | Crowd simulations |
+| Testnet faucet | `testnet-faucet` | Testnet gas and test stablecoins |
+| Media Studio | `media-studio` | Images, video and a new soundtrack for a clip, from ten models: see [Media Studio](#media-studio) below |
+| Photo Keyworder | `photo-keyworder` | Keywords, title and description for a photo |
+| SVG Studio | `svg-studio` | Vectorize, generate, edit and animate SVGs |
+| Lead-gen data | `leadgen-data` | Find local businesses, and enrich them |
 
 A call costs what the same operation costs an account with no HIVE stake. The price comes from the service when you call, so it is never out of date.
+
+## Web search with no key
+
+Send the search and pay for that one search:
+
+```http
+POST https://api.hivemindos.app/v1/x402/web-data/web.search
+Content-Type: application/json
+
+{ "query": "x402 payment protocol for AI agents", "limit": 5 }
+```
+
+The first answer is the 402 with the price; pay it as in [Make a call](#make-a-call). Each result has a title and an address, with a snippet and the date it was published when the page gives them. This request was quoted at $0.01 on 24 December 2026. The price you pay is the one in your own 402.
+
+| Operation | What comes back |
+|---|---|
+| `web.search` | Up to 20 pages from across the web |
+| `search.results` | The pages Google ranks for a search, in order |
+| `web.news` | Up to 50 news articles, each with its outlet and date |
+| `news.recent` | Up to 50 recent articles on a topic |
+| `research.papers` | Up to 50 papers, each with its authors, year and where to read it |
+
+Swap the operation in the address to use another one. For a written answer with numbered sources instead of results, use [web answers](answer-engine.html), which needs a key.
 
 ## Media Studio
 
@@ -134,7 +159,7 @@ Content-Type: application/json
 
 Poll it until the generation is done; it then links to the image or video files.
 
-**Funded HivemindOS agents buy images only, under the $1 per-call cap.**
+**Funded HivemindOS agents don't buy pictures by themselves yet.** After launch they may buy images only, never above the $1 per-call cap.
 
 ## Collect a background result
 
@@ -180,6 +205,7 @@ Every route describes its input and output for the Coinbase x402 Bazaar, so agen
 
 ## Related
 
+- [Web search with or without an account](https://hivemindos.app/superagent-api/web-search-api/)
 - [Agent setup](agent-setup.html)
 - [Connect with MCP](mcp.html)
 - [API reference](reference.html)

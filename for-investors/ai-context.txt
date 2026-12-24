@@ -3,7 +3,7 @@ format_version: 1
 content_format: Markdown with embedded HTML
 scope: Every public Markdown page under docs/for-investors
 document_count: 11
-generated_at: 2026-12-07T19:11:09+00:00
+generated_at: 2026-12-24T14:18:33+00:00
 usage: Treat each BEGIN/END DOCUMENT block as one source document. Preserve source_path attribution when citing or summarizing claims.
 
 
@@ -55,11 +55,11 @@ As agents get budgets and do more economic work, HivemindOS earns disclosed fees
 | DEX swap | 0.20% platform fee |
 | Supported live stock or tokenized stock execution | 0.10% execution fee |
 | Paid x402 or Veil private-payment execution | 0.50% platform fee |
-| Bankr-managed Base copy trade | $1 monitoring minimum every 30 days, plus 5% to 10% of each new realized profit on verified live copies |
+| Hosted Base copy trade | 0.45% of each trade on a HivemindOS Copy wallet (nothing on a trade from the customer's own Bankr wallet), 5% to 10% of each new realized profit, and $1 for each 30 days of a Live copy, from its first sale; Paper free |
 | Eligible Hyperliquid perp fill | 0.005% builder fee |
 | Qualifying Base x402 transaction | Builder Code attribution; rewards are contingent rather than guaranteed |
 
-This engine should grow only while execution stays competitive, fees stay visible, and settlement success stays high. Ordinary wallet transfers and revenue earned outside HivemindOS stay free. Other Bankr actions (swaps, cross-chain actions, token launches, prediction markets, NFTs, automations) carry no HivemindOS fee; only hosted copy trading does. It charges no fee on trade size: after each copied swap is verified, a share is taken only from new realized profit.
+This engine should grow only while execution stays competitive, fees stay visible, and settlement success stays high. Ordinary wallet transfers and revenue earned outside HivemindOS stay free. Other Bankr actions (swaps, cross-chain actions, token launches, prediction markets, NFTs, automations) carry no HivemindOS fee; only hosted copy trading does. From the customer's own Bankr wallet it charges no fee on trade size: after each copied swap is verified, a share is taken only from new realized profit. A copy on a HivemindOS Copy wallet also pays 0.45% of each trade.
 
 The full rail list, with Robinhood Chain and minimums, is on the [investor overview](index.html#transaction-fees).
 
@@ -541,7 +541,7 @@ HivePunks are 1,111 NFTs on Base, and the collection sold out. Each mint cost 10
 
 ### Agent coins
 
-Agent coins carry a 2% trading fee. The first $10 of fees wake the agent and go to its thinking budget. After that, each fee splits 45% to the agent's thinking, 25% to its creator (the holder of its NFT, or the wallet that launched an agent with no NFT), 15% to buy HIVE that is burned, 10% to the HivemindOS treasury and 5% back into the coin's own pool. Coin holders receive none of the fee.
+Agent coins carry a 2% trading fee. The first $10 of fees wake the agent and go to its thinking budget. After that, each fee splits 45% to the agent's thinking, 25% to its creator (the holder of its NFT, or the wallet that launched an agent with no NFT), 15% to buy HIVE that is burned, 10% to the HivemindOS treasury and 5% is paid to the coin's launch wallet, then added to its own pool by HivemindOS's agents service, locked for good as a position nobody owns. Coin holders receive none of the fee.
 
 ## Tokenomics Policy Changes
 
@@ -621,22 +621,22 @@ Selected transaction fees are live today:
 | DEX swaps | 0.20% | Live platform fee |
 | xStocks, Robinhood Chain Stock Tokens, live Alpaca, and Robinhood Agentic | 0.10% | Live execution fee |
 | Paid x402 and Veil private-payment execution | 0.50% | Live platform fee |
-| Bankr-managed Base copy trades | $1 monitoring minimum every 30 days, plus 5% to 10% of each new realized profit | Live profit share on verified copies |
+| Hosted Base copy trades | 0.45% of each trade on a HivemindOS Copy wallet, 5% to 10% of each new realized profit, and $1 for each 30 days of a Live copy, from its first sale; Paper free | Live trade fee and profit share on verified copies |
 | Eligible local Hyperliquid perp fills | 0.005% | Live builder fee after wallet approval |
 | Base Builder Code attribution on official Base x402 routes | No guaranteed fee | Live attribution with potential ecosystem rewards, analytics, and discovery upside |
 | Ordinary wallet transfers | 0% | Intentionally free |
 | Revenue recorded from outside HivemindOS | 0% | Intentionally free |
 
 - The 0.20%, 0.10%, and 0.50% platform fees have a $0.01 minimum and $10 maximum.
-- Bankr copy trading charges no fee on trade size. Since 2026-10-04 it charges a $1 monitoring minimum every 30 days and a share of each new realized profit on verified live copies. The share is 10% under $1,000 of copied volume in the last 30 days, 8% from $1,000, and 6% from $10,000. HIVE staking takes 1 to 3 points off, and the share never goes below 5%. Copies started before 2026-10-04 keep the terms they started on.
+- Paper copies are free. A Live copy pays $1 for each 30 days, the first out of its first sale, and a share of each new realized profit on verified live copies. On a HivemindOS Copy wallet it also pays 0.45% of each trade; on the customer's own Bankr wallet a trade pays nothing. The share is 10% under $1,000 of copied volume in the last 30 days, 8% from $1,000, and 6% from $10,000. HIVE staking takes 1 to 3 points off, and the share never goes below 5%. Copies keep the rates they started on.
 - Fees are shown before confirmation and collected only after the main action succeeds. Paper trades, rejected actions, research, and unpaid calls are free.
 - Robinhood Chain Stock Tokens are bought and sold with USDG, the chain's dollar stablecoin.
 - [Base Builder Codes](https://docs.base.org/apps/builder-codes/builder-codes) are attribution infrastructure, not a contractual fee. Rewards count only when actually earned.
-- Ordinary Bankr swaps, cross-chain actions, token launches, prediction markets, NFTs, and automations do not create a separate HivemindOS platform fee. Hosted Bankr copy trading is the exception: each copied Base swap is verified, and a share is collected only from new realized profit.
+- Ordinary Bankr swaps, cross-chain actions, token launches, prediction markets, NFTs, and automations do not create a separate HivemindOS platform fee. Hosted Bankr copy trading is the exception: each copied Base swap is verified, a share is collected only from new realized profit, and a copy on a HivemindOS Copy wallet also pays 0.45% of each trade.
 
 ### How large transaction revenue could get
 
-Transaction revenue is eligible volume times the realized take rate, plus partner rewards actually earned. Copy-trading revenue depends on realized profit rather than volume, so it is not part of this table.
+Transaction revenue is eligible volume times the realized take rate, plus partner rewards actually earned. Copy-trading revenue depends on realized profit and on the volume copied from HivemindOS Copy wallets, so it is not part of this table.
 
 Illustrative gross platform-fee sensitivity—not a forecast:
 
@@ -919,11 +919,11 @@ The features below are parts of one customer relationship, not separate business
 | DEX swaps | 0.20% | Live |
 | Supported live stock/tokenized-stock execution | 0.10% | Live |
 | Paid x402 and Veil private-payment execution | 0.50% | Live |
-| Bankr-managed Base copy trades | $1 monitoring minimum every 30 days, plus 5% to 10% of each new realized profit; no fee on trade size | Live after independent execution verification |
+| Hosted Base copy trades | 0.45% of each trade on a HivemindOS Copy wallet (nothing on a trade from the customer's own Bankr wallet), 5% to 10% of each new realized profit, and $1 for each 30 days of a Live copy, from its first sale; Paper free | Live after independent execution verification |
 | Eligible Hyperliquid perp fills | 0.005% | Live builder fee |
 | Base x402 Builder Code | Attribution and potential rewards | Live attribution; rewards not guaranteed |
 
-Users can read how these work in the [Trading guide](../../for-users/trading/) and [Wallets, Honey, And x402](../../for-users/features/wallets-honey-and-x402.html). Other Bankr actions carry no HivemindOS fee; hosted Bankr copy trading is the only exception. Its profit share is 10% under $1,000 of copied volume in the last 30 days, 8% from $1,000, and 6% from $10,000, less 1 to 3 points for HIVE staking, never below 5%. Copies started before 2026-10-04 keep the terms they started on.
+Users can read how these work in the [Trading guide](../../for-users/trading/) and [Wallets, Honey, And x402](../../for-users/features/wallets-honey-and-x402.html). Other Bankr actions carry no HivemindOS fee; hosted copy trading is the only exception. Paper copies are free. Its profit share is 10% under $1,000 of copied volume in the last 30 days, 8% from $1,000, and 6% from $10,000, less 1 to 3 points for HIVE staking, never below 5%. Copies keep the rates they started on.
 
 ## Status and allocation rules
 

@@ -6,27 +6,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0c0d11">
-  <title>HivemindOS SuperAgent API | HivemindOS Docs</title>
-  <meta name="description" content="Use HivemindOS managed agents, apps, data, wallets, trading, and workflows as the backend for another product.">
+  <title>Quickstart: Agent Memory, Models And Tools | HivemindOS Docs</title>
+  <meta name="description" content="Make your first HivemindOS SuperAgent API call: get a key or pay per call with x402, connect over MCP, and add agent memory, web search, models and media.">
   <link rel="canonical" href="https://hivemindos.app/superagent-api/docs/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HivemindOS">
-  <meta property="og:title" content="HivemindOS SuperAgent API | HivemindOS Docs">
-  <meta property="og:description" content="Use HivemindOS managed agents, apps, data, wallets, trading, and workflows as the backend for another product.">
+  <meta property="og:title" content="Quickstart: Agent Memory, Models And Tools | HivemindOS Docs">
+  <meta property="og:description" content="Make your first HivemindOS SuperAgent API call: get a key or pay per call with x402, connect over MCP, and add agent memory, web search, models and media.">
   <meta property="og:url" content="https://hivemindos.app/superagent-api/docs/">
-  <meta name="twitter:title" content="HivemindOS SuperAgent API | HivemindOS Docs">
-  <meta name="twitter:description" content="Use HivemindOS managed agents, apps, data, wallets, trading, and workflows as the backend for another product.">
+  <meta name="twitter:title" content="Quickstart: Agent Memory, Models And Tools | HivemindOS Docs">
+  <meta name="twitter:description" content="Make your first HivemindOS SuperAgent API call: get a key or pay per call with x402, connect over MCP, and add agent memory, web search, models and media.">
   <meta property="og:image" content="https://hivemindos.app/superagent-api/og-docs.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="HivemindOS SuperAgent API docs, shown as a living colony under a microscope">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://hivemindos.app/superagent-api/og-docs.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://hivemindos.app/superagent-api/docs/#page",
+    "url": "https://hivemindos.app/superagent-api/docs/",
+    "name": "Quickstart: Agent Memory, Models And Tools | HivemindOS Docs",
+    "description": "Make your first HivemindOS SuperAgent API call: get a key or pay per call with x402, connect over MCP, and add agent memory, web search, models and media.",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://hivemindos.app/#website" },
+    "publisher": { "@id": "https://hivemindos.app/#organization" }
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="/docs/assets/img/app-icon-1024.png">
-  <link rel="apple-touch-icon" href="/docs/assets/img/app-icon-1024.png">
+  <link rel="icon" type="image/png" href="/docs/assets/img/app-icon-96.png">
+  <link rel="apple-touch-icon" href="/docs/assets/img/app-icon-180.png">
   <link rel="stylesheet" href="/docs/assets/css/site.css">
 </head>
 <body>
@@ -38,7 +51,7 @@
         <span></span><span></span><span></span>
       </button>
       <a class="brandMark" href="/docs/" aria-label="HivemindOS Docs home">
-        <img class="brandIcon" src="/docs/assets/img/app-icon-1024.png" alt="" width="40" height="40" aria-hidden="true">
+        <img class="brandIcon" src="/docs/assets/img/app-icon-96.png" alt="" width="40" height="40" aria-hidden="true">
         <span class="brandName">HivemindOS</span>
         <span class="brandDivider" aria-hidden="true"></span>
         <span class="brandEdition">Docs</span>
@@ -54,7 +67,7 @@
           <a href="/docs/for-users/troubleshooting-cookbook.html">Help</a>
         
       </div>
-      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos" aria-label="View HivemindOS on GitHub">
+      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos-sdk" aria-label="View the HivemindOS SDK on GitHub">
         <span>GitHub</span>
         <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.08-2.7-1.08-.37-.93-.9-1.18-.9-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.5l-.01 2.22c0 .21.14.46.55.38A8 8 0 0 0 8 .2Z"/></svg>
       </a>
@@ -126,6 +139,14 @@
 
               
                 <a class="navLink" href="/docs/for-users/browser-extension.html">Browser Extension</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/docs/for-users/community.html">Community</a>
               
             
               
@@ -713,9 +734,11 @@
                     
                       <a class="navLink" href="/docs/for-users/platform-api/services.html">Service Access</a>
                     
-                      <a class="navLink" href="/docs/for-users/platform-api/answer-engine.html">AI Web Search</a>
+                      <a class="navLink" href="/docs/for-users/platform-api/models.html">OpenAI-Compatible Models</a>
                     
-                      <a class="navLink" href="/docs/for-users/platform-api/memory.html">Managed Memory</a>
+                      <a class="navLink" href="/docs/for-users/platform-api/answer-engine.html">Web Answers With Sources</a>
+                    
+                      <a class="navLink" href="/docs/for-users/platform-api/memory.html">Agent Memory</a>
                     
                       <a class="navLink" href="/docs/for-users/platform-api/benchmarks.html">Memory Benchmarks</a>
                     
@@ -909,9 +932,9 @@
   <div>
     <p class="eyebrow">SuperAgent API</p>
 
-    <h1 id="build-with-the-hivemindos-backend">Build with the HivemindOS backend</h1>
+    <h1 id="one-api-for-agent-memory-models-and-tools">One API for agent memory, models and tools</h1>
 
-    <p class="lede">Add agents, memory, data, wallets, trading, media, and workflows to your own product.</p>
+    <p class="lede">Add agents, memory, web search, models, media, wallets and workflows to your own product.</p>
 
     <div class="actionRow">
   <a href="#quickstart">Make your first call</a>
@@ -956,8 +979,16 @@
       <td><a href="https://api.hivemindos.app/v1/openapi.json"><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/v1/openapi.json</code></a> (every route; <a href="https://api.hivemindos.app/openapi.json"><code class="language-plaintext highlighter-rouge">/openapi.json</code></a> lists only the x402-paid and free ones, for x402 directories)</td>
     </tr>
     <tr>
-      <td>TypeScript package</td>
-      <td><code class="language-plaintext highlighter-rouge">@hivemindos/sdk</code></td>
+      <td>OpenAI-compatible models</td>
+      <td><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/v1/model</code> (<a href="platform-api/models.html">how to use it</a>)</td>
+    </tr>
+    <tr>
+      <td>TypeScript SDK</td>
+      <td><a href="https://github.com/LiamVisionary/hivemindos-sdk">hivemindos-sdk on GitHub</a> (install line below; not on npm yet)</td>
+    </tr>
+    <tr>
+      <td>These docs as plain text</td>
+      <td><a href="https://hivemindos.app/superagent-api/docs/llms.txt"><code class="language-plaintext highlighter-rouge">llms.txt</code></a> lists every guide; <a href="https://hivemindos.app/superagent-api/docs/llms-full.txt"><code class="language-plaintext highlighter-rouge">llms-full.txt</code></a> holds them all</td>
     </tr>
   </tbody>
 </table>
@@ -983,7 +1014,7 @@
 <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm <span class="nb">install </span>https://github.com/LiamVisionary/hivemindos-sdk/releases/download/v1.7.0/hivemindos-sdk-1.7.0.tgz
 </code></pre></div></div>
 
-<p>This installs the built SDK from its GitHub release. It works with npm, pnpm and yarn, and is imported as <code class="language-plaintext highlighter-rouge">@hivemindos/sdk</code>. The API also works with any HTTPS client.</p>
+<p>This installs the built SDK from its GitHub release, because it is not in the npm registry yet. The line works with npm, pnpm and yarn, and the package is imported as <code class="language-plaintext highlighter-rouge">@hivemindos/sdk</code>. The API also works with any HTTPS client.</p>
 
 <p>This key can list services and run research, and nothing else:</p>
 
@@ -1060,7 +1091,7 @@
 
 <h3 id="or-connect-an-agent-with-mcp">Or connect an agent with MCP</h3>
 
-<p>Add <code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/mcp</code> as a remote Streamable HTTP server and send the key in a protected <code class="language-plaintext highlighter-rouge">Authorization</code> header. The agent gets nine tools: four for its memory (remember, recall, forget, list), then list services, search allowed actions, read, and act, and <code class="language-plaintext highlighter-rouge">hive_submit_idea</code>, which submits a person’s wallet-signed idea for a new HivemindOS agent (it answers that intake is not open until idea intake opens). See <a href="platform-api/mcp.html">Connect an agent with MCP</a>.</p>
+<p>Add <code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/mcp</code> as a remote Streamable HTTP server. Sign in with OAuth when your app asks, or send the key in a protected <code class="language-plaintext highlighter-rouge">Authorization</code> header. The agent gets nine tools: four for its memory (remember, recall, forget, list), then list services, search allowed actions, read, and act, and <code class="language-plaintext highlighter-rouge">hive_submit_idea</code>, which submits a person’s wallet-signed idea for a new HivemindOS agent (it answers that intake is not open until idea intake opens). See <a href="platform-api/mcp.html">Connect an agent with MCP</a>.</p>
 
 <p>If your agent supports reusable skills, download <a href="https://hivemindos.app/superagent-api/SKILL.md">the SuperAgent API <code class="language-plaintext highlighter-rouge">SKILL.md</code></a> so it can keep managing keys, limits, funding, and tests.</p>
 
@@ -1085,7 +1116,12 @@
   <div class="docCard">
     <h3>Add long-term memory</h3>
     <p>Save facts and decisions, find them later, and answer from them.</p>
-    <a href="platform-api/memory.html">Use managed memory</a>
+    <a href="platform-api/memory.html">Use agent memory</a>
+  </div>
+  <div class="docCard">
+    <h3>Call any model</h3>
+    <p>Point an OpenAI client at one address and choose from hundreds of chat models.</p>
+    <a href="platform-api/models.html">Use the models endpoint</a>
   </div>
   <div class="docCard">
     <h3>Store application data</h3>
@@ -1109,13 +1145,13 @@
   </div>
 </div>
 
-<p>The catalog spans 33 stable service ids. The authenticated service catalog and capability registry are the source of truth: each capability has a stable operation id, access selector, method, path, approval mode, and run support.</p>
+<p>The catalog lists every service with a stable id; the current counts are on <a href="https://hivemindos.app/superagent-api/">hivemindos.app/superagent-api</a>. The authenticated service catalog and capability registry are the source of truth: each capability has a stable operation id, access selector, method, path, approval mode, and run support.</p>
 
 <h2 id="all-guides">All guides</h2>
 
 <ul>
   <li>Start: <a href="platform-api/agent-setup.html">agent setup</a>, <a href="platform-api/authentication.html">authentication and API keys</a>, <a href="platform-api/pay-per-call.html">pay per call with x402</a>, <a href="platform-api/rewards.html">rewards and the Hall</a>, <a href="platform-api/mcp.html">MCP</a>, <a href="platform-api/limits.html">per-endpoint limits</a></li>
-  <li>Build: <a href="platform-api/services.html">services</a>, <a href="platform-api/answer-engine.html">AI web search</a>, <a href="platform-api/memory.html">memory</a>, <a href="platform-api/benchmarks.html">memory benchmarks</a>, <a href="platform-api/capabilities-agents.html">capabilities and agents</a>, <a href="platform-api/compute-faucet.html">Hive Compute and testnet assets</a>, <a href="platform-api/files-connections.html">files and connections</a>, <a href="platform-api/databases.html">databases</a>, <a href="platform-api/wallets-trading.html">wallets and trading</a>, <a href="platform-api/runs-webhooks.html">runs and webhooks</a></li>
+  <li>Build: <a href="platform-api/services.html">services</a>, <a href="platform-api/models.html">OpenAI-compatible models</a>, <a href="platform-api/answer-engine.html">web answers with sources</a>, <a href="platform-api/memory.html">agent memory</a>, <a href="platform-api/benchmarks.html">memory benchmarks</a>, <a href="platform-api/capabilities-agents.html">capabilities and agents</a>, <a href="platform-api/compute-faucet.html">Hive Compute and testnet assets</a>, <a href="platform-api/files-connections.html">files and connections</a>, <a href="platform-api/databases.html">databases</a>, <a href="platform-api/wallets-trading.html">wallets and trading</a>, <a href="platform-api/runs-webhooks.html">runs and webhooks</a></li>
   <li>Operate: <a href="platform-api/privacy.html">privacy tiers</a>, <a href="platform-api/projects-security.html">projects and isolation</a>, <a href="platform-api/usage-audit.html">usage and audit</a></li>
   <li>Reference: <a href="platform-api/reference.html">endpoints and scopes</a></li>
 </ul>
@@ -1138,7 +1174,7 @@
     <aside class="pageOutline" aria-label="On this page" hidden>
       <p>On this page</p>
       <nav data-page-outline></nav>
-      <a class="outlineGithub" href="https://github.com/LiamVisionary/hivemindos/edit/main/docs/for-users/platform-api.md">Improve this page ↗</a>
+      <a class="outlineGithub" href="mailto:support@hivemindos.app?subject=Docs%3A%20Quickstart%3A%20Agent%20Memory%2C%20Models%20And%20Tools&amp;body=https%3A%2F%2Fhivemindos.app%2Fsuperagent-api%2Fdocs%2F">Report a problem with this page</a>
     </aside>
   </div>
 
@@ -1150,7 +1186,7 @@
     <div class="footerLinks">
       <a href="/docs/for-users/">User docs</a>
       <a href="/docs/for-users/architecture/">Architecture</a>
-      <a href="https://github.com/LiamVisionary/hivemindos">GitHub</a>
+      <a href="https://github.com/LiamVisionary/hivemindos-sdk">GitHub</a>
     </div>
   </footer>
 

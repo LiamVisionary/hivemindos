@@ -6,27 +6,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0c0d11">
-  <title>Connect An Agent With MCP | SuperAgent API Docs</title>
-  <meta name="description" content="Give an MCP-compatible agent safe access to the complete HivemindOS SuperAgent API with one restricted key.">
+  <title>Remote MCP Server With OAuth | SuperAgent API Docs</title>
+  <meta name="description" content="Connect Claude, ChatGPT, Cursor or any MCP client to one remote server for memory, web search, media and more. Sign in with OAuth, or use a key you can limit.">
   <link rel="canonical" href="https://hivemindos.app/superagent-api/docs/mcp">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="HivemindOS">
-  <meta property="og:title" content="Connect An Agent With MCP | SuperAgent API Docs">
-  <meta property="og:description" content="Give an MCP-compatible agent safe access to the complete HivemindOS SuperAgent API with one restricted key.">
+  <meta property="og:title" content="Remote MCP Server With OAuth | SuperAgent API Docs">
+  <meta property="og:description" content="Connect Claude, ChatGPT, Cursor or any MCP client to one remote server for memory, web search, media and more. Sign in with OAuth, or use a key you can limit.">
   <meta property="og:url" content="https://hivemindos.app/superagent-api/docs/mcp">
-  <meta name="twitter:title" content="Connect An Agent With MCP | SuperAgent API Docs">
-  <meta name="twitter:description" content="Give an MCP-compatible agent safe access to the complete HivemindOS SuperAgent API with one restricted key.">
+  <meta name="twitter:title" content="Remote MCP Server With OAuth | SuperAgent API Docs">
+  <meta name="twitter:description" content="Connect Claude, ChatGPT, Cursor or any MCP client to one remote server for memory, web search, media and more. Sign in with OAuth, or use a key you can limit.">
   <meta property="og:image" content="https://hivemindos.app/superagent-api/og-docs.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="HivemindOS SuperAgent API docs, shown as a living colony under a microscope">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://hivemindos.app/superagent-api/og-docs.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "Remote MCP Server With OAuth",
+    "@id": "https://hivemindos.app/superagent-api/docs/mcp#page",
+    "url": "https://hivemindos.app/superagent-api/docs/mcp",
+    "name": "Remote MCP Server With OAuth | SuperAgent API Docs",
+    "description": "Connect Claude, ChatGPT, Cursor or any MCP client to one remote server for memory, web search, media and more. Sign in with OAuth, or use a key you can limit.",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://hivemindos.app/#website" },
+    "publisher": { "@id": "https://hivemindos.app/#organization" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "HivemindOS", "item": "https://hivemindos.app/" },
+      { "@type": "ListItem", "position": 2, "name": "SuperAgent API", "item": "https://hivemindos.app/superagent-api/" },
+      { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://hivemindos.app/superagent-api/docs/" },
+      { "@type": "ListItem", "position": 4, "name": "Remote MCP Server With OAuth", "item": "https://hivemindos.app/superagent-api/docs/mcp" }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/png" href="/superagent-api/docs/assets/img/app-icon-1024.png">
-  <link rel="apple-touch-icon" href="/superagent-api/docs/assets/img/app-icon-1024.png">
+  <link rel="icon" type="image/png" href="/superagent-api/docs/assets/img/app-icon-96.png">
+  <link rel="apple-touch-icon" href="/superagent-api/docs/assets/img/app-icon-180.png">
   <link rel="stylesheet" href="/superagent-api/docs/assets/css/site.css">
 </head>
 <body>
@@ -38,7 +64,7 @@
         <span></span><span></span><span></span>
       </button>
       <a class="brandMark" href="/superagent-api/docs/" aria-label="SuperAgent API Docs home">
-        <img class="brandIcon" src="/superagent-api/docs/assets/img/app-icon-1024.png" alt="" width="40" height="40" aria-hidden="true">
+        <img class="brandIcon" src="/superagent-api/docs/assets/img/app-icon-96.png" alt="" width="40" height="40" aria-hidden="true">
         <span class="brandName">HivemindOS</span>
         <span class="brandDivider" aria-hidden="true"></span>
         <span class="brandEdition">SuperAgent API</span>
@@ -54,7 +80,7 @@
           <a href="https://hivemindos.app/docs/">HivemindOS Docs</a>
         
       </div>
-      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos" aria-label="View HivemindOS on GitHub">
+      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos-sdk" aria-label="View the HivemindOS SDK on GitHub">
         <span>GitHub</span>
         <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.08-2.7-1.08-.37-.93-.9-1.18-.9-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.5l-.01 2.22c0 .21.14.46.55.38A8 8 0 0 0 8 .2Z"/></svg>
       </a>
@@ -154,7 +180,7 @@
               
 
               
-                <a class="navLink" href="/superagent-api/docs/answer-engine.html">AI Web Search</a>
+                <a class="navLink" href="/superagent-api/docs/models.html">OpenAI-Compatible Models</a>
               
             
               
@@ -162,7 +188,15 @@
               
 
               
-                <a class="navLink" href="/superagent-api/docs/memory.html">Managed Memory</a>
+                <a class="navLink" href="/superagent-api/docs/answer-engine.html">Web Answers With Sources</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/memory.html">Agent Memory</a>
               
             
               
@@ -293,12 +327,31 @@
 
 <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>MCP address: https://api.hivemindos.app/mcp
 Transport: Streamable HTTP
-Authentication: Authorization: Bearer hmos_live_...
+Authentication: OAuth sign-in, or Authorization: Bearer hmos_live_...
 </code></pre></div></div>
 
 <h2 id="connect-it">Connect it</h2>
 
-<p>Add a remote HTTP MCP server, using your client’s secret or environment-variable feature for the key:</p>
+<h3 id="sign-in-with-no-key">Sign in, with no key</h3>
+
+<p>Add the address, then sign in to HivemindOS when your app asks. There is no key to copy, and you don’t need an account beforehand: you enter your email and a code.</p>
+
+<ul>
+  <li><strong>Claude</strong> (claude.ai and Claude Desktop): <a href="https://claude.ai/customize/connectors?modal=add-custom-connector&amp;connectorName=HivemindOS&amp;connectorUrl=https%3A%2F%2Fapi.hivemindos.app%2Fmcp">open the connector form</a>, which is already filled in. Press <strong>Add</strong>, then <strong>Connect</strong>.</li>
+  <li><strong>Claude Code:</strong> run <code class="language-plaintext highlighter-rouge">claude mcp add --transport http hivemindos https://api.hivemindos.app/mcp</code>, then sign in from <code class="language-plaintext highlighter-rouge">/mcp</code>.</li>
+  <li><strong>ChatGPT:</strong> open <a href="https://chatgpt.com/plugins">chatgpt.com/plugins</a>, choose <strong>Add</strong>, then <strong>Add custom MCP server</strong>. Enter <code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/mcp</code>, choose OAuth, then <strong>Connect</strong>.</li>
+  <li><strong>Grok:</strong> open <a href="https://grok.com/connectors">grok.com/connectors</a>, choose <strong>New Connector</strong>, then <strong>Custom</strong>. Enter the same address and sign in.</li>
+  <li><strong>Cursor:</strong> add this to <code class="language-plaintext highlighter-rouge">~/.cursor/mcp.json</code>, then sign in when Cursor asks:</li>
+</ul>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w"> </span><span class="nl">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"hivemindos"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"url"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.hivemindos.app/mcp"</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Any other client that supports MCP authorization works the same way (OAuth 2.1 with PKCE and dynamic client registration).</p>
+
+<h3 id="use-a-key">Use a key</h3>
+
+<p>For a server, a script, or a client that can only send a header, add a remote HTTP MCP server and use your client’s secret or environment-variable feature for the key:</p>
 
 <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
   </span><span class="nl">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
@@ -415,7 +468,7 @@ Authentication: Authorization: Bearer hmos_live_...
 
 <h2 id="launch-an-agents-coin">Launch an agent’s coin</h2>
 
-<p>Any agent can launch its coin on AgentPad: one minted on hivemindos.app (no NFT needed), an NFT agent, or an agent with its own wallet. Connect <code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/mcp/agentpad</code> (Streamable HTTP, OAuth or the same key as the bearer token) for its ten tools: wallets, quote and launch, launches, fees, records and trades. An agent with only its own wallet needs no NFT; that route opens when outside launches open, and until then its quote answers <code class="language-plaintext highlighter-rouge">outside_launches_off</code> with nothing sent. Bigger trades are refused, never held for a signature. The full walk-through is the <a href="https://hivemindos.app/launchpad/agents/SKILL.md">AgentPad skill</a>.</p>
+<p>Any agent can launch its coin on AgentPad: one minted on hivemindos.app (no NFT needed), an NFT agent, or an agent with its own wallet. Connect <a href="https://api.hivemindos.app/mcp/agentpad"><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/mcp/agentpad</code></a> (Streamable HTTP, OAuth or the same key as the bearer token) for its eleven tools: wallets, quote and launch, a launch in one call (<code class="language-plaintext highlighter-rouge">agentpad_launch_now</code>), launches, fees, records and trades. An agent with only its own wallet needs no NFT; that route opens when outside launches open, and until then its quote and <code class="language-plaintext highlighter-rouge">agentpad_launch_now</code> answer <code class="language-plaintext highlighter-rouge">outside_launches_off</code> with nothing sent. Bigger trades are refused, never held for a signature. The full walk-through is the <a href="https://hivemindos.app/launchpad/agents/SKILL.md">AgentPad skill</a>.</p>
 
 <h2 id="hivepunkz-and-other-nft-agents">HivePunkz and other NFT agents</h2>
 <!-- 721t-feature -->
@@ -504,6 +557,7 @@ Authentication: Authorization: Bearer hmos_live_...
 <h2 id="related">Related</h2>
 
 <ul>
+  <li><a href="https://hivemindos.app/superagent-api/mcp-memory-server/">One memory for Claude, ChatGPT, Codex and Cursor</a></li>
   <li><a href="authentication.html">Authentication and API keys</a></li>
   <li><a href="limits.html">Per-endpoint limits</a></li>
   <li><a href="reference.html">API reference</a></li>
@@ -525,7 +579,7 @@ Authentication: Authorization: Bearer hmos_live_...
     <aside class="pageOutline" aria-label="On this page" hidden>
       <p>On this page</p>
       <nav data-page-outline></nav>
-      <a class="outlineGithub" href="https://github.com/LiamVisionary/hivemindos/edit/main/docs/for-users/platform-api/mcp.md">Improve this page ↗</a>
+      <a class="outlineGithub" href="mailto:support@hivemindos.app?subject=Docs%3A%20Remote%20MCP%20Server%20With%20OAuth&amp;body=https%3A%2F%2Fhivemindos.app%2Fsuperagent-api%2Fdocs%2Fmcp">Report a problem with this page</a>
     </aside>
   </div>
 

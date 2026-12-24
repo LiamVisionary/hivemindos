@@ -1,10 +1,12 @@
-# AI web search
+# Web answers with sources
 
 > https://hivemindos.app/superagent-api/docs/answer-engine · Markdown version: https://hivemindos.app/superagent-api/docs/answer-engine.md
 
 The `answer-engine` service searches the web, reads the pages that matter, and writes an answer with numbered citations. You send a question and get back the answer plus the sources it was built from.
 
 The request and response shapes match the open-source [Vane](https://github.com/ItzCrazyKns/Vane) search API, so a Vane client works here with only the address and authorization header changed.
+
+Want the search results themselves, not a written answer? The `web-data` service returns them: pages from the open web, Google results, news and research papers. Call it [with a key](services.html), or [pay per call with no key](pay-per-call.html#web-search-with-no-key).
 
 ## Ask a question
 

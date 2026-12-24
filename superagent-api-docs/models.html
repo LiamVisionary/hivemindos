@@ -1,0 +1,1030 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <script>if (location.hostname === "liamvisionary.github.io") location.replace("https://hivemindos.app/superagent-api/docs" + location.pathname.replace(/^\/hivemindos\/superagent-api-docs/, "") + location.search + location.hash);</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0c0d11">
+  <title>OpenAI-Compatible Models API | SuperAgent API Docs</title>
+  <meta name="description" content="Point any OpenAI client at one base URL and choose from hundreds of chat models. Tool calling, one credit balance, and private or confidential models.">
+  <link rel="canonical" href="https://hivemindos.app/superagent-api/docs/models">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HivemindOS">
+  <meta property="og:title" content="OpenAI-Compatible Models API | SuperAgent API Docs">
+  <meta property="og:description" content="Point any OpenAI client at one base URL and choose from hundreds of chat models. Tool calling, one credit balance, and private or confidential models.">
+  <meta property="og:url" content="https://hivemindos.app/superagent-api/docs/models">
+  <meta name="twitter:title" content="OpenAI-Compatible Models API | SuperAgent API Docs">
+  <meta name="twitter:description" content="Point any OpenAI client at one base URL and choose from hundreds of chat models. Tool calling, one credit balance, and private or confidential models.">
+  <meta property="og:image" content="https://hivemindos.app/superagent-api/og-docs.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HivemindOS SuperAgent API docs, shown as a living colony under a microscope">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://hivemindos.app/superagent-api/og-docs.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "OpenAI-Compatible Models API",
+    "@id": "https://hivemindos.app/superagent-api/docs/models#page",
+    "url": "https://hivemindos.app/superagent-api/docs/models",
+    "name": "OpenAI-Compatible Models API | SuperAgent API Docs",
+    "description": "Point any OpenAI client at one base URL and choose from hundreds of chat models. Tool calling, one credit balance, and private or confidential models.",
+    "inLanguage": "en",
+    "isPartOf": { "@id": "https://hivemindos.app/#website" },
+    "publisher": { "@id": "https://hivemindos.app/#organization" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      { "@type": "ListItem", "position": 1, "name": "HivemindOS", "item": "https://hivemindos.app/" },
+      { "@type": "ListItem", "position": 2, "name": "SuperAgent API", "item": "https://hivemindos.app/superagent-api/" },
+      { "@type": "ListItem", "position": 3, "name": "Docs", "item": "https://hivemindos.app/superagent-api/docs/" },
+      { "@type": "ListItem", "position": 4, "name": "OpenAI-Compatible Models API", "item": "https://hivemindos.app/superagent-api/docs/models" }
+    ]
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/png" href="/superagent-api/docs/assets/img/app-icon-96.png">
+  <link rel="apple-touch-icon" href="/superagent-api/docs/assets/img/app-icon-180.png">
+  <link rel="stylesheet" href="/superagent-api/docs/assets/css/site.css">
+</head>
+<body>
+  <a class="skipLink" href="#content">Skip to content</a>
+
+  <header class="siteHeader">
+    <nav class="topNav" aria-label="Primary">
+      <button class="mobileNavButton" type="button" aria-label="Open documentation menu" aria-expanded="false" aria-controls="docs-navigation" data-nav-toggle>
+        <span></span><span></span><span></span>
+      </button>
+      <a class="brandMark" href="/superagent-api/docs/" aria-label="SuperAgent API Docs home">
+        <img class="brandIcon" src="/superagent-api/docs/assets/img/app-icon-96.png" alt="" width="40" height="40" aria-hidden="true">
+        <span class="brandName">HivemindOS</span>
+        <span class="brandDivider" aria-hidden="true"></span>
+        <span class="brandEdition">SuperAgent API</span>
+      </a>
+      <div class="topLinks">
+        
+          <a href="/superagent-api/docs/">Overview</a>
+        
+          <a href="/superagent-api/docs/explorer.html">Interactive Reference</a>
+        
+          <a href="https://hivemindos.app/superagent-api/console/">Console</a>
+        
+          <a href="https://hivemindos.app/docs/">HivemindOS Docs</a>
+        
+      </div>
+      <a class="githubLink" href="https://github.com/LiamVisionary/hivemindos-sdk" aria-label="View the HivemindOS SDK on GitHub">
+        <span>GitHub</span>
+        <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 .2a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.49c-2.23.49-2.7-1.08-2.7-1.08-.37-.93-.9-1.18-.9-1.18-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82a7.65 7.65 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.29.25.54.74.54 1.5l-.01 2.22c0 .21.14.46.55.38A8 8 0 0 0 8 .2Z"/></svg>
+      </a>
+    </nav>
+  </header>
+
+  <button class="navBackdrop" type="button" aria-label="Close documentation menu" data-nav-backdrop></button>
+
+  <div class="docFrame">
+    <aside id="docs-navigation" class="docSidebar" aria-label="Documentation navigation">
+      <div class="sidebarHeader">
+        <span class="sidebarKicker">Explore the docs</span>
+        <button class="sidebarClose" type="button" aria-label="Close documentation menu" data-nav-close>Close</button>
+      </div>
+      <label class="searchShell" for="navSearch">
+        <span class="searchIcon" aria-hidden="true"></span>
+        <input id="navSearch" type="search" placeholder="Filter pages" autocomplete="off">
+        <kbd>/</kbd>
+      </label>
+      <p class="searchEmpty" role="status" hidden>No matching pages.</p>
+      <nav class="sideNav">
+        
+          <section class="navSection">
+            <h2>Start</h2>
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/">Overview</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/agent-setup.html">Agent Setup</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/authentication.html">Authentication And Keys</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/pay-per-call.html">Pay Per Call With x402</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/rewards.html">Rewards And The Hall</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/mcp.html">Connect With MCP</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/limits.html">Endpoint Limits</a>
+              
+            
+          </section>
+        
+          <section class="navSection">
+            <h2>Build</h2>
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/services.html">Service Access</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink isActive" aria-current="page" href="/superagent-api/docs/models.html">OpenAI-Compatible Models</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/answer-engine.html">Web Answers With Sources</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/memory.html">Agent Memory</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/benchmarks.html">Memory Benchmarks</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/capabilities-agents.html">Capabilities And Agents</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/compute-faucet.html">Compute, MCP, And Testnet</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/files-connections.html">Files And Connections</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/databases.html">Managed Databases</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/wallets-trading.html">Wallets And Trading</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/runs-webhooks.html">Runs And Webhooks</a>
+              
+            
+          </section>
+        
+          <section class="navSection">
+            <h2>Operate</h2>
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/privacy.html">Private And Confidential Access</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/projects-security.html">Projects And Isolation</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/usage-audit.html">Usage And Audit</a>
+              
+            
+          </section>
+        
+          <section class="navSection">
+            <h2>Reference</h2>
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/reference.html">API Reference</a>
+              
+            
+              
+              
+              
+
+              
+                <a class="navLink" href="/superagent-api/docs/explorer.html">Interactive Reference</a>
+              
+            
+          </section>
+        
+      </nav>
+    </aside>
+
+    <main id="content" class="docMain" tabindex="-1">
+      <article class="docContent">
+        <div class="pageTools">
+          <p class="pageKicker">SuperAgent API</p>
+          <div class="pageToolActions">
+            
+            <button class="copyPageButton" type="button" data-copy-page>
+              <span aria-hidden="true">⧉</span> Copy link
+            </button>
+          </div>
+        </div>
+        <h1 id="hundreds-of-models-one-openai-compatible-address">Hundreds of models, one OpenAI-compatible address</h1>
+
+<p>If your code already uses an OpenAI client, change its base URL and its key, and it can call every chat model HivemindOS offers. Your messages and tools stay as they are, and each reply is paid from one Agent Credit balance.</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Base URL: https://api.hivemindos.app/v1/model
+API key: your SuperAgent key (hmos_live_...)
+</code></pre></div></div>
+
+<p>A new account gets 250 free credits when you confirm your email, with no card. After that, a dollar buys 500 credits. Make a key in the <a href="https://hivemindos.app/superagent-api/console/#keys">console</a>.</p>
+
+<h2 id="change-the-base-url">Change the base URL</h2>
+
+<h3 id="python">Python</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>pip <span class="nb">install </span>openai
+</code></pre></div></div>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">import</span> <span class="nn">os</span>
+<span class="kn">from</span> <span class="nn">openai</span> <span class="kn">import</span> <span class="n">OpenAI</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">OpenAI</span><span class="p">(</span>
+    <span class="n">base_url</span><span class="o">=</span><span class="s">"https://api.hivemindos.app/v1/model"</span><span class="p">,</span>
+    <span class="n">api_key</span><span class="o">=</span><span class="n">os</span><span class="p">.</span><span class="n">environ</span><span class="p">[</span><span class="s">"HIVEMINDOS_API_KEY"</span><span class="p">],</span>
+<span class="p">)</span>
+
+<span class="n">reply</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="n">chat</span><span class="p">.</span><span class="n">completions</span><span class="p">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s">"deepseek/deepseek-v4.1-flash"</span><span class="p">,</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s">"role"</span><span class="p">:</span> <span class="s">"user"</span><span class="p">,</span> <span class="s">"content"</span><span class="p">:</span> <span class="s">"Explain backpropagation in two sentences."</span><span class="p">}],</span>
+    <span class="n">extra_headers</span><span class="o">=</span><span class="p">{</span><span class="s">"Idempotency-Key"</span><span class="p">:</span> <span class="s">"explain-backprop-001"</span><span class="p">},</span>
+<span class="p">)</span>
+
+<span class="k">print</span><span class="p">(</span><span class="n">reply</span><span class="p">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">message</span><span class="p">.</span><span class="n">content</span><span class="p">)</span>
+</code></pre></div></div>
+
+<h3 id="typescript">TypeScript</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm <span class="nb">install </span>openai
+</code></pre></div></div>
+
+<div class="language-ts highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">import</span> <span class="nx">OpenAI</span> <span class="k">from</span> <span class="dl">"</span><span class="s2">openai</span><span class="dl">"</span><span class="p">;</span>
+
+<span class="kd">const</span> <span class="nx">client</span> <span class="o">=</span> <span class="k">new</span> <span class="nx">OpenAI</span><span class="p">({</span>
+  <span class="na">baseURL</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://api.hivemindos.app/v1/model</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">apiKey</span><span class="p">:</span> <span class="nx">process</span><span class="p">.</span><span class="nx">env</span><span class="p">.</span><span class="nx">HIVEMINDOS_API_KEY</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="kd">const</span> <span class="nx">reply</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">client</span><span class="p">.</span><span class="nx">chat</span><span class="p">.</span><span class="nx">completions</span><span class="p">.</span><span class="nx">create</span><span class="p">(</span>
+  <span class="p">{</span>
+    <span class="na">model</span><span class="p">:</span> <span class="dl">"</span><span class="s2">deepseek/deepseek-v4.1-flash</span><span class="dl">"</span><span class="p">,</span>
+    <span class="na">messages</span><span class="p">:</span> <span class="p">[{</span> <span class="na">role</span><span class="p">:</span> <span class="dl">"</span><span class="s2">user</span><span class="dl">"</span><span class="p">,</span> <span class="na">content</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Explain backpropagation in two sentences.</span><span class="dl">"</span> <span class="p">}],</span>
+  <span class="p">},</span>
+  <span class="p">{</span> <span class="na">headers</span><span class="p">:</span> <span class="p">{</span> <span class="dl">"</span><span class="s2">Idempotency-Key</span><span class="dl">"</span><span class="p">:</span> <span class="dl">"</span><span class="s2">explain-backprop-001</span><span class="dl">"</span> <span class="p">}</span> <span class="p">},</span>
+<span class="p">);</span>
+
+<span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="nx">reply</span><span class="p">.</span><span class="nx">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="nx">message</span><span class="p">.</span><span class="nx">content</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="curl">curl</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl https://api.hivemindos.app/v1/model/chat/completions <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$HIVEMINDOS_API_KEY</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Idempotency-Key: explain-backprop-001"</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"model":"deepseek/deepseek-v4.1-flash","messages":[{"role":"user","content":"Explain backpropagation in two sentences."}]}'</span>
+</code></pre></div></div>
+
+<p>Set <code class="language-plaintext highlighter-rouge">max_tokens</code> when you want a long answer. Without it, a reply stops at a default length.</p>
+
+<p><strong>Send an <code class="language-plaintext highlighter-rouge">Idempotency-Key</code> with every request</strong>, and a new one for each new question. OpenAI clients retry by themselves when a connection drops. With the header, a retry returns the first reply. Without it, a retry is a new request and is charged again. It takes 8 to 200 letters, digits, <code class="language-plaintext highlighter-rouge">:</code>, <code class="language-plaintext highlighter-rouge">.</code>, <code class="language-plaintext highlighter-rouge">_</code> or <code class="language-plaintext highlighter-rouge">-</code>.</p>
+
+<h2 id="choose-a-model">Choose a model</h2>
+
+<p><code class="language-plaintext highlighter-rouge">model</code> takes the id of any chat model in the managed catalog. List them all, with what each costs, through the <code class="language-plaintext highlighter-rouge">managed-models</code> service:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl https://api.hivemindos.app/v1/services/managed-models/invoke <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$HIVEMINDOS_API_KEY</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Idempotency-Key: list-models-001"</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"operationId":"models.list"}'</span>
+</code></pre></div></div>
+
+<p>The models are in <code class="language-plaintext highlighter-rouge">result.data</code>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Field</th>
+      <th>Meaning</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>What to send as <code class="language-plaintext highlighter-rouge">model</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">display_name</code></td>
+      <td>The model’s name</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">context_length</code></td>
+      <td>How many tokens it can read, when known</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">supported_parameters</code></td>
+      <td>The request options it accepts, such as <code class="language-plaintext highlighter-rouge">tools</code>, when known</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">privacy_level</code></td>
+      <td><code class="language-plaintext highlighter-rouge">standard</code>, <code class="language-plaintext highlighter-rouge">private</code> or <code class="language-plaintext highlighter-rouge">confidential</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">pricing.prompt</code>, <code class="language-plaintext highlighter-rouge">pricing.completion</code></td>
+      <td>US dollars per token in and out</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><code class="language-plaintext highlighter-rouge">GET /v1/model/models</code>, which an OpenAI client calls as <code class="language-plaintext highlighter-rouge">client.models.list()</code>, is shorter on purpose: it lists only the default model, so an app that needs one to start with finds it. Every id in the full list works.</p>
+
+<p>Leave <code class="language-plaintext highlighter-rouge">model</code> out of the request and the default model answers. If the default fails, the next one in a short list of fallbacks takes over. A model you name is never swapped because it failed. The one exception is a model that has been withdrawn for good, which is answered by a default model instead. The <code class="language-plaintext highlighter-rouge">X-HivemindOS-Model</code> response header always says which model answered, and <code class="language-plaintext highlighter-rouge">X-HivemindOS-Fell-Back-From</code> says which ones it replaced.</p>
+
+<h2 id="tool-calling">Tool calling</h2>
+
+<p>Send <code class="language-plaintext highlighter-rouge">tools</code> as you would to OpenAI. The model’s <code class="language-plaintext highlighter-rouge">tool_calls</code> come back to you, your code runs them, and you send the results in the next request. HivemindOS runs nothing by itself here.</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">reply</span> <span class="o">=</span> <span class="n">client</span><span class="p">.</span><span class="n">chat</span><span class="p">.</span><span class="n">completions</span><span class="p">.</span><span class="n">create</span><span class="p">(</span>
+    <span class="n">model</span><span class="o">=</span><span class="s">"deepseek/deepseek-v4.1-flash"</span><span class="p">,</span>
+    <span class="n">messages</span><span class="o">=</span><span class="p">[{</span><span class="s">"role"</span><span class="p">:</span> <span class="s">"user"</span><span class="p">,</span> <span class="s">"content"</span><span class="p">:</span> <span class="s">"What is the weather in Tokyo?"</span><span class="p">}],</span>
+    <span class="n">tools</span><span class="o">=</span><span class="p">[{</span>
+        <span class="s">"type"</span><span class="p">:</span> <span class="s">"function"</span><span class="p">,</span>
+        <span class="s">"function"</span><span class="p">:</span> <span class="p">{</span>
+            <span class="s">"name"</span><span class="p">:</span> <span class="s">"get_weather"</span><span class="p">,</span>
+            <span class="s">"description"</span><span class="p">:</span> <span class="s">"Current weather for a city"</span><span class="p">,</span>
+            <span class="s">"parameters"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s">"type"</span><span class="p">:</span> <span class="s">"object"</span><span class="p">,</span>
+                <span class="s">"properties"</span><span class="p">:</span> <span class="p">{</span><span class="s">"city"</span><span class="p">:</span> <span class="p">{</span><span class="s">"type"</span><span class="p">:</span> <span class="s">"string"</span><span class="p">}},</span>
+                <span class="s">"required"</span><span class="p">:</span> <span class="p">[</span><span class="s">"city"</span><span class="p">],</span>
+            <span class="p">},</span>
+        <span class="p">},</span>
+    <span class="p">}],</span>
+    <span class="n">extra_headers</span><span class="o">=</span><span class="p">{</span><span class="s">"Idempotency-Key"</span><span class="p">:</span> <span class="s">"weather-tokyo-001"</span><span class="p">},</span>
+<span class="p">)</span>
+
+<span class="k">for</span> <span class="n">call</span> <span class="ow">in</span> <span class="n">reply</span><span class="p">.</span><span class="n">choices</span><span class="p">[</span><span class="mi">0</span><span class="p">].</span><span class="n">message</span><span class="p">.</span><span class="n">tool_calls</span> <span class="ow">or</span> <span class="p">[]:</span>
+    <span class="k">print</span><span class="p">(</span><span class="n">call</span><span class="p">.</span><span class="n">function</span><span class="p">.</span><span class="n">name</span><span class="p">,</span> <span class="n">call</span><span class="p">.</span><span class="n">function</span><span class="p">.</span><span class="n">arguments</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>Check <code class="language-plaintext highlighter-rouge">supported_parameters</code> for <code class="language-plaintext highlighter-rouge">tools</code> before you pick a model for this.</p>
+
+<h2 id="streaming">Streaming</h2>
+
+<p>This address always answers with one complete JSON reply. It ignores <code class="language-plaintext highlighter-rouge">stream: true</code>, so leave <code class="language-plaintext highlighter-rouge">stream</code> off: a client that asks for a stream gets no events. To show words as they are written, use one of these:</p>
+
+<ul>
+  <li><strong>The same model, streamed.</strong> Call <code class="language-plaintext highlighter-rouge">chat.create</code> on the <code class="language-plaintext highlighter-rouge">managed-models</code> service with <code class="language-plaintext highlighter-rouge">"stream": true</code> in <code class="language-plaintext highlighter-rouge">input</code>. It answers with server-sent events in OpenAI’s format.</li>
+  <li><strong>An agent, streamed.</strong> Use <code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/v1/agent</code> as the base URL. It supports <code class="language-plaintext highlighter-rouge">stream</code>. See <a href="#a-model-or-an-agent">a model, or an agent</a>.</li>
+</ul>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-N</span> https://api.hivemindos.app/v1/services/managed-models/invoke <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$HIVEMINDOS_API_KEY</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Idempotency-Key: stream-haiku-001"</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"operationId":"chat.create","input":{"model":"deepseek/deepseek-v4.1-flash","stream":true,"messages":[{"role":"user","content":"Write a haiku about bees."}]}}'</span>
+</code></pre></div></div>
+
+<h2 id="what-a-call-costs">What a call costs</h2>
+
+<p>You pay for the tokens each call uses, at the price in the model list, from your Agent Credits. The <code class="language-plaintext highlighter-rouge">X-HivemindOS-Credits-Charged</code> response header says what the call cost.</p>
+
+<p>To know the most a call can cost before you run it, send the same <code class="language-plaintext highlighter-rouge">model</code>, <code class="language-plaintext highlighter-rouge">messages</code> and <code class="language-plaintext highlighter-rouge">max_tokens</code> to <code class="language-plaintext highlighter-rouge">chat.quote</code>. It is free and runs nothing:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl https://api.hivemindos.app/v1/services/managed-models/invoke <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$HIVEMINDOS_API_KEY</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Idempotency-Key: quote-backprop-001"</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"operationId":"chat.quote","input":{"model":"deepseek/deepseek-v4.1-flash","max_tokens":300,"messages":[{"role":"user","content":"Explain backpropagation in two sentences."}]}}'</span>
+</code></pre></div></div>
+
+<p><code class="language-plaintext highlighter-rouge">result.requiredCredits</code> is the most it can cost in credits, and <code class="language-plaintext highlighter-rouge">result.maximumDebitUsd</code> is the same in dollars.</p>
+
+<p>There are two ways to hold spending down:</p>
+
+<ul>
+  <li><strong>One call:</strong> add <code class="language-plaintext highlighter-rouge">maximumDebitUsd</code> to the request body (in Python, <code class="language-plaintext highlighter-rouge">extra_body={"maximumDebitUsd": 0.02}</code>). If the call could cost more, it is refused with HTTP 409 and not charged.</li>
+  <li><strong>One key:</strong> set <code class="language-plaintext highlighter-rouge">creditsPerDay</code> on it. See <a href="limits.html">endpoint limits</a>. Don’t set <code class="language-plaintext highlighter-rouge">creditsPerCall</code> on a key for this address: a model’s reply is priced after it is written, so that limit refuses every call.</li>
+</ul>
+
+<h2 id="the-key-it-needs">The key it needs</h2>
+
+<p>A key needs the <code class="language-plaintext highlighter-rouge">services:invoke</code> scope and access to <code class="language-plaintext highlighter-rouge">managed-models</code>. This one can chat, list models and ask for a quote, and nothing else:</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Chat models only"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"scopes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"services:invoke"</span><span class="p">],</span><span class="w">
+  </span><span class="nl">"allowedServices"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"managed-models"</span><span class="p">],</span><span class="w">
+  </span><span class="nl">"allowedOperations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="s2">"services.invoke.managed-models.chat.create"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"services.invoke.managed-models.chat.quote"</span><span class="p">,</span><span class="w">
+    </span><span class="s2">"services.invoke.managed-models.models.list"</span><span class="w">
+  </span><span class="p">],</span><span class="w">
+  </span><span class="nl">"limits"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"*"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nl">"creditsPerDay"</span><span class="p">:</span><span class="w"> </span><span class="mi">500</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>Keep the key on your server, never in a browser or a mobile app. See <a href="authentication.html">authentication and API keys</a>.</p>
+
+<h2 id="private-and-confidential-models">Private and confidential models</h2>
+
+<p>Two more base URLs offer only models that meet a stricter privacy level:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Base URL</th>
+      <th>Models</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/v1/private/model</code></td>
+      <td>Only models that keep nothing you send</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/v1/confidential/model</code></td>
+      <td>Only models that also run in attested hardware, checked on every request</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Name a model on these addresses, because the default one is not private. List the ones you can use by calling <code class="language-plaintext highlighter-rouge">models.list</code> under the same tier, at <code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/v1/private/services/managed-models/invoke</code>. A model that does not meet the tier is refused before anything is charged. A key can also be <a href="privacy.html#pin-a-key-to-a-tier">pinned to a tier</a>, so it can never be used outside it.</p>
+
+<h2 id="a-model-or-an-agent">A model, or an agent</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Base URL</th>
+      <th>What answers</th>
+      <th>Use it when</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/v1/model</code></td>
+      <td>One reply from one model</td>
+      <td>Your code has its own tools and its own loop</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/v1/agent</code></td>
+      <td>An agent that finds and runs SuperAgent API actions with your key, then answers</td>
+      <td>You want web search, memory and media without writing the tools</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Both take the same OpenAI chat format. For the agent, set <code class="language-plaintext highlighter-rouge">model</code> to <code class="language-plaintext highlighter-rouge">hivemindos/superagent</code>.</p>
+
+<h2 id="errors">Errors</h2>
+
+<p>An OpenAI client raises these as its own errors, by status. Most carry OpenAI’s shape, <code class="language-plaintext highlighter-rouge">{ "error": { "message", "type", "code" } }</code>. A key that is wrong, expired or missing the <code class="language-plaintext highlighter-rouge">services:invoke</code> scope is refused earlier, with the rest of the API’s shape: <code class="language-plaintext highlighter-rouge">{ "ok": false, "error": "..." }</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Status</th>
+      <th><code class="language-plaintext highlighter-rouge">type</code></th>
+      <th>What to do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>400</td>
+      <td><code class="language-plaintext highlighter-rouge">invalid_request_error</code></td>
+      <td>Fix the request. <code class="language-plaintext highlighter-rouge">messages</code> takes 1 to 400 messages.</td>
+    </tr>
+    <tr>
+      <td>401</td>
+      <td><code class="language-plaintext highlighter-rouge">authentication_error</code></td>
+      <td>Send a valid SuperAgent key.</td>
+    </tr>
+    <tr>
+      <td>402</td>
+      <td><code class="language-plaintext highlighter-rouge">insufficient_quota</code></td>
+      <td>Add credits.</td>
+    </tr>
+    <tr>
+      <td>403</td>
+      <td><code class="language-plaintext highlighter-rouge">permission_error</code></td>
+      <td>Give the key access to <code class="language-plaintext highlighter-rouge">managed-models</code>.</td>
+    </tr>
+    <tr>
+      <td>409</td>
+      <td><code class="language-plaintext highlighter-rouge">invalid_request_error</code></td>
+      <td>The call was over your spending limit, the model does not meet the privacy tier, or the retry key was used for another request.</td>
+    </tr>
+    <tr>
+      <td>429</td>
+      <td><code class="language-plaintext highlighter-rouge">rate_limit_error</code></td>
+      <td>Wait, then try again. A key’s limits also answer with this.</td>
+    </tr>
+    <tr>
+      <td>502</td>
+      <td><code class="language-plaintext highlighter-rouge">api_error</code></td>
+      <td>The model could not answer. Try again, or name another model.</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="what-it-does-not-do">What it does not do</h2>
+
+<p>It is for chat completions. There is no embeddings, image or audio endpoint at this address: use <a href="memory.html">memory</a> for search by meaning, and the media services in the <a href="services.html">service list</a> for pictures, video and sound.</p>
+
+<h2 id="related">Related</h2>
+
+<ul>
+  <li><a href="authentication.html">Authentication and API keys</a></li>
+  <li><a href="privacy.html">Private and confidential access</a></li>
+  <li><a href="limits.html">Endpoint limits</a></li>
+  <li><a href="reference.html">API reference</a></li>
+</ul>
+
+        <nav class="pageNav" aria-label="Previous and next pages" hidden>
+          <a class="pageNavCard pageNavPrev" data-page-prev href="#">
+            <span>Previous</span>
+            <strong></strong>
+          </a>
+          <a class="pageNavCard pageNavNext" data-page-next href="#">
+            <span>Next</span>
+            <strong></strong>
+          </a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="pageOutline" aria-label="On this page" hidden>
+      <p>On this page</p>
+      <nav data-page-outline></nav>
+      <a class="outlineGithub" href="mailto:support@hivemindos.app?subject=Docs%3A%20OpenAI-Compatible%20Models%20API&amp;body=https%3A%2F%2Fhivemindos.app%2Fsuperagent-api%2Fdocs%2Fmodels">Report a problem with this page</a>
+    </aside>
+  </div>
+
+  <footer class="siteFooter">
+    <div>
+      <strong>HivemindOS</strong>
+      <span>The HivemindOS backend for your product.</span>
+    </div>
+    <div class="footerLinks">
+      <a href="https://hivemindos.app/superagent-api/">SuperAgent API</a>
+      <a href="https://api.hivemindos.app/v1/openapi.json">OpenAPI</a>
+      <a href="https://hivemindos.app/docs/">HivemindOS Docs</a>
+    </div>
+  </footer>
+
+  <dialog class="imageViewer" aria-label="Expanded media viewer" data-image-viewer>
+    <header class="imageViewerBar">
+      <div class="imageViewerHeading">
+        <strong data-viewer-title>Expanded image</strong>
+        <span>Scroll to pan · Esc to close</span>
+      </div>
+      <div class="imageViewerControls" aria-label="Image zoom controls">
+        <button type="button" data-viewer-fit>Fit</button>
+        <div class="imageViewerZoomGroup">
+          <button type="button" aria-label="Zoom out" data-viewer-zoom-out>−</button>
+          <output aria-live="polite" data-viewer-zoom>100%</output>
+          <button type="button" aria-label="Zoom in" data-viewer-zoom-in>+</button>
+        </div>
+        <button class="imageViewerClose" type="button" data-viewer-close>Close <span aria-hidden="true">×</span></button>
+      </div>
+    </header>
+    <div class="imageViewerViewport" tabindex="0" data-viewer-viewport>
+      <div class="imageViewerCanvas" data-viewer-canvas></div>
+    </div>
+    <p class="imageViewerCaption" data-viewer-caption hidden></p>
+  </dialog>
+
+  <script type="module">
+    import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs";
+
+    const normalizePath = (href) => {
+      const url = new URL(href, window.location.href);
+      const pathname = url.pathname.replace(/index\.html$/, "");
+      return pathname.endsWith("/") ? pathname : pathname.replace(/\.html$/, "");
+    };
+
+    const currentPath = normalizePath(window.location.href);
+    const navLinks = Array.from(document.querySelectorAll(".sideNav a[href]"));
+    const currentIndex = navLinks.findIndex((link) => normalizePath(link.href) === currentPath);
+
+    if (currentIndex >= 0) {
+      navLinks[currentIndex].classList.add("isActive");
+      navLinks[currentIndex].setAttribute("aria-current", "page");
+      navLinks[currentIndex].closest("details")?.setAttribute("open", "");
+
+      const pageNav = document.querySelector(".pageNav");
+      const previous = navLinks[currentIndex - 1];
+      const next = navLinks[currentIndex + 1];
+      const wireCard = (card, link) => {
+        if (!card || !link) {
+          card?.remove();
+          return;
+        }
+        card.href = link.href;
+        card.querySelector("strong").textContent = link.textContent.trim();
+      };
+
+      wireCard(document.querySelector("[data-page-prev]"), previous);
+      wireCard(document.querySelector("[data-page-next]"), next);
+      if (pageNav && (previous || next)) pageNav.hidden = false;
+    }
+
+    const navSearch = document.querySelector("#navSearch");
+    const searchEmpty = document.querySelector(".searchEmpty");
+    navSearch?.addEventListener("input", () => {
+      const query = navSearch.value.trim().toLowerCase();
+      let visibleSections = 0;
+      document.querySelectorAll(".navSection").forEach((section) => {
+        let sectionHasMatch = false;
+        section.querySelectorAll(":scope > .navLink").forEach((link) => {
+          const matches = !query || link.textContent.toLowerCase().includes(query);
+          link.hidden = !matches;
+          sectionHasMatch ||= matches;
+        });
+        section.querySelectorAll(".navGroup").forEach((group) => {
+          const summary = group.querySelector("summary")?.textContent.toLowerCase() || "";
+          const groupMatches = !query || summary.includes(query);
+          let childMatches = false;
+          group.querySelectorAll(".navLink").forEach((link) => {
+            const matches = groupMatches || link.textContent.toLowerCase().includes(query);
+            link.hidden = !matches;
+            childMatches ||= matches;
+          });
+          group.hidden = !(groupMatches || childMatches);
+          sectionHasMatch ||= groupMatches || childMatches;
+          if (query && childMatches) group.setAttribute("open", "");
+        });
+        section.hidden = !sectionHasMatch;
+        if (sectionHasMatch) visibleSections += 1;
+      });
+      if (searchEmpty) searchEmpty.hidden = visibleSections > 0;
+    });
+
+    window.addEventListener("keydown", (event) => {
+      const activeElement = document.activeElement;
+      const isTyping = activeElement?.matches("input, textarea, select") || activeElement?.isContentEditable;
+      if (event.key === "/" && !isTyping) {
+        event.preventDefault();
+        navSearch?.focus();
+      }
+      if (event.key === "Escape") closeNavigation();
+    });
+
+    const navToggle = document.querySelector("[data-nav-toggle]");
+    const closeNavigation = () => {
+      document.body.classList.remove("navOpen");
+      navToggle?.setAttribute("aria-expanded", "false");
+    };
+    navToggle?.addEventListener("click", () => {
+      const isOpen = document.body.classList.toggle("navOpen");
+      navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.querySelector("[data-nav-close]")?.addEventListener("click", closeNavigation);
+    document.querySelector("[data-nav-backdrop]")?.addEventListener("click", closeNavigation);
+    document.querySelectorAll(".sideNav a").forEach((link) => link.addEventListener("click", closeNavigation));
+
+    const copyTextToClipboard = async (text) => {
+      if (navigator.clipboard?.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return;
+        } catch {
+          // Fall through for embedded or permission-restricted browsers.
+        }
+      }
+      const copyField = document.createElement("textarea");
+      copyField.value = text;
+      copyField.setAttribute("readonly", "");
+      copyField.className = "clipboardCopyField";
+      document.body.appendChild(copyField);
+      copyField.select();
+      const copied = document.execCommand("copy");
+      copyField.remove();
+      if (!copied) throw new Error("Browser clipboard access is unavailable");
+    };
+
+    document.querySelector("[data-copy-page]")?.addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      const original = button.innerHTML;
+      try {
+        await copyTextToClipboard(window.location.href);
+        button.textContent = "Copied";
+      } catch {
+        button.textContent = "Copy failed";
+      }
+      window.setTimeout(() => { button.innerHTML = original; }, 1400);
+    });
+
+    document.querySelector("[data-copy-ai]")?.addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      const label = button.querySelector("[data-copy-ai-label]");
+      const originalLabel = label.textContent;
+      button.disabled = true;
+      button.setAttribute("aria-busy", "true");
+      try {
+        const response = await fetch(button.dataset.copyAiUrl, { headers: { Accept: "text/plain" } });
+        if (!response.ok) throw new Error(`Investor context request failed with ${response.status}`);
+        const investorContext = await response.text();
+        if (!investorContext.includes("HIVEMINDOS_INVESTOR_DOCUMENTATION_BUNDLE") || !investorContext.includes("=== BEGIN DOCUMENT ===")) {
+          throw new Error("Investor context bundle is malformed");
+        }
+        await copyTextToClipboard(investorContext);
+        label.textContent = "Investor docs copied";
+      } catch {
+        label.textContent = "Copy failed";
+      } finally {
+        button.removeAttribute("aria-busy");
+        button.disabled = false;
+        window.setTimeout(() => { label.textContent = originalLabel; }, 1800);
+      }
+    });
+
+    const outline = document.querySelector(".pageOutline");
+    const outlineNav = document.querySelector("[data-page-outline]");
+    const headings = Array.from(document.querySelectorAll(".docContent h2"));
+    const usedIds = new Set();
+    headings.forEach((heading) => {
+      if (!heading.id) {
+        const baseId = heading.textContent.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "section";
+        let id = baseId;
+        let suffix = 2;
+        while (usedIds.has(id) || document.getElementById(id)) id = `${baseId}-${suffix++}`;
+        heading.id = id;
+      }
+      usedIds.add(heading.id);
+      const link = document.createElement("a");
+      link.href = `#${heading.id}`;
+      link.textContent = heading.textContent;
+      outlineNav?.appendChild(link);
+    });
+    if (outline && headings.length > 1) outline.hidden = false;
+
+    const mermaidBlocks = document.querySelectorAll("code.language-mermaid");
+    mermaidBlocks.forEach((code, index) => {
+      const diagram = document.createElement("div");
+      diagram.className = "mermaid";
+      diagram.id = `mermaid-${index}`;
+      diagram.textContent = code.textContent;
+      const wrapper = code.closest(".highlighter-rouge") || code.closest("pre") || code;
+      wrapper.replaceWith(diagram);
+    });
+
+    mermaid.initialize({
+      startOnLoad: false,
+      securityLevel: "strict",
+      theme: "base",
+      themeVariables: {
+        background: "#14161c",
+        primaryColor: "#211d16",
+        primaryTextColor: "#f3f0e9",
+        primaryBorderColor: "#e7b45c",
+        lineColor: "#a7a39a",
+        secondaryColor: "#15221f",
+        tertiaryColor: "#1b1e25",
+        fontFamily: "Geist, system-ui, sans-serif"
+      }
+    });
+
+    for (const node of document.querySelectorAll(".mermaid")) {
+      try {
+        await mermaid.run({ nodes: [node] });
+      } catch (error) {
+        node.classList.add("mermaidError");
+        node.textContent = `Diagram render failed: ${error instanceof Error ? error.message : "unknown error"}`;
+      }
+    }
+
+    const imageViewer = document.querySelector("[data-image-viewer]");
+    const viewerCanvas = document.querySelector("[data-viewer-canvas]");
+    const viewerViewport = document.querySelector("[data-viewer-viewport]");
+    const viewerTitle = document.querySelector("[data-viewer-title]");
+    const viewerCaption = document.querySelector("[data-viewer-caption]");
+    const viewerZoomLabel = document.querySelector("[data-viewer-zoom]");
+    const viewerZoomOut = document.querySelector("[data-viewer-zoom-out]");
+    const viewerZoomIn = document.querySelector("[data-viewer-zoom-in]");
+    let viewerScale = 1;
+    let viewerBaseWidth = 1;
+    let viewerBaseHeight = 1;
+    let viewerMedia = null;
+    let viewerSource = null;
+    let restoreViewerMedia = null;
+
+    const setViewerScale = (nextScale) => {
+      viewerScale = Math.min(4, Math.max(0.25, nextScale));
+      if (viewerMedia) viewerMedia.style.width = `${Math.round(viewerBaseWidth * viewerScale)}px`;
+      if (viewerZoomLabel) viewerZoomLabel.textContent = `${Math.round(viewerScale * 100)}%`;
+      if (viewerZoomOut) viewerZoomOut.disabled = viewerScale <= 0.25;
+      if (viewerZoomIn) viewerZoomIn.disabled = viewerScale >= 4;
+    };
+
+    const fitViewerMedia = () => {
+      if (!viewerViewport) return;
+      const availableWidth = Math.max(160, viewerViewport.clientWidth - 64);
+      const availableHeight = Math.max(120, viewerViewport.clientHeight - 64);
+      setViewerScale(Math.min(1, availableWidth / viewerBaseWidth, availableHeight / viewerBaseHeight));
+    };
+
+    const mediaSectionTitle = (source) => {
+      const headings = Array.from(document.querySelectorAll(".docContent h2, .docContent h3"));
+      const preceding = headings.filter((heading) => heading.compareDocumentPosition(source) & Node.DOCUMENT_POSITION_FOLLOWING);
+      return preceding.at(-1)?.textContent.trim() || "Expanded image";
+    };
+
+    const openMediaViewer = (source) => {
+      if (!imageViewer || !viewerCanvas || !viewerViewport) return;
+      restoreViewerMedia?.();
+      viewerCanvas.replaceChildren();
+      viewerSource = source;
+      viewerTitle.textContent = mediaSectionTitle(source);
+      const figureCaption = source.closest("figure")?.querySelector("figcaption")?.textContent.trim();
+      const imageAlt = source instanceof HTMLImageElement ? source.alt.trim() : "";
+      const caption = figureCaption || imageAlt;
+      viewerCaption.textContent = caption;
+      viewerCaption.hidden = !caption;
+
+      if (source instanceof HTMLImageElement) {
+        viewerMedia = source.cloneNode();
+        viewerMedia.removeAttribute("width");
+        viewerMedia.removeAttribute("height");
+        viewerMedia.className = "imageViewerMedia";
+        viewerMedia.alt = source.alt;
+        viewerBaseWidth = source.naturalWidth || source.getBoundingClientRect().width;
+        viewerBaseHeight = source.naturalHeight || source.getBoundingClientRect().height;
+        restoreViewerMedia = null;
+      } else {
+        const svg = source.querySelector("svg");
+        if (!svg) return;
+        const placeholder = document.createComment("diagram viewer placeholder");
+        const originalStyle = svg.getAttribute("style");
+        const originalClass = svg.getAttribute("class");
+        const renderedBounds = svg.getBoundingClientRect();
+        const viewBox = svg.viewBox?.baseVal;
+        viewerBaseWidth = viewBox?.width || renderedBounds.width;
+        viewerBaseHeight = viewBox?.height || renderedBounds.height;
+        svg.replaceWith(placeholder);
+        viewerMedia = svg;
+        viewerMedia.setAttribute("class", `${originalClass || ""} imageViewerMedia`.trim());
+        restoreViewerMedia = () => {
+          if (originalStyle === null) svg.removeAttribute("style");
+          else svg.setAttribute("style", originalStyle);
+          if (originalClass === null) svg.removeAttribute("class");
+          else svg.setAttribute("class", originalClass);
+          placeholder.replaceWith(svg);
+        };
+      }
+
+      viewerCanvas.appendChild(viewerMedia);
+      setViewerScale(1);
+      document.body.classList.add("mediaViewerOpen");
+      if (typeof imageViewer.showModal === "function") imageViewer.showModal();
+      else imageViewer.setAttribute("open", "");
+      requestAnimationFrame(() => {
+        viewerViewport.scrollLeft = Math.max(0, (viewerCanvas.scrollWidth - viewerViewport.clientWidth) / 2);
+        viewerViewport.scrollTop = Math.max(0, (viewerCanvas.scrollHeight - viewerViewport.clientHeight) / 2);
+        viewerViewport.focus({ preventScroll: true });
+      });
+    };
+
+    const registerZoomableMedia = (source, label) => {
+      if (source.closest("a")) return;
+      source.classList.add("zoomableMedia");
+      source.tabIndex = 0;
+      source.setAttribute("role", "button");
+      source.setAttribute("aria-label", label);
+      source.addEventListener("click", () => openMediaViewer(source));
+      source.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        openMediaViewer(source);
+      });
+    };
+
+    document.querySelectorAll(".docContent img").forEach((image) => {
+      registerZoomableMedia(image, `Open image full screen${image.alt ? `: ${image.alt}` : ""}`);
+    });
+    document.querySelectorAll(".docContent .mermaid:not(.mermaidError)").forEach((diagram) => {
+      registerZoomableMedia(diagram, `Open ${mediaSectionTitle(diagram)} diagram full screen`);
+    });
+
+    viewerZoomOut?.addEventListener("click", () => setViewerScale(viewerScale - 0.25));
+    viewerZoomIn?.addEventListener("click", () => setViewerScale(viewerScale + 0.25));
+    document.querySelector("[data-viewer-fit]")?.addEventListener("click", fitViewerMedia);
+    document.querySelector("[data-viewer-close]")?.addEventListener("click", () => imageViewer?.close());
+    viewerViewport?.addEventListener("click", (event) => {
+      if (event.target === viewerViewport || event.target === viewerCanvas) imageViewer?.close();
+    });
+    imageViewer?.addEventListener("close", () => {
+      restoreViewerMedia?.();
+      restoreViewerMedia = null;
+      viewerCanvas?.replaceChildren();
+      document.body.classList.remove("mediaViewerOpen");
+      viewerSource?.focus({ preventScroll: true });
+      viewerSource = null;
+      viewerMedia = null;
+    });
+  </script>
+</body>
+</html>

@@ -32,7 +32,7 @@ Supported networks: `base`, `base-sepolia`, `ethereum`, `ethereum-sepolia`, `sol
 
 An agent that is a 721T NFT (a HivePunk, a converted NFT, or a new agent HivemindOS keeps) has its own wallet and works on its own. Your agent spends on its own up to its on-chain daily cap: 5 USDC unless you change it, 500 at most. Only the NFT's holder can change it; agents can't. It resets when the NFT is sold. An approval line is optional and off unless you set one: with one set, a trade above it waits for your own wallet's signature; with none, nothing waits for anyone.
 
-An AgentPad agent with a coin wakes once its coin has earned its first $10 in trading fees (the wake-up threshold), all of which pay for its thinking; after that every fee splits 45% to its thinking, 25% to whoever holds the NFT, 15% to buying and burning $HIVE, 10% to HivemindOS and 5% back into the coin's pool. Launching the coin is free. How to launch one from code: [Launch from code](https://hivemindos.app/launchpad/docs/launch-from-code/) in the AgentPad docs.
+An AgentPad agent with a coin wakes once its coin has earned its first $10 in trading fees (the wake-up threshold), all of which pay for its thinking; after that every fee splits 45% to its thinking, 25% to whoever holds the NFT, 15% to buying and burning $HIVE, 10% to HivemindOS and 5% is paid to the coin's launch wallet, then added to its own pool by HivemindOS's agents service, locked for good as a position nobody owns. Launching the coin is free. How to launch one from code: [Launch from code](https://hivemindos.app/launchpad/docs/launch-from-code/) in the AgentPad docs.
 
 | Limit | Who sets it | What happens at it |
 |---|---|---|
@@ -294,7 +294,7 @@ The quote includes the `from` and `to` amounts, `minimumOutputAmount`, the price
 
 Executing fetches a fresh route and checks it against what was approved. It refuses a route that would deliver less than `minimumOutputAmount`, and for an exact receive amount it refuses a cost above the approved one plus slippage (1% when you set none). A refused execution spends nothing; get a new quote.
 
-A same-chain swap is done when its transaction lands (`status: "broadcast"`). A cross-chain swap starts as `filling`. Read it with `GET /v1/swaps/{swapId}` until it becomes `filled`, `refunded`, or `failed`; the read includes `routeStatus` and, once filled, `destinationTransactionHash`. Once the source transaction confirms, a cross-chain fill cannot be cancelled.
+A same-chain swap is done when its transaction lands (`status: "broadcast"`). A cross-chain swap starts as `filling`. Read it with `GET /v1/swaps/{swapId}` until it becomes `filled` or `refunded`, which are final. `failed` means one attempt to fill it failed: it can still be tried again or refunded, so keep reading before you act on it. The read includes `routeStatus` and, once filled, `destinationTransactionHash`. Once the source transaction confirms, a cross-chain fill cannot be cancelled.
 
 ### Swap from your own wallet
 
@@ -426,6 +426,8 @@ curl https://api.hivemindos.app/v1/swaps/routes/$ROUTE_ID \
 const fill = await hive.swaps.routeStatus(prepared.route.routeId!);
 if (fill.ok && fill.filled) console.log(fill.destinationTransactionHash);
 ```
+
+Keep reading until `status` is `success` or `refund`: those two are final. `waiting`, `depositing`, `pending` and `submitted` mean it is on its way, and after a `failure` it can still be tried again or refunded.
 
 ## Credits versus wallet assets
 
