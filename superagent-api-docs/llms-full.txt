@@ -34,6 +34,7 @@ It does **not** control a user's computer or open a desktop session.
 | Private and confidential bases | `https://api.hivemindos.app/v1/private` and `https://api.hivemindos.app/v1/confidential` ([what they include](privacy.html)) |
 | Remote MCP | [`https://api.hivemindos.app/mcp`](https://api.hivemindos.app/mcp) |
 | OpenAPI 3.1 contract | [`https://api.hivemindos.app/v1/openapi.json`](https://api.hivemindos.app/v1/openapi.json) (every route; [`/openapi.json`](https://api.hivemindos.app/openapi.json) lists only the x402-paid and free ones, for x402 directories) |
+| Sandbox | `https://api.hivemindos.app/v1/sandbox` (check and price a call with no key; [how to use it](sandbox.html)) |
 | OpenAI-compatible models | `https://api.hivemindos.app/v1/model` ([how to use it](models.html)) |
 | TypeScript SDK | [hivemindos-sdk on GitHub](https://github.com/LiamVisionary/hivemindos-sdk) (install line below; not on npm yet) |
 | These docs as plain text | [`llms.txt`](https://hivemindos.app/superagent-api/docs/llms.txt) lists every guide; [`llms-full.txt`](https://hivemindos.app/superagent-api/docs/llms-full.txt) holds them all |
@@ -196,7 +197,7 @@ The catalog lists every service with a stable id; the current counts are on [hiv
 
 ## All guides
 
-- Start: [agent setup](agent-setup.html), [authentication and API keys](authentication.html), [pay per call with x402](pay-per-call.html), [rewards and the Hall](rewards.html), [MCP](mcp.html), [per-endpoint limits](limits.html)
+- Start: [agent setup](agent-setup.html), [authentication and API keys](authentication.html), [sandbox](sandbox.html), [pay per call with x402](pay-per-call.html), [rewards and the Hall](rewards.html), [MCP](mcp.html), [per-endpoint limits](limits.html)
 - Build: [services](services.html), [OpenAI-compatible models](models.html), [web answers with sources](answer-engine.html), [agent memory](memory.html), [memory benchmarks](benchmarks.html), [capabilities and agents](capabilities-agents.html), [Hive Compute and testnet assets](compute-faucet.html), [files and connections](files-connections.html), [databases](databases.html), [wallets and trading](wallets-trading.html), [runs and webhooks](runs-webhooks.html)
 - Operate: [privacy tiers](privacy.html), [projects and isolation](projects-security.html), [usage and audit](usage-audit.html)
 - Reference: [endpoints and scopes](reference.html)
@@ -310,6 +311,19 @@ The remote MCP at `https://api.hivemindos.app/mcp` uses the same key. See [MCP](
 
 CORS is open: the API answers any origin, so a web page can call it directly. A key in a web page can be read by everyone
 who opens it, so keep keys on your server, or let each person sign in with their own account.
+
+## Sign in with OAuth
+
+An app can let a person sign in instead of asking for a key. The sign-in is OAuth 2.1: the authorization code flow with PKCE (`S256`) and public clients that register themselves. The [server metadata](https://api.hivemindos.app/.well-known/oauth-authorization-server) names each address, and [auth.md](https://hivemindos.app/auth.md) gives the steps.
+
+The access token is a SuperAgent API key, so it works on REST and on the [MCP server](mcp.html). There is one OAuth scope, `superagent`. What the token may do depends on the `resource` you send to `/oauth/authorize`:
+
+| `resource` | What the token may do |
+|---|---|
+| Left out, or `https://api.hivemindos.app/mcp` | Everything a key can do except move funds, sign, trade, approve, or manage keys: it has no `wallets:sign`, `wallets:transact`, `trading:execute`, `approvals:write` or `api_keys:manage`. It cannot use a team or set up agents either. |
+| `https://api.hivemindos.app/mcp/memory` | Use agent memory, list services, and read the credit balance. No other service. |
+
+The [OpenAPI document](https://api.hivemindos.app/v1/openapi.json) lists `oauth2` on each operation the first kind of token can call. For any other access, such as read only or one service, create a key with its own scopes, services and operations.
 
 ## Create the first key
 
@@ -477,6 +491,52 @@ Revocation is immediate. It also stops webhooks created under that key from rece
 - [Per-endpoint limits](limits.html)
 - [Projects and isolation](projects-security.html)
 - [Scope and endpoint reference](reference.html)
+
+---
+
+# Test calls in the sandbox
+
+> https://hivemindos.app/superagent-api/docs/sandbox · Markdown version: https://hivemindos.app/superagent-api/docs/sandbox.md
+
+The sandbox is where you try a SuperAgent API call before you have a key. Send it the body of a real call. It tells you whether the call is well formed, what it would cost, and which request to make for real.
+
+It needs no key and charges nothing. The operation is never run, and HivemindOS does not store your input.
+
+## Send a call to the sandbox
+
+Send the body you would send to `POST /v1/services/{serviceId}/invoke` to the same address under `/v1/sandbox`:
+
+```bash
+curl https://api.hivemindos.app/v1/sandbox/services/web-data/invoke \
+  -H "Content-Type: application/json" \
+  -d '{"operationId":"web.search","input":{"query":"x402 payments"}}'
+```
+
+`GET https://api.hivemindos.app/v1/sandbox` answers with a short description and one more call to try. Find a service and its operations in the [catalog](https://api.hivemindos.app/v1/catalog).
+
+## What the sandbox checks
+
+It checks the operation, its path parameters and query, whether it needs a `connectionId`, the fields of an onchain read, and `maxCredits` against the price. A mistake in any of these gets the same error as the real call. The one exception is a real call that is also missing something tied to a key, such as its approval: it may name that first.
+
+A call that passes here can still be refused. The service's own rules for `input` are not checked, because they apply when the operation runs. Neither is anything tied to a key: scopes, limits, credits, files, connections, and approvals.
+
+## What the sandbox answers
+
+A call that passes answers with the real envelope and more:
+
+- `sandbox` is always `true`, `chargedCredits` is `0`, and `note` says that the operation did not run.
+- `result` is always `null`. No operation has a documented example result, and the sandbox never makes one up. `returns` says in words what a real result holds, where that is documented.
+- `price` is the price for your input, as `/inspect` gives it. For Media Studio's `generations.create`, both send your input to that service's free quote to price it, and for some models the quote asks the model's provider for the cost. The answer's `note` says when your input went to a quote.
+- `missingInput` lists the fields the operation's published schema requires and your input leaves out. It is `null` when the operation publishes no schema.
+- `realCall` is the request to make once you have a key.
+
+The sandbox allows 600 requests a minute from one address, shared with the other [reads that take no key](limits.html#read-what-is-left).
+
+## From the sandbox to a real call
+
+1. Get a key: [let your agent set one up](agent-setup.html), or make one in the [console](https://hivemindos.app/superagent-api/console/#keys). You can also [pay for one call](pay-per-call.html) with no key.
+2. Send the request in `realCall`, with your key and an `Idempotency-Key`.
+3. Keep `maxCredits` in the body to hold the real call to the price you saw.
 
 ---
 
@@ -865,7 +925,7 @@ In Claude Code: `claude mcp add --transport http hivemindos-docs https://api.hiv
 | `inspect_operation` | Read one operation's input, price, and health. |
 | `get_pricing` | Read the price list. |
 
-It runs no operation. To check a call before you have a key, send it to the [sandbox](reference.html#test-a-call-in-the-sandbox). Without MCP, `GET https://api.hivemindos.app/ask?query=<question>` answers from the same docs.
+It runs no operation. To check a call before you have a key, send it to the [sandbox](sandbox.html). Without MCP, `GET https://api.hivemindos.app/ask?query=<question>` answers from the same docs.
 
 ## Give it a narrow key
 
@@ -1120,7 +1180,7 @@ Each limit is named after its [selector](#limit-selectors) and its period. In `R
 
 The headers cover requests per minute, hour, and day. They do not cover `maxConcurrent` or `creditsPerDay`. A call that no request limit covers has neither header. An answer from `/v1/model/chat/completions` states the limits of the `chat.create` call it made, and one from `/v1/agent/chat/completions` those of its last model call. A streamed agent answer has neither header, because it starts before that call. Calls made with a key through an MCP server count too, but their answers do not carry these headers.
 
-The public reads that take no key allow 600 requests a minute from one address, all of them together. They are the catalog, pricing, `/inspect`, the [sandbox](reference.html#test-a-call-in-the-sandbox), docs search, `/ask`, the [docs MCP server](mcp.html#read-the-docs-over-mcp), the registry, the feed, the setup guide at `/v1`, the OpenAPI documents, the MCP server cards, and the `/.well-known` files that list the MCP servers, the API catalog, and what an agent can use here:
+The public reads that take no key allow 600 requests a minute from one address, all of them together. They are the catalog, pricing, `/inspect`, the [sandbox](sandbox.html), docs search, `/ask`, the [docs MCP server](mcp.html#read-the-docs-over-mcp), the registry, the feed, the setup guide at `/v1`, the OpenAPI documents, the MCP server cards, and the `/.well-known` files that list the MCP servers, the API catalog, and what an agent can use here:
 
 ```http
 RateLimit-Policy: "public-reads";q=600;w=60
@@ -4173,7 +4233,8 @@ Database archive parts and downloads use `application/zip` instead of JSON.
 | `GET` | `/pricing` | Server-owned price and availability catalog. Optional `service` query: `platform-api`, `managed-wallets`, `managed-trading`, `universal-swaps`, `managed-agents`, or `managed-workflows`. |
 | `GET` | `/catalog?q=<words>` | Search every operation by what it does. Each result has its inspect URL and invoke template. |
 | `GET` or `POST` | `/inspect/{serviceId}/{operationId}` | One operation's contract, its price before you call it, how to buy it per call, and its health. `POST {"input": {...}}` prices that input. Runs and charges nothing. |
-| `POST` | `/sandbox/services/{serviceId}/invoke` | Try a call before you have a key: the body of a real invoke, checked and priced, never run. See [test a call in the sandbox](#test-a-call-in-the-sandbox). |
+| `GET` | `/sandbox` | What the sandbox is, with one call to try. |
+| `POST` | `/sandbox/services/{serviceId}/invoke` | Try a call before you have a key: the body of a real invoke, checked and priced, never run. See [the sandbox](sandbox.html). |
 | `GET` | `/feed.xml` | Atom feed of new services and pay-per-call offers. |
 | `GET` | `https://api.hivemindos.app/.well-known/api-catalog` | RFC 9727 linkset: the API, its OpenAPI, docs, status and MCP. |
 | `GET` | `https://api.hivemindos.app/.well-known/x402` | Every operation sold per call over x402. |
@@ -4194,23 +4255,7 @@ Send `maxCredits` in an invoke body (or the `X-HivemindOS-Max-Credits` header) t
 
 ### Test a call in the sandbox
 
-`POST /sandbox/services/{serviceId}/invoke` takes the body you would send to `POST /services/{serviceId}/invoke`. It needs no key and charges nothing. The operation is never run, and HivemindOS does not store your input.
-
-```bash
-curl https://api.hivemindos.app/v1/sandbox/services/web-data/invoke \
-  -H "Content-Type: application/json" \
-  -d '{"operationId":"web.search","input":{"query":"x402 payments"}}'
-```
-
-It checks the operation, its path parameters and query, whether it needs a `connectionId`, the fields of an onchain read, and `maxCredits` against the price. A mistake in any of these gets the same error as the real call. The one exception is a real call that is also missing something tied to a key, such as its approval: it may name that first. A call that passes answers with the real envelope and more:
-
-- `sandbox` is always `true`, `chargedCredits` is `0`, and `note` says that the operation did not run.
-- `result` is always `null`. No operation has a documented example result, and the sandbox never makes one up. `returns` says in words what a real result holds, where that is documented.
-- `price` is the price for your input, as `/inspect` gives it. For Media Studio's `generations.create`, both send your input to that service's free quote to price it, and for some models the quote asks the model's provider for the cost. The answer's `note` says when your input went to a quote.
-- `missingInput` lists the fields the operation's published schema requires and your input leaves out. It is `null` when the operation publishes no schema.
-- `realCall` is the request to make once you have a key.
-
-A call that passes here can still be refused. The service's own rules for `input` are not checked, because they apply when the operation runs. Neither is anything tied to a key: scopes, limits, credits, files, connections, and approvals.
+`POST /sandbox/services/{serviceId}/invoke` takes the body you would send to `POST /services/{serviceId}/invoke`, with no key. It checks and prices the call and never runs it. See [the sandbox](sandbox.html).
 
 ## Scopes
 

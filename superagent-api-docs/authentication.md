@@ -24,6 +24,19 @@ The remote MCP at `https://api.hivemindos.app/mcp` uses the same key. See [MCP](
 CORS is open: the API answers any origin, so a web page can call it directly. A key in a web page can be read by everyone
 who opens it, so keep keys on your server, or let each person sign in with their own account.
 
+## Sign in with OAuth
+
+An app can let a person sign in instead of asking for a key. The sign-in is OAuth 2.1: the authorization code flow with PKCE (`S256`) and public clients that register themselves. The [server metadata](https://api.hivemindos.app/.well-known/oauth-authorization-server) names each address, and [auth.md](https://hivemindos.app/auth.md) gives the steps.
+
+The access token is a SuperAgent API key, so it works on REST and on the [MCP server](mcp.html). There is one OAuth scope, `superagent`. What the token may do depends on the `resource` you send to `/oauth/authorize`:
+
+| `resource` | What the token may do |
+|---|---|
+| Left out, or `https://api.hivemindos.app/mcp` | Everything a key can do except move funds, sign, trade, approve, or manage keys: it has no `wallets:sign`, `wallets:transact`, `trading:execute`, `approvals:write` or `api_keys:manage`. It cannot use a team or set up agents either. |
+| `https://api.hivemindos.app/mcp/memory` | Use agent memory, list services, and read the credit balance. No other service. |
+
+The [OpenAPI document](https://api.hivemindos.app/v1/openapi.json) lists `oauth2` on each operation the first kind of token can call. For any other access, such as read only or one service, create a key with its own scopes, services and operations.
+
 ## Create the first key
 
 The quickest way is the [console](https://hivemindos.app/superagent-api/console/#keys) or [agent setup](agent-setup.html). To do it through the API, use an existing HivemindOS credit token once. This is the only request that accepts `X-HivemindOS-Credit-Token` instead of a bearer key.

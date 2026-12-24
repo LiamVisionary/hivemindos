@@ -68,7 +68,7 @@ In Claude Code: `claude mcp add --transport http hivemindos-docs https://api.hiv
 | `inspect_operation` | Read one operation's input, price, and health. |
 | `get_pricing` | Read the price list. |
 
-It runs no operation. To check a call before you have a key, send it to the [sandbox](reference.html#test-a-call-in-the-sandbox). Without MCP, `GET https://api.hivemindos.app/ask?query=<question>` answers from the same docs.
+It runs no operation. To check a call before you have a key, send it to the [sandbox](sandbox.html). Without MCP, `GET https://api.hivemindos.app/ask?query=<question>` answers from the same docs.
 
 ## Give it a narrow key
 

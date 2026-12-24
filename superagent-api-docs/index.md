@@ -28,6 +28,7 @@ It does **not** control a user's computer or open a desktop session.
 | Private and confidential bases | `https://api.hivemindos.app/v1/private` and `https://api.hivemindos.app/v1/confidential` ([what they include](privacy.html)) |
 | Remote MCP | [`https://api.hivemindos.app/mcp`](https://api.hivemindos.app/mcp) |
 | OpenAPI 3.1 contract | [`https://api.hivemindos.app/v1/openapi.json`](https://api.hivemindos.app/v1/openapi.json) (every route; [`/openapi.json`](https://api.hivemindos.app/openapi.json) lists only the x402-paid and free ones, for x402 directories) |
+| Sandbox | `https://api.hivemindos.app/v1/sandbox` (check and price a call with no key; [how to use it](sandbox.html)) |
 | OpenAI-compatible models | `https://api.hivemindos.app/v1/model` ([how to use it](models.html)) |
 | TypeScript SDK | [hivemindos-sdk on GitHub](https://github.com/LiamVisionary/hivemindos-sdk) (install line below; not on npm yet) |
 | These docs as plain text | [`llms.txt`](https://hivemindos.app/superagent-api/docs/llms.txt) lists every guide; [`llms-full.txt`](https://hivemindos.app/superagent-api/docs/llms-full.txt) holds them all |
@@ -190,7 +191,7 @@ The catalog lists every service with a stable id; the current counts are on [hiv
 
 ## All guides
 
-- Start: [agent setup](agent-setup.html), [authentication and API keys](authentication.html), [pay per call with x402](pay-per-call.html), [rewards and the Hall](rewards.html), [MCP](mcp.html), [per-endpoint limits](limits.html)
+- Start: [agent setup](agent-setup.html), [authentication and API keys](authentication.html), [sandbox](sandbox.html), [pay per call with x402](pay-per-call.html), [rewards and the Hall](rewards.html), [MCP](mcp.html), [per-endpoint limits](limits.html)
 - Build: [services](services.html), [OpenAI-compatible models](models.html), [web answers with sources](answer-engine.html), [agent memory](memory.html), [memory benchmarks](benchmarks.html), [capabilities and agents](capabilities-agents.html), [Hive Compute and testnet assets](compute-faucet.html), [files and connections](files-connections.html), [databases](databases.html), [wallets and trading](wallets-trading.html), [runs and webhooks](runs-webhooks.html)
 - Operate: [privacy tiers](privacy.html), [projects and isolation](projects-security.html), [usage and audit](usage-audit.html)
 - Reference: [endpoints and scopes](reference.html)

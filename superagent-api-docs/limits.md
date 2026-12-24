@@ -130,7 +130,7 @@ Each limit is named after its [selector](#limit-selectors) and its period. In `R
 
 The headers cover requests per minute, hour, and day. They do not cover `maxConcurrent` or `creditsPerDay`. A call that no request limit covers has neither header. An answer from `/v1/model/chat/completions` states the limits of the `chat.create` call it made, and one from `/v1/agent/chat/completions` those of its last model call. A streamed agent answer has neither header, because it starts before that call. Calls made with a key through an MCP server count too, but their answers do not carry these headers.
 
-The public reads that take no key allow 600 requests a minute from one address, all of them together. They are the catalog, pricing, `/inspect`, the [sandbox](reference.html#test-a-call-in-the-sandbox), docs search, `/ask`, the [docs MCP server](mcp.html#read-the-docs-over-mcp), the registry, the feed, the setup guide at `/v1`, the OpenAPI documents, the MCP server cards, and the `/.well-known` files that list the MCP servers, the API catalog, and what an agent can use here:
+The public reads that take no key allow 600 requests a minute from one address, all of them together. They are the catalog, pricing, `/inspect`, the [sandbox](sandbox.html), docs search, `/ask`, the [docs MCP server](mcp.html#read-the-docs-over-mcp), the registry, the feed, the setup guide at `/v1`, the OpenAPI documents, the MCP server cards, and the `/.well-known` files that list the MCP servers, the API catalog, and what an agent can use here:
 
 ```http
 RateLimit-Policy: "public-reads";q=600;w=60

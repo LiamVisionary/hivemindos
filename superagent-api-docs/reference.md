@@ -28,7 +28,8 @@ Database archive parts and downloads use `application/zip` instead of JSON.
 | `GET` | `/pricing` | Server-owned price and availability catalog. Optional `service` query: `platform-api`, `managed-wallets`, `managed-trading`, `universal-swaps`, `managed-agents`, or `managed-workflows`. |
 | `GET` | `/catalog?q=<words>` | Search every operation by what it does. Each result has its inspect URL and invoke template. |
 | `GET` or `POST` | `/inspect/{serviceId}/{operationId}` | One operation's contract, its price before you call it, how to buy it per call, and its health. `POST {"input": {...}}` prices that input. Runs and charges nothing. |
-| `POST` | `/sandbox/services/{serviceId}/invoke` | Try a call before you have a key: the body of a real invoke, checked and priced, never run. See [test a call in the sandbox](#test-a-call-in-the-sandbox). |
+| `GET` | `/sandbox` | What the sandbox is, with one call to try. |
+| `POST` | `/sandbox/services/{serviceId}/invoke` | Try a call before you have a key: the body of a real invoke, checked and priced, never run. See [the sandbox](sandbox.html). |
 | `GET` | `/feed.xml` | Atom feed of new services and pay-per-call offers. |
 | `GET` | `https://api.hivemindos.app/.well-known/api-catalog` | RFC 9727 linkset: the API, its OpenAPI, docs, status and MCP. |
 | `GET` | `https://api.hivemindos.app/.well-known/x402` | Every operation sold per call over x402. |
@@ -49,23 +50,7 @@ Send `maxCredits` in an invoke body (or the `X-HivemindOS-Max-Credits` header) t
 
 ### Test a call in the sandbox
 
-`POST /sandbox/services/{serviceId}/invoke` takes the body you would send to `POST /services/{serviceId}/invoke`. It needs no key and charges nothing. The operation is never run, and HivemindOS does not store your input.
-
-```bash
-curl https://api.hivemindos.app/v1/sandbox/services/web-data/invoke \
-  -H "Content-Type: application/json" \
-  -d '{"operationId":"web.search","input":{"query":"x402 payments"}}'
-```
-
-It checks the operation, its path parameters and query, whether it needs a `connectionId`, the fields of an onchain read, and `maxCredits` against the price. A mistake in any of these gets the same error as the real call. The one exception is a real call that is also missing something tied to a key, such as its approval: it may name that first. A call that passes answers with the real envelope and more:
-
-- `sandbox` is always `true`, `chargedCredits` is `0`, and `note` says that the operation did not run.
-- `result` is always `null`. No operation has a documented example result, and the sandbox never makes one up. `returns` says in words what a real result holds, where that is documented.
-- `price` is the price for your input, as `/inspect` gives it. For Media Studio's `generations.create`, both send your input to that service's free quote to price it, and for some models the quote asks the model's provider for the cost. The answer's `note` says when your input went to a quote.
-- `missingInput` lists the fields the operation's published schema requires and your input leaves out. It is `null` when the operation publishes no schema.
-- `realCall` is the request to make once you have a key.
-
-A call that passes here can still be refused. The service's own rules for `input` are not checked, because they apply when the operation runs. Neither is anything tied to a key: scopes, limits, credits, files, connections, and approvals.
+`POST /sandbox/services/{serviceId}/invoke` takes the body you would send to `POST /services/{serviceId}/invoke`, with no key. It checks and prices the call and never runs it. See [the sandbox](sandbox.html).
 
 ## Scopes
 

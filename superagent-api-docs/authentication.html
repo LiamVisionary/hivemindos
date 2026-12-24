@@ -135,6 +135,14 @@
               
 
               
+                <a class="navLink" href="/superagent-api/docs/sandbox.html">Sandbox</a>
+              
+            
+              
+              
+              
+
+              
                 <a class="navLink" href="/superagent-api/docs/pay-per-call.html">Pay Per Call With x402</a>
               
             
@@ -343,6 +351,33 @@
 
 <p>CORS is open: the API answers any origin, so a web page can call it directly. A key in a web page can be read by everyone
 who opens it, so keep keys on your server, or let each person sign in with their own account.</p>
+
+<h2 id="sign-in-with-oauth">Sign in with OAuth</h2>
+
+<p>An app can let a person sign in instead of asking for a key. The sign-in is OAuth 2.1: the authorization code flow with PKCE (<code class="language-plaintext highlighter-rouge">S256</code>) and public clients that register themselves. The <a href="https://api.hivemindos.app/.well-known/oauth-authorization-server">server metadata</a> names each address, and <a href="https://hivemindos.app/auth.md">auth.md</a> gives the steps.</p>
+
+<p>The access token is a SuperAgent API key, so it works on REST and on the <a href="mcp.html">MCP server</a>. There is one OAuth scope, <code class="language-plaintext highlighter-rouge">superagent</code>. What the token may do depends on the <code class="language-plaintext highlighter-rouge">resource</code> you send to <code class="language-plaintext highlighter-rouge">/oauth/authorize</code>:</p>
+
+<table>
+  <thead>
+    <tr>
+      <th><code class="language-plaintext highlighter-rouge">resource</code></th>
+      <th>What the token may do</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Left out, or <code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/mcp</code></td>
+      <td>Everything a key can do except move funds, sign, trade, approve, or manage keys: it has no <code class="language-plaintext highlighter-rouge">wallets:sign</code>, <code class="language-plaintext highlighter-rouge">wallets:transact</code>, <code class="language-plaintext highlighter-rouge">trading:execute</code>, <code class="language-plaintext highlighter-rouge">approvals:write</code> or <code class="language-plaintext highlighter-rouge">api_keys:manage</code>. It cannot use a team or set up agents either.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/mcp/memory</code></td>
+      <td>Use agent memory, list services, and read the credit balance. No other service.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The <a href="https://api.hivemindos.app/v1/openapi.json">OpenAPI document</a> lists <code class="language-plaintext highlighter-rouge">oauth2</code> on each operation the first kind of token can call. For any other access, such as read only or one service, create a key with its own scopes, services and operations.</p>
 
 <h2 id="create-the-first-key">Create the first key</h2>
 
