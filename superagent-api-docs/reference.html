@@ -367,6 +367,16 @@ Content type: application/json
       <td>Authenticated Streamable HTTP MCP transport. Requires <code class="language-plaintext highlighter-rouge">services:read</code> and <code class="language-plaintext highlighter-rouge">actions.list</code>.</td>
     </tr>
     <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/mcp/docs</code></td>
+      <td>These docs as an MCP server, with no sign-in. See <a href="mcp.html#read-the-docs-over-mcp">read the docs over MCP</a>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">GET</code> or <code class="language-plaintext highlighter-rouge">POST</code></td>
+      <td><code class="language-plaintext highlighter-rouge">https://api.hivemindos.app/ask?query=&lt;question&gt;</code></td>
+      <td>A question answered with the matching docs passages and operations, in the <a href="https://github.com/nlweb-ai/website">NLWeb</a> format.</td>
+    </tr>
+    <tr>
       <td><code class="language-plaintext highlighter-rouge">GET</code></td>
       <td><code class="language-plaintext highlighter-rouge">/pricing</code></td>
       <td>Server-owned price and availability catalog. Optional <code class="language-plaintext highlighter-rouge">service</code> query: <code class="language-plaintext highlighter-rouge">platform-api</code>, <code class="language-plaintext highlighter-rouge">managed-wallets</code>, <code class="language-plaintext highlighter-rouge">managed-trading</code>, <code class="language-plaintext highlighter-rouge">universal-swaps</code>, <code class="language-plaintext highlighter-rouge">managed-agents</code>, or <code class="language-plaintext highlighter-rouge">managed-workflows</code>.</td>
@@ -380,6 +390,11 @@ Content type: application/json
       <td><code class="language-plaintext highlighter-rouge">GET</code> or <code class="language-plaintext highlighter-rouge">POST</code></td>
       <td><code class="language-plaintext highlighter-rouge">/inspect/{serviceId}/{operationId}</code></td>
       <td>One operation’s contract, its price before you call it, how to buy it per call, and its health. <code class="language-plaintext highlighter-rouge">POST {"input": {...}}</code> prices that input. Runs and charges nothing.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">POST</code></td>
+      <td><code class="language-plaintext highlighter-rouge">/sandbox/services/{serviceId}/invoke</code></td>
+      <td>Try a call before you have a key: the body of a real invoke, checked and priced, never run. See <a href="#test-a-call-in-the-sandbox">test a call in the sandbox</a>.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">GET</code></td>
@@ -414,6 +429,27 @@ Content type: application/json
 </ul>
 
 <p>Send <code class="language-plaintext highlighter-rouge">maxCredits</code> in an invoke body (or the <code class="language-plaintext highlighter-rouge">X-HivemindOS-Max-Credits</code> header) to hold a call to a ceiling. It runs only when its price is known up front to fit; otherwise it is refused with HTTP 409 and nothing is charged: <code class="language-plaintext highlighter-rouge">price_above_maximum</code> (with <code class="language-plaintext highlighter-rouge">priceCredits</code>) or <code class="language-plaintext highlighter-rouge">price_not_known_up_front</code>. A key’s <code class="language-plaintext highlighter-rouge">creditsPerCall</code> limit does the same for every call it makes, and the lower of the two decides. See <a href="limits.html#most-one-call-may-cost">limits</a>.</p>
+
+<h3 id="test-a-call-in-the-sandbox">Test a call in the sandbox</h3>
+
+<p><code class="language-plaintext highlighter-rouge">POST /sandbox/services/{serviceId}/invoke</code> takes the body you would send to <code class="language-plaintext highlighter-rouge">POST /services/{serviceId}/invoke</code>. It needs no key and charges nothing. The operation is never run, and HivemindOS does not store your input.</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl https://api.hivemindos.app/v1/sandbox/services/web-data/invoke <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{"operationId":"web.search","input":{"query":"x402 payments"}}'</span>
+</code></pre></div></div>
+
+<p>It checks the operation, its path parameters and query, whether it needs a <code class="language-plaintext highlighter-rouge">connectionId</code>, the fields of an onchain read, and <code class="language-plaintext highlighter-rouge">maxCredits</code> against the price. A mistake in any of these gets the same error as the real call. The one exception is a real call that is also missing something tied to a key, such as its approval: it may name that first. A call that passes answers with the real envelope and more:</p>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">sandbox</code> is always <code class="language-plaintext highlighter-rouge">true</code>, <code class="language-plaintext highlighter-rouge">chargedCredits</code> is <code class="language-plaintext highlighter-rouge">0</code>, and <code class="language-plaintext highlighter-rouge">note</code> says that the operation did not run.</li>
+  <li><code class="language-plaintext highlighter-rouge">result</code> is always <code class="language-plaintext highlighter-rouge">null</code>. No operation has a documented example result, and the sandbox never makes one up. <code class="language-plaintext highlighter-rouge">returns</code> says in words what a real result holds, where that is documented.</li>
+  <li><code class="language-plaintext highlighter-rouge">price</code> is the price for your input, as <code class="language-plaintext highlighter-rouge">/inspect</code> gives it. For Media Studio’s <code class="language-plaintext highlighter-rouge">generations.create</code>, both send your input to that service’s free quote to price it, and for some models the quote asks the model’s provider for the cost. The answer’s <code class="language-plaintext highlighter-rouge">note</code> says when your input went to a quote.</li>
+  <li><code class="language-plaintext highlighter-rouge">missingInput</code> lists the fields the operation’s published schema requires and your input leaves out. It is <code class="language-plaintext highlighter-rouge">null</code> when the operation publishes no schema.</li>
+  <li><code class="language-plaintext highlighter-rouge">realCall</code> is the request to make once you have a key.</li>
+</ul>
+
+<p>A call that passes here can still be refused. The service’s own rules for <code class="language-plaintext highlighter-rouge">input</code> are not checked, because they apply when the operation runs. Neither is anything tied to a key: scopes, limits, credits, files, connections, and approvals.</p>
 
 <h2 id="scopes">Scopes</h2>
 
@@ -1340,6 +1376,18 @@ runs.create.&lt;serviceId&gt;.&lt;operationId&gt;
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Idempotent-Replayed: true</code></td>
       <td>This successful response came from an earlier request with the same key and input.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">RateLimit-Policy</code></td>
+      <td>The request limits this call counted in: <code class="language-plaintext highlighter-rouge">q</code> requests in each window of <code class="language-plaintext highlighter-rouge">w</code> seconds. See <a href="limits.html#read-what-is-left">limits</a>.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">RateLimit</code></td>
+      <td>What is left in each of those limits: <code class="language-plaintext highlighter-rouge">a</code> requests until it resets in <code class="language-plaintext highlighter-rouge">w</code> seconds.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Location</code></td>
+      <td>On the <code class="language-plaintext highlighter-rouge">202</code> from <code class="language-plaintext highlighter-rouge">POST /runs</code>: where to follow the run.</td>
     </tr>
     <tr>
       <td><code class="language-plaintext highlighter-rouge">Retry-After</code></td>

@@ -23,9 +23,12 @@ Database archive parts and downloads use `application/zip` instead of JSON.
 | `GET` | `https://api.hivemindos.app/v1/openapi.json` | OpenAPI 3.1 contract: every route. |
 | `GET` | `https://api.hivemindos.app/openapi.json` | x402 discovery document: only the operations paid per call over x402 and the free public reads, with `info.x-full-contract` naming the full one. |
 | `POST` | `https://api.hivemindos.app/mcp` | Authenticated Streamable HTTP MCP transport. Requires `services:read` and `actions.list`. |
+| `POST` | `https://api.hivemindos.app/mcp/docs` | These docs as an MCP server, with no sign-in. See [read the docs over MCP](mcp.html#read-the-docs-over-mcp). |
+| `GET` or `POST` | `https://api.hivemindos.app/ask?query=<question>` | A question answered with the matching docs passages and operations, in the [NLWeb](https://github.com/nlweb-ai/website) format. |
 | `GET` | `/pricing` | Server-owned price and availability catalog. Optional `service` query: `platform-api`, `managed-wallets`, `managed-trading`, `universal-swaps`, `managed-agents`, or `managed-workflows`. |
 | `GET` | `/catalog?q=<words>` | Search every operation by what it does. Each result has its inspect URL and invoke template. |
 | `GET` or `POST` | `/inspect/{serviceId}/{operationId}` | One operation's contract, its price before you call it, how to buy it per call, and its health. `POST {"input": {...}}` prices that input. Runs and charges nothing. |
+| `POST` | `/sandbox/services/{serviceId}/invoke` | Try a call before you have a key: the body of a real invoke, checked and priced, never run. See [test a call in the sandbox](#test-a-call-in-the-sandbox). |
 | `GET` | `/feed.xml` | Atom feed of new services and pay-per-call offers. |
 | `GET` | `https://api.hivemindos.app/.well-known/api-catalog` | RFC 9727 linkset: the API, its OpenAPI, docs, status and MCP. |
 | `GET` | `https://api.hivemindos.app/.well-known/x402` | Every operation sold per call over x402. |
@@ -43,6 +46,26 @@ The health and OpenAPI documents are also available under `/v1`. Pricing is publ
 - `unavailable`: the price could not be read just now.
 
 Send `maxCredits` in an invoke body (or the `X-HivemindOS-Max-Credits` header) to hold a call to a ceiling. It runs only when its price is known up front to fit; otherwise it is refused with HTTP 409 and nothing is charged: `price_above_maximum` (with `priceCredits`) or `price_not_known_up_front`. A key's `creditsPerCall` limit does the same for every call it makes, and the lower of the two decides. See [limits](limits.html#most-one-call-may-cost).
+
+### Test a call in the sandbox
+
+`POST /sandbox/services/{serviceId}/invoke` takes the body you would send to `POST /services/{serviceId}/invoke`. It needs no key and charges nothing. The operation is never run, and HivemindOS does not store your input.
+
+```bash
+curl https://api.hivemindos.app/v1/sandbox/services/web-data/invoke \
+  -H "Content-Type: application/json" \
+  -d '{"operationId":"web.search","input":{"query":"x402 payments"}}'
+```
+
+It checks the operation, its path parameters and query, whether it needs a `connectionId`, the fields of an onchain read, and `maxCredits` against the price. A mistake in any of these gets the same error as the real call. The one exception is a real call that is also missing something tied to a key, such as its approval: it may name that first. A call that passes answers with the real envelope and more:
+
+- `sandbox` is always `true`, `chargedCredits` is `0`, and `note` says that the operation did not run.
+- `result` is always `null`. No operation has a documented example result, and the sandbox never makes one up. `returns` says in words what a real result holds, where that is documented.
+- `price` is the price for your input, as `/inspect` gives it. For Media Studio's `generations.create`, both send your input to that service's free quote to price it, and for some models the quote asks the model's provider for the cost. The answer's `note` says when your input went to a quote.
+- `missingInput` lists the fields the operation's published schema requires and your input leaves out. It is `null` when the operation publishes no schema.
+- `realCall` is the request to make once you have a key.
+
+A call that passes here can still be refused. The service's own rules for `input` are not checked, because they apply when the operation runs. Neither is anything tied to a key: scopes, limits, credits, files, connections, and approvals.
 
 ## Scopes
 
@@ -335,6 +358,9 @@ The SDK exports the expanded list as `HIVEMINDOS_PLATFORM_OPERATION_IDS`, and th
 | Header | Meaning |
 |---|---|
 | `Idempotent-Replayed: true` | This successful response came from an earlier request with the same key and input. |
+| `RateLimit-Policy` | The request limits this call counted in: `q` requests in each window of `w` seconds. See [limits](limits.html#read-what-is-left). |
+| `RateLimit` | What is left in each of those limits: `a` requests until it resets in `w` seconds. |
+| `Location` | On the `202` from `POST /runs`: where to follow the run. |
 | `Retry-After` | Seconds before the exhausted API-key window or capacity may be available, or, on a managed-service `503` or `429`, how long the service asked you to wait. |
 | `Deprecation` | This operation is deprecated. See the [deprecation policy](#deprecation-policy). |
 | `Sunset` | When a deprecated operation stops working. |

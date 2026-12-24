@@ -117,6 +117,27 @@ Every key above a child still applies its limits. If a root key allows 1,000 req
 
 Use this to set organization-wide ceilings on the root key and smaller budgets on each worker.
 
+## Read what is left
+
+Every REST answer to a call that counts toward a request limit says so in two headers, the IETF [RateLimit header fields](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/):
+
+```http
+RateLimit-Policy: "runs.create/minute";q=10;w=60, "runs.create/day";q=500;w=86400
+RateLimit: "runs.create/minute";a=9;w=42, "runs.create/day";a=311;w=30120
+```
+
+Each limit is named after its [selector](#limit-selectors) and its period. In `RateLimit-Policy`, `q` is how many requests fit in each window of `w` seconds. In `RateLimit`, `a` is how many are left, and `w` is the seconds until the window resets. When a key and the key it was made from limit the same selector, you see the one with the least left.
+
+The headers cover requests per minute, hour, and day. They do not cover `maxConcurrent` or `creditsPerDay`. A call that no request limit covers has neither header. An answer from `/v1/model/chat/completions` states the limits of the `chat.create` call it made, and one from `/v1/agent/chat/completions` those of its last model call. A streamed agent answer has neither header, because it starts before that call. Calls made with a key through an MCP server count too, but their answers do not carry these headers.
+
+The public reads that take no key allow 600 requests a minute from one address, all of them together. They are the catalog, pricing, `/inspect`, the [sandbox](reference.html#test-a-call-in-the-sandbox), docs search, `/ask`, the [docs MCP server](mcp.html#read-the-docs-over-mcp), the registry, the feed, the setup guide at `/v1`, the OpenAPI documents, the MCP server cards, and the `/.well-known` files that list the MCP servers, the API catalog, and what an agent can use here:
+
+```http
+RateLimit-Policy: "public-reads";q=600;w=60
+```
+
+They send `RateLimit` only once the limit is met, with `a=0`, because what is left before that is not known. Their HTTP 429 has no `operationId`.
+
 ## Handle HTTP 429
 
 When a key hits a request, concurrency, or daily-credit limit, the API returns HTTP 429:
@@ -137,6 +158,8 @@ With these headers:
 ```http
 Retry-After: 18
 X-HivemindOS-Limit-Operation: services.invoke.hive-research
+RateLimit-Policy: "services.invoke.hive-research/minute";q=20;w=60
+RateLimit: "services.invoke.hive-research/minute";a=0;w=18
 ```
 
 Pause that workload for at least `retryAfterSeconds`. Queueing work in your backend is usually better than having every caller retry. Another operation may still have capacity, but do not route around a deliberate key-wide or ancestor limit.

@@ -368,6 +368,50 @@ Authentication: OAuth sign-in, or Authorization: Bearer hmos_live_...
 
 <p>If your client has an <strong>Add remote MCP server</strong> screen, enter the address and add <code class="language-plaintext highlighter-rouge">Authorization</code> as a protected header. Never paste the key into a shared config file, prompt, repository, screenshot, or browser app.</p>
 
+<h2 id="read-the-docs-over-mcp">Read the docs over MCP</h2>
+
+<p>An agent can read these docs before it has a key. This second server needs no sign-in, only reads, and costs nothing:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>MCP address: https://api.hivemindos.app/mcp/docs
+Transport: Streamable HTTP
+Authentication: none
+</code></pre></div></div>
+
+<p>In Claude Code: <code class="language-plaintext highlighter-rouge">claude mcp add --transport http hivemindos-docs https://api.hivemindos.app/mcp/docs</code>.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Tool</th>
+      <th>Purpose</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">search_docs</code></td>
+      <td>Find the passages and operations that match a question.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">read_docs_page</code></td>
+      <td>Read one docs page as Markdown.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">find_operations</code></td>
+      <td>Find what the API can do, by words.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">inspect_operation</code></td>
+      <td>Read one operation’s input, price, and health.</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">get_pricing</code></td>
+      <td>Read the price list.</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>It runs no operation. To check a call before you have a key, send it to the <a href="reference.html#test-a-call-in-the-sandbox">sandbox</a>. Without MCP, <code class="language-plaintext highlighter-rouge">GET https://api.hivemindos.app/ask?query=&lt;question&gt;</code> answers from the same docs.</p>
+
 <h2 id="give-it-a-narrow-key">Give it a narrow key</h2>
 
 <p>An MCP key needs:</p>

@@ -508,6 +508,25 @@
 
 <p>Use this to set organization-wide ceilings on the root key and smaller budgets on each worker.</p>
 
+<h2 id="read-what-is-left">Read what is left</h2>
+
+<p>Every REST answer to a call that counts toward a request limit says so in two headers, the IETF <a href="https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/">RateLimit header fields</a>:</p>
+
+<div class="language-http highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="err">RateLimit-Policy: "runs.create/minute";q=10;w=60, "runs.create/day";q=500;w=86400
+RateLimit: "runs.create/minute";a=9;w=42, "runs.create/day";a=311;w=30120
+</span></code></pre></div></div>
+
+<p>Each limit is named after its <a href="#limit-selectors">selector</a> and its period. In <code class="language-plaintext highlighter-rouge">RateLimit-Policy</code>, <code class="language-plaintext highlighter-rouge">q</code> is how many requests fit in each window of <code class="language-plaintext highlighter-rouge">w</code> seconds. In <code class="language-plaintext highlighter-rouge">RateLimit</code>, <code class="language-plaintext highlighter-rouge">a</code> is how many are left, and <code class="language-plaintext highlighter-rouge">w</code> is the seconds until the window resets. When a key and the key it was made from limit the same selector, you see the one with the least left.</p>
+
+<p>The headers cover requests per minute, hour, and day. They do not cover <code class="language-plaintext highlighter-rouge">maxConcurrent</code> or <code class="language-plaintext highlighter-rouge">creditsPerDay</code>. A call that no request limit covers has neither header. An answer from <code class="language-plaintext highlighter-rouge">/v1/model/chat/completions</code> states the limits of the <code class="language-plaintext highlighter-rouge">chat.create</code> call it made, and one from <code class="language-plaintext highlighter-rouge">/v1/agent/chat/completions</code> those of its last model call. A streamed agent answer has neither header, because it starts before that call. Calls made with a key through an MCP server count too, but their answers do not carry these headers.</p>
+
+<p>The public reads that take no key allow 600 requests a minute from one address, all of them together. They are the catalog, pricing, <code class="language-plaintext highlighter-rouge">/inspect</code>, the <a href="reference.html#test-a-call-in-the-sandbox">sandbox</a>, docs search, <code class="language-plaintext highlighter-rouge">/ask</code>, the <a href="mcp.html#read-the-docs-over-mcp">docs MCP server</a>, the registry, the feed, the setup guide at <code class="language-plaintext highlighter-rouge">/v1</code>, the OpenAPI documents, the MCP server cards, and the <code class="language-plaintext highlighter-rouge">/.well-known</code> files that list the MCP servers, the API catalog, and what an agent can use here:</p>
+
+<div class="language-http highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="err">RateLimit-Policy: "public-reads";q=600;w=60
+</span></code></pre></div></div>
+
+<p>They send <code class="language-plaintext highlighter-rouge">RateLimit</code> only once the limit is met, with <code class="language-plaintext highlighter-rouge">a=0</code>, because what is left before that is not known. Their HTTP 429 has no <code class="language-plaintext highlighter-rouge">operationId</code>.</p>
+
 <h2 id="handle-http-429">Handle HTTP 429</h2>
 
 <p>When a key hits a request, concurrency, or daily-credit limit, the API returns HTTP 429:</p>
@@ -526,6 +545,8 @@
 
 <div class="language-http highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="err">Retry-After: 18
 X-HivemindOS-Limit-Operation: services.invoke.hive-research
+RateLimit-Policy: "services.invoke.hive-research/minute";q=20;w=60
+RateLimit: "services.invoke.hive-research/minute";a=0;w=18
 </span></code></pre></div></div>
 
 <p>Pause that workload for at least <code class="language-plaintext highlighter-rouge">retryAfterSeconds</code>. Queueing work in your backend is usually better than having every caller retry. Another operation may still have capacity, but do not route around a deliberate key-wide or ancestor limit.</p>

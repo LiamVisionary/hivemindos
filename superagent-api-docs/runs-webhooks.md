@@ -22,9 +22,16 @@ if (!created.ok) throw new Error(created.error);
 console.log(created.run.id, created.run.status);
 ```
 
-Creating a run returns HTTP 202 with status `queued`. HivemindOS then records `running`, `succeeded`, or `failed`. Read runs with `runs.list()` or `runs.get(id)`. Only a `queued` run can be cancelled.
+Creating a run returns HTTP 202 with status `queued` and a `Location` header, `/v1/runs/{id}`, where you follow it:
 
-A run records its `serviceId` and operation id; `status`, `progress`, `output`, and a customer-safe `error`; maximum and charged credits when the run owns that accounting; and creation and update times.
+```http
+HTTP/1.1 202 Accepted
+Location: /v1/runs/{id}
+```
+
+A run goes from `queued` to `running`, then ends as `succeeded` or `failed`. Read it with `runs.get(id)` every few seconds until its status is final, or use a [webhook](#create-a-signed-webhook) for `run.succeeded` and `run.failed` instead. The final statuses are `succeeded`, `failed`, and `cancelled`. Only a `queued` run can be cancelled. `runs.list()` shows every run without its output.
+
+A run records its `serviceId` and operation id; `status`, `progress`, `output`, and a customer-safe `error`; `chargedCredits`, what it cost; and creation and update times.
 
 A key can only read runs for services it is allowed to use. Direct calls and runs have separate [limit selectors](limits.html#limit-selectors).
 

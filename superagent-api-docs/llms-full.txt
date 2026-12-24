@@ -845,6 +845,28 @@ For a server, a script, or a client that can only send a header, add a remote HT
 
 If your client has an **Add remote MCP server** screen, enter the address and add `Authorization` as a protected header. Never paste the key into a shared config file, prompt, repository, screenshot, or browser app.
 
+## Read the docs over MCP
+
+An agent can read these docs before it has a key. This second server needs no sign-in, only reads, and costs nothing:
+
+```text
+MCP address: https://api.hivemindos.app/mcp/docs
+Transport: Streamable HTTP
+Authentication: none
+```
+
+In Claude Code: `claude mcp add --transport http hivemindos-docs https://api.hivemindos.app/mcp/docs`.
+
+| Tool | Purpose |
+|---|---|
+| `search_docs` | Find the passages and operations that match a question. |
+| `read_docs_page` | Read one docs page as Markdown. |
+| `find_operations` | Find what the API can do, by words. |
+| `inspect_operation` | Read one operation's input, price, and health. |
+| `get_pricing` | Read the price list. |
+
+It runs no operation. To check a call before you have a key, send it to the [sandbox](reference.html#test-a-call-in-the-sandbox). Without MCP, `GET https://api.hivemindos.app/ask?query=<question>` answers from the same docs.
+
 ## Give it a narrow key
 
 An MCP key needs:
@@ -1085,6 +1107,27 @@ Every key above a child still applies its limits. If a root key allows 1,000 req
 
 Use this to set organization-wide ceilings on the root key and smaller budgets on each worker.
 
+## Read what is left
+
+Every REST answer to a call that counts toward a request limit says so in two headers, the IETF [RateLimit header fields](https://datatracker.ietf.org/doc/draft-ietf-httpapi-ratelimit-headers/):
+
+```http
+RateLimit-Policy: "runs.create/minute";q=10;w=60, "runs.create/day";q=500;w=86400
+RateLimit: "runs.create/minute";a=9;w=42, "runs.create/day";a=311;w=30120
+```
+
+Each limit is named after its [selector](#limit-selectors) and its period. In `RateLimit-Policy`, `q` is how many requests fit in each window of `w` seconds. In `RateLimit`, `a` is how many are left, and `w` is the seconds until the window resets. When a key and the key it was made from limit the same selector, you see the one with the least left.
+
+The headers cover requests per minute, hour, and day. They do not cover `maxConcurrent` or `creditsPerDay`. A call that no request limit covers has neither header. An answer from `/v1/model/chat/completions` states the limits of the `chat.create` call it made, and one from `/v1/agent/chat/completions` those of its last model call. A streamed agent answer has neither header, because it starts before that call. Calls made with a key through an MCP server count too, but their answers do not carry these headers.
+
+The public reads that take no key allow 600 requests a minute from one address, all of them together. They are the catalog, pricing, `/inspect`, the [sandbox](reference.html#test-a-call-in-the-sandbox), docs search, `/ask`, the [docs MCP server](mcp.html#read-the-docs-over-mcp), the registry, the feed, the setup guide at `/v1`, the OpenAPI documents, the MCP server cards, and the `/.well-known` files that list the MCP servers, the API catalog, and what an agent can use here:
+
+```http
+RateLimit-Policy: "public-reads";q=600;w=60
+```
+
+They send `RateLimit` only once the limit is met, with `a=0`, because what is left before that is not known. Their HTTP 429 has no `operationId`.
+
 ## Handle HTTP 429
 
 When a key hits a request, concurrency, or daily-credit limit, the API returns HTTP 429:
@@ -1105,6 +1148,8 @@ With these headers:
 ```http
 Retry-After: 18
 X-HivemindOS-Limit-Operation: services.invoke.hive-research
+RateLimit-Policy: "services.invoke.hive-research/minute";q=20;w=60
+RateLimit: "services.invoke.hive-research/minute";a=0;w=18
 ```
 
 Pause that workload for at least `retryAfterSeconds`. Queueing work in your backend is usually better than having every caller retry. Another operation may still have capacity, but do not route around a deliberate key-wide or ancestor limit.
@@ -3562,9 +3607,16 @@ if (!created.ok) throw new Error(created.error);
 console.log(created.run.id, created.run.status);
 ```
 
-Creating a run returns HTTP 202 with status `queued`. HivemindOS then records `running`, `succeeded`, or `failed`. Read runs with `runs.list()` or `runs.get(id)`. Only a `queued` run can be cancelled.
+Creating a run returns HTTP 202 with status `queued` and a `Location` header, `/v1/runs/{id}`, where you follow it:
 
-A run records its `serviceId` and operation id; `status`, `progress`, `output`, and a customer-safe `error`; maximum and charged credits when the run owns that accounting; and creation and update times.
+```http
+HTTP/1.1 202 Accepted
+Location: /v1/runs/{id}
+```
+
+A run goes from `queued` to `running`, then ends as `succeeded` or `failed`. Read it with `runs.get(id)` every few seconds until its status is final, or use a [webhook](#create-a-signed-webhook) for `run.succeeded` and `run.failed` instead. The final statuses are `succeeded`, `failed`, and `cancelled`. Only a `queued` run can be cancelled. `runs.list()` shows every run without its output.
+
+A run records its `serviceId` and operation id; `status`, `progress`, `output`, and a customer-safe `error`; `chargedCredits`, what it cost; and creation and update times.
 
 A key can only read runs for services it is allowed to use. Direct calls and runs have separate [limit selectors](limits.html#limit-selectors).
 
@@ -4116,9 +4168,12 @@ Database archive parts and downloads use `application/zip` instead of JSON.
 | `GET` | `https://api.hivemindos.app/v1/openapi.json` | OpenAPI 3.1 contract: every route. |
 | `GET` | `https://api.hivemindos.app/openapi.json` | x402 discovery document: only the operations paid per call over x402 and the free public reads, with `info.x-full-contract` naming the full one. |
 | `POST` | `https://api.hivemindos.app/mcp` | Authenticated Streamable HTTP MCP transport. Requires `services:read` and `actions.list`. |
+| `POST` | `https://api.hivemindos.app/mcp/docs` | These docs as an MCP server, with no sign-in. See [read the docs over MCP](mcp.html#read-the-docs-over-mcp). |
+| `GET` or `POST` | `https://api.hivemindos.app/ask?query=<question>` | A question answered with the matching docs passages and operations, in the [NLWeb](https://github.com/nlweb-ai/website) format. |
 | `GET` | `/pricing` | Server-owned price and availability catalog. Optional `service` query: `platform-api`, `managed-wallets`, `managed-trading`, `universal-swaps`, `managed-agents`, or `managed-workflows`. |
 | `GET` | `/catalog?q=<words>` | Search every operation by what it does. Each result has its inspect URL and invoke template. |
 | `GET` or `POST` | `/inspect/{serviceId}/{operationId}` | One operation's contract, its price before you call it, how to buy it per call, and its health. `POST {"input": {...}}` prices that input. Runs and charges nothing. |
+| `POST` | `/sandbox/services/{serviceId}/invoke` | Try a call before you have a key: the body of a real invoke, checked and priced, never run. See [test a call in the sandbox](#test-a-call-in-the-sandbox). |
 | `GET` | `/feed.xml` | Atom feed of new services and pay-per-call offers. |
 | `GET` | `https://api.hivemindos.app/.well-known/api-catalog` | RFC 9727 linkset: the API, its OpenAPI, docs, status and MCP. |
 | `GET` | `https://api.hivemindos.app/.well-known/x402` | Every operation sold per call over x402. |
@@ -4136,6 +4191,26 @@ The health and OpenAPI documents are also available under `/v1`. Pricing is publ
 - `unavailable`: the price could not be read just now.
 
 Send `maxCredits` in an invoke body (or the `X-HivemindOS-Max-Credits` header) to hold a call to a ceiling. It runs only when its price is known up front to fit; otherwise it is refused with HTTP 409 and nothing is charged: `price_above_maximum` (with `priceCredits`) or `price_not_known_up_front`. A key's `creditsPerCall` limit does the same for every call it makes, and the lower of the two decides. See [limits](limits.html#most-one-call-may-cost).
+
+### Test a call in the sandbox
+
+`POST /sandbox/services/{serviceId}/invoke` takes the body you would send to `POST /services/{serviceId}/invoke`. It needs no key and charges nothing. The operation is never run, and HivemindOS does not store your input.
+
+```bash
+curl https://api.hivemindos.app/v1/sandbox/services/web-data/invoke \
+  -H "Content-Type: application/json" \
+  -d '{"operationId":"web.search","input":{"query":"x402 payments"}}'
+```
+
+It checks the operation, its path parameters and query, whether it needs a `connectionId`, the fields of an onchain read, and `maxCredits` against the price. A mistake in any of these gets the same error as the real call. The one exception is a real call that is also missing something tied to a key, such as its approval: it may name that first. A call that passes answers with the real envelope and more:
+
+- `sandbox` is always `true`, `chargedCredits` is `0`, and `note` says that the operation did not run.
+- `result` is always `null`. No operation has a documented example result, and the sandbox never makes one up. `returns` says in words what a real result holds, where that is documented.
+- `price` is the price for your input, as `/inspect` gives it. For Media Studio's `generations.create`, both send your input to that service's free quote to price it, and for some models the quote asks the model's provider for the cost. The answer's `note` says when your input went to a quote.
+- `missingInput` lists the fields the operation's published schema requires and your input leaves out. It is `null` when the operation publishes no schema.
+- `realCall` is the request to make once you have a key.
+
+A call that passes here can still be refused. The service's own rules for `input` are not checked, because they apply when the operation runs. Neither is anything tied to a key: scopes, limits, credits, files, connections, and approvals.
 
 ## Scopes
 
@@ -4428,6 +4503,9 @@ The SDK exports the expanded list as `HIVEMINDOS_PLATFORM_OPERATION_IDS`, and th
 | Header | Meaning |
 |---|---|
 | `Idempotent-Replayed: true` | This successful response came from an earlier request with the same key and input. |
+| `RateLimit-Policy` | The request limits this call counted in: `q` requests in each window of `w` seconds. See [limits](limits.html#read-what-is-left). |
+| `RateLimit` | What is left in each of those limits: `a` requests until it resets in `w` seconds. |
+| `Location` | On the `202` from `POST /runs`: where to follow the run. |
 | `Retry-After` | Seconds before the exhausted API-key window or capacity may be available, or, on a managed-service `503` or `429`, how long the service asked you to wait. |
 | `Deprecation` | This operation is deprecated. See the [deprecation policy](#deprecation-policy). |
 | `Sunset` | When a deprecated operation stops working. |

@@ -48,6 +48,28 @@ For a server, a script, or a client that can only send a header, add a remote HT
 
 If your client has an **Add remote MCP server** screen, enter the address and add `Authorization` as a protected header. Never paste the key into a shared config file, prompt, repository, screenshot, or browser app.
 
+## Read the docs over MCP
+
+An agent can read these docs before it has a key. This second server needs no sign-in, only reads, and costs nothing:
+
+```text
+MCP address: https://api.hivemindos.app/mcp/docs
+Transport: Streamable HTTP
+Authentication: none
+```
+
+In Claude Code: `claude mcp add --transport http hivemindos-docs https://api.hivemindos.app/mcp/docs`.
+
+| Tool | Purpose |
+|---|---|
+| `search_docs` | Find the passages and operations that match a question. |
+| `read_docs_page` | Read one docs page as Markdown. |
+| `find_operations` | Find what the API can do, by words. |
+| `inspect_operation` | Read one operation's input, price, and health. |
+| `get_pricing` | Read the price list. |
+
+It runs no operation. To check a call before you have a key, send it to the [sandbox](reference.html#test-a-call-in-the-sandbox). Without MCP, `GET https://api.hivemindos.app/ask?query=<question>` answers from the same docs.
+
 ## Give it a narrow key
 
 An MCP key needs:
